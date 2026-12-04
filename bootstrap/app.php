@@ -16,6 +16,11 @@ return Application::configure(
         health: '/up',
     )
 
+    ->withBroadcasting(
+        __DIR__.'/../routes/channels.php',
+        ['middleware' => ['web', 'auth']],
+    )
+
     ->withMiddleware(function (Middleware $middleware) {
 
         $middleware->alias([

@@ -9,6 +9,7 @@
         </x-ui.button>
     </div>
 
+    <div data-live-refresh="evaluaciones">
     @if ($pendientes->isEmpty())
         <x-ui.card>
             <x-ui.empty
@@ -82,5 +83,6 @@
             @endforeach
         </div>
     @endif
+    </div>
 
 </x-student-layout>

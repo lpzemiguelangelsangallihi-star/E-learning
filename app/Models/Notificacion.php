@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Events\NotificacionCreada;
 use App\Models\Concerns\HasPublicUlid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Log;
 
 class Notificacion extends Model
 {
@@ -25,6 +27,19 @@ class Notificacion extends Model
         'tarea_id',
         'ulid',
     ];
+
+    protected static function booted(): void
+    {
+        // Tiempo real: avisa al navegador del usuario. Un fallo del servidor
+        // WebSocket nunca debe impedir que la notificación quede guardada.
+        static::created(function (Notificacion $notificacion) {
+            try {
+                event(new NotificacionCreada($notificacion));
+            } catch (\Throwable $e) {
+                Log::warning('No se pudo emitir la notificación en tiempo real: '.$e->getMessage());
+            }
+        });
+    }
 
     protected function casts(): array
     {
