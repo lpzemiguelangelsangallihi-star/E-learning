@@ -14,10 +14,6 @@ class MatrizMarkovService
         private MarkovService $markov
     ) {}
 
-    /**
-     * Calcula y almacena una nueva versión
-     * de la matriz de transición.
-     */
     public function generar(
         string $origen = 'simulacion',
         ?int $leccionId = null,
@@ -36,8 +32,6 @@ class MatrizMarkovService
             $leccionId,
             $minimoObservaciones
         ) {
-            // Serializamos las versiones mediante
-            // un bloqueo de la tabla de origen.
             $ultimaVersion = IopMatrizMarkov::query()
                 ->where('origen', $origen)
                 ->where('leccion_id', $leccionId)
@@ -61,9 +55,6 @@ class MatrizMarkovService
         });
     }
 
-    /**
-     * Proyecta ciclos con una matriz almacenada.
-     */
     public function proyectar(
         int $matrizId,
         array $vectorInicial,
@@ -84,13 +75,6 @@ class MatrizMarkovService
         );
     }
 
-    /**
-     * Publica una nueva versión estadística solamente
-     * cuando cambian los conteos de transiciones.
-     *
-     * La lección se bloquea para serializar versiones
-     * de este procedimiento.
-     */
     public function actualizarLeccion(
         int $leccionId,
         int $minimoObservaciones = 1
@@ -123,7 +107,6 @@ class MatrizMarkovService
                 ->orderByDesc('id')
                 ->first();
 
-            // No publicar una versión sin observaciones.
             if (array_sum($estimacion['totales']) === 0) {
                 return [
                     'accion' => 'sin_datos',
@@ -131,8 +114,6 @@ class MatrizMarkovService
                 ];
             }
 
-            // No crear otra versión con los mismos datos
-            // y la misma política de estimación.
             if (
                 $ultima &&
                 $ultima->conteos === $estimacion['conteos'] &&

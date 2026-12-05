@@ -225,7 +225,6 @@
             </div>
         </x-ui.card>
 
-        {{-- Se refresca solo cuando llega una notificación (notificaciones.js) --}}
         <div data-live-refresh="por-hacer">
         <x-ui.card>
             <div class="mb-6 flex items-center justify-between gap-4">

@@ -22,7 +22,6 @@ class="inline-flex text-sm font-semibold
 
         </a>
 
-        {{-- DATOS GENERALES --}}
 
         <div class="rounded-lg border bg-white p-5 sm:p-6">
 
@@ -140,7 +139,6 @@ class="inline-flex text-sm font-semibold
 
         </div>
 
-{{-- APRENDIZAJE INDIVIDUAL MAXIMIN --}}
 
 <div class="rounded-lg border bg-white p-5 sm:p-6">
 
@@ -356,7 +354,6 @@ class="inline-flex text-sm font-semibold
 
 </div>
 
-        {{-- HISTORIAL DE CICLOS --}}
 
         <div class="rounded-lg border bg-white p-5 sm:p-6">
 
@@ -496,7 +493,6 @@ class="inline-flex text-sm font-semibold
 
                         </div>
 
-                        {{-- EVIDENCIA ACADÉMICA --}}
 
                         @if ($asignacion?->respuesta_estudiante)
 
@@ -546,7 +542,6 @@ class="inline-flex text-sm font-semibold
 
                         @endif
 
-                        {{-- RESULTADO DEL CICLO --}}
 
                         <div class="mt-4 border-t pt-4">
 

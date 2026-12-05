@@ -14,11 +14,6 @@ class CreateNewUser implements CreatesNewUsers
 {
     use PasswordValidationRules;
 
-    /**
-     * Validar y crear un nuevo estudiante.
-     *
-     * @param array<string, string> $input
-     */
     public function create(array $input): User
     {
         Validator::make($input, [
@@ -80,12 +75,6 @@ class CreateNewUser implements CreatesNewUsers
         ])->validate();
 
 
-        /*
-         * El registro público siempre crea estudiantes.
-         *
-         * No usamos un ID fijo porque podría cambiar
-         * entre bases de datos.
-         */
         $rolEstudiante = Rol::query()
             ->whereRaw('LOWER(nombre) = ?', ['estudiante'])
             ->first();

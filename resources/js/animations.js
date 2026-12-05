@@ -1,6 +1,3 @@
-/**
- * Luz que sigue al cursor en la tarjeta de vidrio del login.
- */
 const initializeGlassGlow = () => {
     document.querySelectorAll('.auth-glass').forEach((card) => {
         card.addEventListener('pointermove', (event) => {
@@ -11,10 +8,6 @@ const initializeGlassGlow = () => {
     });
 };
 
-/**
- * Mascota Sabio (búho): los ojos persiguen el cursor, se tapa los ojos con la
- * contraseña, mira el campo que escribes y la lámpara se apaga al hacer clic.
- */
 const initializeMascot = () => {
     const scene = document.querySelector('[data-mascot-scene]');
 
@@ -47,7 +40,6 @@ const initializeMascot = () => {
 
     window.addEventListener('pointermove', (event) => lookAt(event.clientX, event.clientY));
 
-    // Al escribir, mira hacia el campo activo
     document.addEventListener('focusin', (event) => {
         const field = event.target;
 
@@ -63,7 +55,6 @@ const initializeMascot = () => {
         }
     });
 
-    // Si muestras la contraseña, ya no se tapa los ojos
     document.addEventListener('click', (event) => {
         const toggle = event.target.closest('[data-password-toggle]');
 
@@ -85,13 +76,9 @@ const initializeMascot = () => {
         scene.classList.toggle('lamp-off');
     });
 
-    // Mirada inicial hacia el formulario
     lookAt(window.innerWidth * 0.7, window.innerHeight * 0.5);
 };
 
-/**
- * Las cards de los dashboards se iluminan donde está el cursor.
- */
 const initializeSpotlight = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;

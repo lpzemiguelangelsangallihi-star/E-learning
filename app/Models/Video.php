@@ -31,16 +31,11 @@ class Video extends Model
         return $this->belongsTo(Leccion::class, 'leccion_id');
     }
 
-    /**
-     * Un video es "local" cuando el profesor subió el archivo
-     * (en `url` se guarda la ruta dentro del disco privado).
-     */
     public function getEsLocalAttribute(): bool
     {
         return ! preg_match('#^https?://#i', (string) $this->url);
     }
 
-    /** URL autorizada del archivo local (nunca se expone /storage). */
     public function getArchivoUrlAttribute(): ?string
     {
         return $this->es_local && $this->exists
@@ -48,9 +43,6 @@ class Video extends Model
             : null;
     }
 
-    /**
-     * URL para incrustar (iframe) si es YouTube o Vimeo; null en otro caso.
-     */
     public function getEmbedUrlAttribute(): ?string
     {
         if ($this->es_local) {
@@ -74,7 +66,6 @@ class Video extends Model
         return null;
     }
 
-    /** Enlace directo a un .mp4/.webm externo (para usar con <video>). */
     public function getEsArchivoDirectoAttribute(): bool
     {
         return ! $this->es_local

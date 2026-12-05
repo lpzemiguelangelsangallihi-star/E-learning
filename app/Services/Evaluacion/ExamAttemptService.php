@@ -13,13 +13,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
-/**
- * Ciclo de vida de un intento: iniciar, guardar respuestas y entregar.
- * Evita dobles envíos y respeta el límite de intentos y el tiempo.
- */
 class ExamAttemptService
 {
-    /** Segundos de tolerancia sobre el tiempo límite (latencia de red). */
     public const GRACIA_SEGUNDOS = 20;
 
     public function __construct(private ExamGradingService $calificador)
@@ -43,7 +38,6 @@ class ExamAttemptService
             && now()->greaterThan($limite->copy()->addSeconds(self::GRACIA_SEGUNDOS));
     }
 
-    /** Intentos que el estudiante ya consumió (en proceso o finalizados). */
     public function usados(Examen $examen, int $estudianteId): int
     {
         return IntentoExamen::query()
@@ -52,7 +46,6 @@ class ExamAttemptService
             ->count();
     }
 
-    /** Intento en proceso y vigente, si existe. */
     public function abierto(Examen $examen, int $estudianteId): ?IntentoExamen
     {
         $intento = IntentoExamen::query()
@@ -71,11 +64,9 @@ class ExamAttemptService
         return $intento;
     }
 
-    /** Inicia un intento nuevo o retoma el que está en proceso. */
     public function iniciar(Examen $examen, User $usuario): IntentoExamen
     {
         return DB::transaction(function () use ($examen, $usuario) {
-            // Serializa los inicios simultáneos del mismo estudiante.
             User::query()->whereKey($usuario->id)->lockForUpdate()->first();
 
             $examen->refresh();
@@ -117,11 +108,6 @@ class ExamAttemptService
         });
     }
 
-    /**
-     * Guarda (o reemplaza) la respuesta a una pregunta.
-     *
-     * @param  mixed  $valor  id de opción, arreglo de ids (varias) o texto (corta)
-     */
     public function guardarRespuesta(IntentoExamen $intento, Pregunta $pregunta, mixed $valor): void
     {
         if ((int) $pregunta->examen_id !== (int) $intento->examen_id) {
@@ -129,8 +115,6 @@ class ExamAttemptService
         }
 
         DB::transaction(function () use ($intento, $pregunta, $valor) {
-            // Se bloquea el intento y se revalida su estado dentro de la transacción:
-            // evita que un guardado tardío se cuele mientras se entrega el examen.
             $bloqueado = IntentoExamen::query()
                 ->with('examen')
                 ->whereKey($intento->id)
@@ -190,10 +174,6 @@ class ExamAttemptService
         });
     }
 
-    /**
-     * Entrega y corrige el intento. Es idempotente: si ya estaba entregado
-     * devuelve el resultado existente (evita doble envío).
-     */
     public function finalizar(IntentoExamen $intento): IntentoExamen
     {
         $recienFinalizado = false;
@@ -213,7 +193,6 @@ class ExamAttemptService
             return $this->calificador->grade($bloqueado);
         });
 
-        // Fuera de la transacción: un fallo de IOP nunca debe deshacer la entrega.
         if ($recienFinalizado) {
             $this->notificarIOP($resultado);
         }
@@ -221,11 +200,6 @@ class ExamAttemptService
         return $resultado;
     }
 
-    /**
-     * Según el tipo de evaluación IOP del examen:
-     *  diagnostico → inicia el seguimiento; refuerzo → registra la transición;
-     *  ninguno / ordinaria → no hace nada.
-     */
     private function notificarIOP(IntentoExamen $intento): void
     {
         $tipo = (string) $intento->examen()->value('tipo_iop');
@@ -249,10 +223,6 @@ class ExamAttemptService
         }
     }
 
-    /**
-     * Respuestas guardadas en formato apto para la interfaz:
-     * [pregunta_id => id | [ids] | texto]
-     */
     public function respuestasGuardadas(IntentoExamen $intento): array
     {
         $preguntas = Pregunta::query()

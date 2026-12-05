@@ -25,7 +25,6 @@ class ReporteIOPController extends Controller
             function () use ($profesorId) {
                 $salida = fopen('php://output', 'w');
 
-                // Facilitar apertura con UTF-8.
                 fwrite($salida, "\xEF\xBB\xBF");
 
                 fputcsv($salida, [
@@ -45,8 +44,6 @@ class ReporteIOPController extends Controller
                     'Estado siguiente',
                 ]);
 
-                // Evita interpretar contenido del usuario
-                // como fórmulas en hojas de cálculo.
                 $seguro = static function ($valor): string {
                     $texto = (string) ($valor ?? '');
 

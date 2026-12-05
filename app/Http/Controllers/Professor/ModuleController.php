@@ -10,9 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
-/**
- * Unidades (tabla `modulos`).
- */
 class ModuleController extends Controller
 {
     use ResolvesCourseContent;

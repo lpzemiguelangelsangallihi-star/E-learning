@@ -10,19 +10,8 @@ use App\Models\RespuestaEstudiante;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-/**
- * Corrección automática de exámenes.
- *
- * Reglas:
- *  - opción múltiple / verdadero-falso: todo o nada.
- *  - varias respuestas: crédito parcial = (aciertos - errores) / correctas, mínimo 0.
- *  - respuesta corta: coincide con alguna respuesta aceptada (sin tildes ni mayúsculas).
- *  - La nota del intento se escala a puntaje_maximo del examen.
- *  - En "calificaciones" se guarda la MEJOR nota del estudiante, en escala 0-100.
- */
 class ExamGradingService
 {
-    /** Corrige el intento, lo cierra y sincroniza la calificación. */
     public function grade(IntentoExamen $intento): IntentoExamen
     {
         $examen = $intento->examen()->with('preguntas.opciones')->first();
@@ -36,7 +25,6 @@ class ExamGradingService
             $filas = $respuestas->get($pregunta->id, collect());
 
             if ($filas->isEmpty()) {
-                // Pregunta sin responder: se deja constancia con una fila vacía.
                 RespuestaEstudiante::create([
                     'intento_id' => $intento->id,
                     'pregunta_id' => $pregunta->id,
@@ -71,10 +59,6 @@ class ExamGradingService
         return $intento;
     }
 
-    /**
-     * Recalcula la nota de un intento a partir de los puntajes de sus respuestas
-     * (se usa tras una corrección manual del profesor).
-     */
     public function recalculate(IntentoExamen $intento): IntentoExamen
     {
         $examen = $intento->examen()->with('preguntas')->first();
@@ -87,7 +71,6 @@ class ExamGradingService
         return $intento;
     }
 
-    /** Guarda en "calificaciones" la mejor nota del estudiante (escala 0-100). */
     public function syncCalificacion(Examen $examen, int $estudianteId): void
     {
         $mejor = IntentoExamen::query()
@@ -121,7 +104,6 @@ class ExamGradingService
         );
     }
 
-    /** Normaliza un texto para comparar respuestas cortas. */
     public static function normalize(?string $texto): string
     {
         $texto = Str::lower(trim((string) $texto));
@@ -148,7 +130,6 @@ class ExamGradingService
         return round(($obtenido / $total) * (float) $examen->puntaje_maximo, 2);
     }
 
-    /** Califica las filas de respuesta de una pregunta y las persiste. */
     private function gradeQuestion(Pregunta $pregunta, Collection $filas): void
     {
         $maximo = (float) $pregunta->puntaje;
@@ -194,7 +175,7 @@ class ExamGradingService
 
                 break;
 
-            default: // opcion_multiple, verdadero_falso
+            default:
                 $fila = $filas->first();
                 $opcion = $opciones->firstWhere('id', (int) $fila->opcion_id);
                 $ok = $opcion !== null && $opcion->es_correcta === true;

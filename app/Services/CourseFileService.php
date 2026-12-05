@@ -9,19 +9,10 @@ use App\Models\Tarea;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Localiza y elimina los archivos académicos.
- *
- * Las subidas nuevas viven en el disco privado "local"; los archivos creados
- * por versiones anteriores pueden seguir en el disco "public". El servicio
- * revisa ambos discos para no dejar archivos huérfanos al eliminar contenido.
- */
 class CourseFileService
 {
-    /** Discos donde puede vivir un archivo académico, en orden de preferencia. */
     public const DISKS = ['local', 'public'];
 
-    /** Devuelve el disco que contiene la ruta, o null si no existe. */
     public function diskFor(?string $path): ?string
     {
         $path = $this->normalize($path);
@@ -39,7 +30,6 @@ class CourseFileService
         return null;
     }
 
-    /** Elimina la ruta de todos los discos donde exista. */
     public function delete(?string $path): void
     {
         $path = $this->normalize($path);
@@ -55,7 +45,6 @@ class CourseFileService
         }
     }
 
-    /** Archivos de los materiales, videos, tareas y entregas de un tema. */
     public function deleteForLesson(Leccion $leccion): void
     {
         foreach ($leccion->materiales as $material) {
@@ -77,7 +66,6 @@ class CourseFileService
         }
     }
 
-    /** Archivos de todas las lecciones de un curso. */
     public function deleteForCourse(Curso $curso): void
     {
         $lecciones = Leccion::query()
@@ -92,10 +80,6 @@ class CourseFileService
         $this->delete($curso->imagen);
     }
 
-    /**
-     * Archivos personales de un usuario: entregas como estudiante y material
-     * de las tareas/cursos que imparte como profesor.
-     */
     public function deleteForUser(User $user): void
     {
         Entrega::query()

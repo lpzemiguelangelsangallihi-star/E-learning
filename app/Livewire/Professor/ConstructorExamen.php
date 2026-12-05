@@ -11,10 +11,6 @@ use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
-/**
- * Constructor de exámenes del profesor: datos del examen, preguntas,
- * opciones, banco (importar preguntas de otros exámenes) y publicación.
- */
 class ConstructorExamen extends Component
 {
     public const TIPOS = [
@@ -27,7 +23,6 @@ class ConstructorExamen extends Component
     #[Locked]
     public int $examenId;
 
-    // Datos del examen
     public string $titulo = '';
     public string $descripcion = '';
     public $tiempo_limite = null;
@@ -36,7 +31,6 @@ class ConstructorExamen extends Component
     public bool $mostrar_correctas = true;
     public string $tipo_iop = 'ninguno';
 
-    // Formulario de pregunta
     public bool $formAbierto = false;
     public ?int $editandoId = null;
     public string $q_tipo = 'opcion_multiple';
@@ -45,7 +39,6 @@ class ConstructorExamen extends Component
     public array $q_opciones = [];
     public string $q_vf = 'verdadero';
 
-    // Banco de preguntas
     public $bancoExamenId = '';
     public array $bancoSeleccion = [];
 
@@ -67,9 +60,6 @@ class ConstructorExamen extends Component
         $this->tipo_iop = (string) ($examen->tipo_iop ?? Examen::IOP_NINGUNO);
     }
 
-    /* ---------------------------------------------------------------
-     | Utilidades
-     * ------------------------------------------------------------- */
 
     private function cargar(): Examen
     {
@@ -92,7 +82,6 @@ class ConstructorExamen extends Component
         return $examen->intentos()->exists();
     }
 
-    /** Las preguntas no se tocan si ya existen intentos (se conserva el historial). */
     private function bloqueado(Examen $examen): bool
     {
         if ($this->tieneIntentos($examen)) {
@@ -104,7 +93,6 @@ class ConstructorExamen extends Component
         return false;
     }
 
-    /** Devuelve un texto con el problema de la pregunta o null si está bien. */
     private function problemaPregunta(Pregunta $pregunta): ?string
     {
         $opciones = $pregunta->opciones;
@@ -123,9 +111,6 @@ class ConstructorExamen extends Component
         };
     }
 
-    /* ---------------------------------------------------------------
-     | Datos del examen
-     * ------------------------------------------------------------- */
 
     public function guardarExamen(): void
     {
@@ -147,7 +132,6 @@ class ConstructorExamen extends Component
             'tipo_iop' => 'tipo de evaluación IOP',
         ]);
 
-        // El tipo IOP no cambia cuando ya hay intentos: alteraría el historial de IOP.
         if ($this->tipo_iop !== (string) $examen->tipo_iop && $this->tieneIntentos($examen)) {
             $this->tipo_iop = (string) $examen->tipo_iop;
             $this->error = 'Este examen ya tiene intentos; su tipo de evaluación IOP no se puede cambiar.';
@@ -217,9 +201,6 @@ class ConstructorExamen extends Component
         };
     }
 
-    /* ---------------------------------------------------------------
-     | Formulario de pregunta
-     * ------------------------------------------------------------- */
 
     private function opcionesVacias(int $n = 2): array
     {
@@ -285,7 +266,6 @@ class ConstructorExamen extends Component
         $this->q_opciones = array_values($this->q_opciones);
     }
 
-    /** En opción múltiple solo una opción puede ser la correcta. */
     public function marcarCorrecta(int $indice): void
     {
         foreach ($this->q_opciones as $i => $opcion) {
@@ -344,7 +324,6 @@ class ConstructorExamen extends Component
             'q_puntaje' => 'puntaje',
         ]);
 
-        // Construye las opciones según el tipo.
         $opciones = [];
 
         if ($this->q_tipo === 'verdadero_falso') {
@@ -525,9 +504,6 @@ class ConstructorExamen extends Component
         });
     }
 
-    /* ---------------------------------------------------------------
-     | Banco de preguntas (importar desde otros exámenes del profesor)
-     * ------------------------------------------------------------- */
 
     public function updatedBancoExamenId(): void
     {
@@ -566,9 +542,6 @@ class ConstructorExamen extends Component
         $this->mensaje = $preguntas->count().' pregunta(s) importada(s) del banco.';
     }
 
-    /* ---------------------------------------------------------------
-     | Render
-     * ------------------------------------------------------------- */
 
     public function render()
     {

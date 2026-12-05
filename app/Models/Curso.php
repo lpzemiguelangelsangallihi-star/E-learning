@@ -39,7 +39,6 @@ class Curso extends Model
 
     protected static function booted(): void
     {
-        // Todo curso nuevo recibe automáticamente su código de clase.
         static::creating(function (Curso $curso) {
             if (empty($curso->codigo_clase)) {
                 $curso->codigo_clase = static::generarCodigo();
@@ -59,9 +58,6 @@ class Curso extends Model
         ];
     }
 
-    /**
-     * Código único de 8 caracteres (sin 0/O/1/I para evitar confusiones).
-     */
     public static function generarCodigo(): string
     {
         do {
@@ -75,7 +71,6 @@ class Curso extends Model
         return $codigo;
     }
 
-    /** URL pública de la portada del curso, o null si no tiene. */
     public function getImagenUrlAttribute(): ?string
     {
         if (empty($this->imagen)) {
@@ -104,7 +99,6 @@ class Curso extends Model
         return $this->hasMany(Inscripcion::class, 'curso_id');
     }
 
-    /** Unidades del curso, en su orden. */
     public function modulos(): HasMany
     {
         return $this->hasMany(Modulo::class, 'curso_id')
@@ -112,18 +106,11 @@ class Curso extends Model
             ->orderBy('id');
     }
 
-    /**
-     * El parámetro de ruta `leccion` se resuelve contra `lecciones`, no
-     * contra el plural inglés `leccions`.
-     *
-     * @return array<string, string>
-     */
     protected function relacionesDeRuta(): array
     {
         return ['leccion' => 'lecciones'];
     }
 
-    /** Todos los temas del curso (a través de sus unidades). */
     public function lecciones(): HasManyThrough
     {
         return $this->hasManyThrough(

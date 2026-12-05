@@ -14,9 +14,6 @@ use Illuminate\Support\Facades\DB;
 
 class CourseController extends Controller
 {
-    /**
-     * Mis cursos.
-     */
     public function index(Request $request)
     {
         $estudianteId = Auth::id();
@@ -53,17 +50,11 @@ class CourseController extends Controller
         ));
     }
 
-    /**
-     * Formulario para inscribirse.
-     */
     public function join()
     {
         return view('student.courses.join');
     }
 
-    /**
-     * Inscripción compatible con los códigos de ambas versiones.
-     */
     public function enroll(Request $request)
     {
         $validated = $request->validate([
@@ -131,9 +122,6 @@ class CourseController extends Controller
             ->with('success', "Te inscribiste en «{$curso->titulo}».");
     }
 
-    /**
-     * Detalle del curso.
-     */
     public function show(Curso $curso)
     {
         $this->authorizeEnrollment($curso);
@@ -180,9 +168,6 @@ class CourseController extends Controller
         ));
     }
 
-    /**
-     * Contenido de un tema.
-     */
     public function lesson(Curso $curso, Leccion $leccion)
     {
         $this->authorizeEnrollment($curso);
@@ -258,9 +243,6 @@ class CourseController extends Controller
         ));
     }
 
-    /**
-     * Completa un tema y actualiza progreso, XP y racha.
-     */
     public function completeLesson(Curso $curso, Leccion $leccion)
     {
         $this->authorizeEnrollment($curso);
@@ -312,9 +294,6 @@ class CourseController extends Controller
         );
     }
 
-    /**
-     * Verifica inscripción y disponibilidad del curso.
-     */
     private function authorizeEnrollment(Curso $curso): Inscripcion
     {
         abort_unless($curso->estado === 'publicado', 404);
@@ -348,9 +327,6 @@ class CourseController extends Controller
             ->get();
     }
 
-    /**
-     * Registra experiencia y racha diaria.
-     */
     private function registrarActividad(int $estudianteId): void
     {
         $hoy = now()->toDateString();

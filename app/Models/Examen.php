@@ -20,7 +20,6 @@ class Examen extends Model
     public const IOP_ORDINARIA = 'ordinaria';
 
     public const TIPOS_IOP = [
-        //self::IOP_NINGUNO => 'Sin IOP',
         self::IOP_DIAGNOSTICO => 'Diagnóstico',
         self::IOP_REFUERZO => 'Evaluación de refuerzo',
         self::IOP_ORDINARIA => 'Evaluación ordinaria ',

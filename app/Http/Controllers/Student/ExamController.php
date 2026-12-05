@@ -10,7 +10,6 @@ use App\Services\Evaluacion\ExamException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
-/** Flujo del estudiante: ver examen, iniciar, resolver y ver resultado. */
 class ExamController extends Controller
 {
     public function __construct(private ExamAttemptService $intentos) {}
@@ -19,7 +18,6 @@ class ExamController extends Controller
     {
         $examen->load('leccion.modulo.curso');
 
-        // "view" también permite entrar a un examen cerrado si el estudiante ya tiene intentos.
         Gate::authorize('view', $examen);
 
         $estudianteId = Auth::id();
@@ -32,7 +30,6 @@ class ExamController extends Controller
 
         $abierto = $this->intentos->abierto($examen, $estudianteId);
 
-        // Si el abierto expiró se finalizó dentro de abierto(); recarga el historial.
         if ($historial->contains(fn ($i) => $i->estado === 'en_proceso') && ! $abierto) {
             $historial = IntentoExamen::query()
                 ->where('examen_id', $examen->id)

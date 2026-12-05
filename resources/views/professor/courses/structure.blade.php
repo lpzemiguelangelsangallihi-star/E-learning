@@ -31,7 +31,6 @@
 
         <x-flash />
 
-        {{-- Resumen del curso + código de clase --}}
         <x-ui.card class="mb-6">
 
             <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -113,7 +112,6 @@
         </x-ui.card>
 
 
-        {{-- Nueva unidad --}}
         <x-ui.card class="mb-6">
 
             <h3 class="text-base font-bold text-slate-800">Nueva unidad</h3>
@@ -170,7 +168,6 @@
         </x-ui.card>
 
 
-        {{-- Unidades --}}
         <div class="space-y-5">
 
             @forelse ($curso->modulos as $modulo)
@@ -182,7 +179,6 @@
 
                 <x-ui.card :padding="false">
 
-                    {{-- Cabecera de la unidad --}}
                     <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:px-6">
 
                         <div class="flex min-w-0 items-start gap-4">
@@ -241,7 +237,6 @@
                     </div>
 
 
-                    {{-- Editar unidad --}}
                     <details class="group border-b border-slate-100" @if ($bag->any()) open @endif>
 
                         <summary class="flex cursor-pointer list-none items-center gap-2 px-5 py-2.5 text-xs font-semibold text-slate-500 hover:text-[#2563EB] sm:px-6">
@@ -296,7 +291,6 @@
                     </details>
 
 
-                    {{-- Temas --}}
                     <div class="px-5 py-4 sm:px-6">
 
                         @forelse ($modulo->lecciones as $leccion)

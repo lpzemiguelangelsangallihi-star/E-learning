@@ -23,7 +23,6 @@
 
         <div class="grid gap-5 md:grid-cols-2">
 
-            {{-- Nombre --}}
             <div>
                 <label
                     for="nombre"
@@ -56,7 +55,6 @@
             </div>
 
 
-            {{-- Apellido paterno --}}
             <div>
                 <label
                     for="apellido_paterno"
@@ -89,7 +87,6 @@
             </div>
 
 
-            {{-- Apellido materno --}}
             <div>
                 <label
                     for="apellido_materno"
@@ -122,7 +119,6 @@
             </div>
 
 
-            {{-- Email --}}
             <div>
                 <label
                     for="email"
@@ -155,7 +151,6 @@
             </div>
 
 
-            {{-- Rol --}}
             <div>
                 <label
                     for="rol_id"
@@ -208,7 +203,6 @@
             </div>
 
 
-            {{-- Estado --}}
             <div>
                 <label
                     for="estado"
@@ -265,7 +259,6 @@
             </div>
 
 
-            {{-- Password --}}
             <div>
                 <label
                     for="password"
@@ -326,7 +319,6 @@
             </div>
 
 
-            {{-- Confirmar --}}
             <div>
                 <label
                     for="password_confirmation"

@@ -25,7 +25,6 @@
     </x-slot:actions>
 
 
-    {{-- Mensajes --}}
     @if (session('success'))
 
         <div
@@ -66,7 +65,6 @@
     @endif
 
 
-    {{-- Filtros --}}
     <x-ui.card class="mb-6">
 
         <form
@@ -79,7 +77,6 @@
             "
         >
 
-            {{-- Buscar --}}
             <div>
 
                 <label
@@ -131,7 +128,6 @@
             </div>
 
 
-            {{-- Rol --}}
             <div>
 
                 <label
@@ -183,7 +179,6 @@
             </div>
 
 
-            {{-- Estado --}}
             <div>
 
                 <label
@@ -235,7 +230,6 @@
             </div>
 
 
-            {{-- Acciones --}}
             <div class="flex gap-2">
 
                 <button
@@ -283,7 +277,6 @@
     </x-ui.card>
 
 
-    {{-- Tabla --}}
     <x-ui.card :padding="false">
 
         <div class="overflow-x-auto">
@@ -380,7 +373,6 @@
                             "
                         >
 
-                            {{-- Usuario --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -448,7 +440,6 @@
                             </td>
 
 
-                            {{-- Rol --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -470,7 +461,6 @@
                             </td>
 
 
-                            {{-- Estado --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -493,7 +483,6 @@
                             </td>
 
 
-                            {{-- Fecha --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -512,7 +501,6 @@
                             </td>
 
 
-                            {{-- Acciones --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -529,7 +517,6 @@
                                     "
                                 >
 
-                                    {{-- Editar --}}
                                     <a
                                         href="{{
                                             route(
@@ -553,7 +540,6 @@
                                     </a>
 
 
-                                    {{-- Estado --}}
                                     @if ($usuario->id !== auth()->id())
 
                                         <form
@@ -615,7 +601,6 @@
                                     @endif
 
 
-                                    {{-- Eliminar --}}
                                     @if ($usuario->id !== auth()->id())
 
                                         <form
@@ -698,7 +683,6 @@
         </div>
 
 
-        {{-- Paginación --}}
         @if ($usuarios->hasPages())
 
             <div

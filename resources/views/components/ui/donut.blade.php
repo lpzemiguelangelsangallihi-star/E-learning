@@ -1,5 +1,5 @@
 @props([
-    'segments' => [],   // [['label' => 'Estudiantes', 'value' => 12, 'color' => '#2563EB'], ...]
+    'segments' => [],
     'size' => 160,
     'caption' => 'total',
 ])
@@ -14,7 +14,6 @@
 
     <div class="el-donut-wrap relative shrink-0" style="width: {{ $size }}px; height: {{ $size }}px">
 
-        {{-- r = 15.9155 → circunferencia = 100, así los porcentajes se usan directo --}}
         <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90" role="img" aria-label="Gráfica de distribución">
             <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#E2E8F0" stroke-width="5" />
 

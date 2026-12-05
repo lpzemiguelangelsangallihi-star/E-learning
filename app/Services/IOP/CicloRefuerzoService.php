@@ -65,12 +65,6 @@ class CicloRefuerzoService
         });
     }
 
-    /**
-     * Genera el siguiente ciclo de refuerzo
-     * después de una evaluación real.
-     *
-     * Conserva el historial anterior.
-     */
     public function generarSiguiente(
         int $transicionId
     ): IopCicloRefuerzo {
@@ -91,7 +85,6 @@ class CicloRefuerzoService
                 ]);
             }
 
-            // Si el ciclo ya existe, devolverlo.
             $existente = IopCicloRefuerzo::query()
                 ->where('seguimiento_id', $seguimiento->id)
                 ->where('ciclo', $transicion->ciclo)
@@ -121,8 +114,6 @@ class CicloRefuerzoService
                 ]);
             }
 
-            // Evitar generar ciclos a partir de
-            // transiciones antiguas o no procesadas.
             if (
                 (int) $seguimiento->ciclo_actual
                 !== (int) $transicion->ciclo
@@ -134,7 +125,6 @@ class CicloRefuerzoService
                 ]);
             }
 
-            // El ciclo anterior debe existir.
             $anterior = IopCicloRefuerzo::query()
                 ->where('seguimiento_id', $seguimiento->id)
                 ->where('ciclo', $transicion->ciclo - 1)
@@ -158,8 +148,6 @@ class CicloRefuerzoService
                 ]);
             }
 
-            // La nota de la transición se utiliza
-            // como referencia para la nueva recomendación.
             $nota = (float) $transicion->calificacion_nueva;
 
             $recomendacion = $this->recomendaciones->generar(
@@ -168,13 +156,10 @@ class CicloRefuerzoService
                 $nota
             );
 
-            // Asignar un ejercicio correspondiente
-            // a la categoría elegida por Maximin.
             $this->asignaciones->asignar(
                 (int) $recomendacion->id
             );
 
-            // Registrar el nuevo ciclo.
             return IopCicloRefuerzo::create([
                 'seguimiento_id' => $seguimiento->id,
                 'ciclo' => $transicion->ciclo,

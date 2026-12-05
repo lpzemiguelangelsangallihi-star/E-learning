@@ -1,9 +1,4 @@
-/* Todas las animaciones y el diseño animado del login y los dashboards viven en este archivo. */
 
-/* ==========================================================
-   Sistema de animaciones E-Learning
-   Solo movimiento: los colores siguen la paleta del proyecto.
-   ========================================================== */
 
 :root {
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -52,7 +47,6 @@ aside nav a:hover {
     transform: translateX(4px);
 }
 
-/* ---------- Cards ---------- */
 
 .el-card {
     transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
@@ -65,7 +59,6 @@ aside nav a:hover {
     border-color: #2563eb;
 }
 
-/* Brillo diagonal al pasar el mouse */
 .el-shine {
     position: relative;
     overflow: hidden;
@@ -83,7 +76,6 @@ aside nav a:hover {
     animation: el-shine 0.9s var(--ease-out);
 }
 
-/* Icono de tarjeta */
 .el-icon {
     transition: transform 0.35s var(--ease-spring);
 }
@@ -91,12 +83,10 @@ aside nav a:hover {
     transform: scale(1.12) rotate(-6deg);
 }
 
-/* Anillo de progreso */
 .el-ring {
     transition: stroke-dashoffset 1.4s var(--ease-out);
 }
 
-/* Botones: respuesta táctil */
 a.inline-flex, button.inline-flex {
     transition: transform 0.2s var(--ease-out), background-color 0.15s, box-shadow 0.2s;
 }
@@ -107,9 +97,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     transform: translateY(0) scale(0.98);
 }
 
-/* ==========================================================
-   Autenticación: tarjeta de vidrio sobre fondo animado
-   ========================================================== */
 
 .auth-bg {
     position: relative;
@@ -158,7 +145,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* Luz que sigue al cursor dentro de la tarjeta */
 .auth-glass::before {
     content: '';
     position: absolute;
@@ -173,7 +159,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     transition: opacity 0.3s;
 }
 
-/* Esquinas decorativas, como la referencia */
 .auth-corner {
     position: absolute;
     width: 34px;
@@ -199,7 +184,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     animation: el-pulse-ring 2.4s ease-out 1.4s 2;
 }
 
-/* Figuras de estudio flotantes alrededor del login */
 @keyframes el-bob {
     0%, 100% { transform: translateY(0) rotate(var(--r0, -6deg)); }
     50%      { transform: translateY(-18px) rotate(var(--r1, 8deg)); }
@@ -241,9 +225,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     .auth-float.lg-only { display: none; }
 }
 
-/* ==========================================================
-   Mascota Sabio: lámpara + búho con birrete, ojos que siguen el cursor
-   ========================================================== */
 
 .auth-scene {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -326,16 +307,10 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
 .mascot-hand.hand-l { transform: rotate(14deg); }
 .mascot-hand.hand-r { transform: rotate(-14deg); }
 
-/* Se tapa los ojos con las alas mientras escribes la contraseña */
 .auth-scene.is-shy .hand-l { transform: translate(38px, -52px) rotate(-6deg); }
 .auth-scene.is-shy .hand-r { transform: translate(-38px, -52px) rotate(6deg); }
 .auth-scene.is-shy .eye-open { opacity: 0; }
 
-/* ==========================================================
-   Dashboards "Aurora Glass" (admin · profesor · estudiante)
-   Solo movimiento y vidrio: los colores salen de la paleta del PDF
-   (#2563EB, #1E3A8A, #16A34A, #EAB308, #DC2626, #F8FAFC, #E2E8F0).
-   ========================================================== */
 
 @keyframes el-aurora {
     0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -349,7 +324,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     from { transform: scaleY(0); }
     to   { transform: scaleY(1); }
 }
-/* ---------- Fondo: aurora suave + malla de puntos ---------- */
 
 .app-shell::before,
 .app-shell::after {
@@ -373,7 +347,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
             mask-image: linear-gradient(180deg, #000, transparent 50%);
 }
 
-/* ---------- Cards de vidrio con luz que sigue al cursor ---------- */
 
 .el-card {
     position: relative;
@@ -389,7 +362,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     );
 }
 
-/* ---------- Hero ---------- */
 
 .dash-hero {
     position: relative;
@@ -437,7 +409,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
             backdrop-filter: blur(10px);
 }
 
-/* Sabio en miniatura (búho dentro del hero) */
 .auth-scene.sabio-mini {
     min-height: 0;
     border: 0;
@@ -470,7 +441,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     border-left-color: rgba(255, 255, 255, 0.22);
 }
 
-/* ---------- Tarjetas de estadística ---------- */
 
 .el-stat-orb {
     position: absolute;
@@ -500,7 +470,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     transform: scaleX(1);
 }
 
-/* ---------- Gráficas: dona y barras ---------- */
 
 .el-donut {
     transition: stroke-width 0.2s, opacity 0.2s;
@@ -514,7 +483,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     stroke-width: 6.4;
 }
 
-/* Brillo que recorre la barra de progreso */
 .el-progress-fill {
     position: relative;
     overflow: hidden;
@@ -528,7 +496,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     animation: el-shine 2.8s ease-in-out 1.6s infinite;
 }
 
-/* ---------- Filas de lista ---------- */
 
 .el-row {
     position: relative;
@@ -562,7 +529,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.8);
 }
 
-/* Accesos rápidos */
 .el-quick {
     transition: transform 0.3s var(--ease-out), border-color 0.2s, background-color 0.2s, box-shadow 0.3s;
 }
@@ -579,7 +545,6 @@ a.inline-flex:active, button.inline-flex:active:not(:disabled) {
     transition: transform 0.35s var(--ease-spring);
 }
 
-/* ---------- Accesibilidad: sin movimiento ---------- */
 
 @media (prefers-reduced-motion: reduce) {
     *,

@@ -31,7 +31,6 @@
         @endif
 
 
-        {{-- Información de cuenta --}}
         <x-ui.card class="mb-6">
 
             <div class="mb-6">
@@ -65,7 +64,6 @@
                 "
             >
 
-                {{-- Rol --}}
                 <div
                     class="
                         rounded-lg
@@ -102,7 +100,6 @@
                 </div>
 
 
-                {{-- Estado --}}
                 <div
                     class="
                         rounded-lg
@@ -138,7 +135,6 @@
                 </div>
 
 
-                {{-- Registro --}}
                 <div
                     class="
                         rounded-lg
@@ -178,7 +174,6 @@
         </x-ui.card>
 
 
-        {{-- Contraseña --}}
         <form
             method="POST"
             action="{{
@@ -255,7 +250,6 @@
 
                 <div class="space-y-5">
 
-                    {{-- Contraseña actual --}}
                     <div>
 
                         <label
@@ -337,7 +331,6 @@
                         "
                     >
 
-                        {{-- Nueva --}}
                         <div>
 
                             <label
@@ -414,7 +407,6 @@
                         </div>
 
 
-                        {{-- Confirmar --}}
                         <div>
 
                             <label

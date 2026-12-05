@@ -1,11 +1,3 @@
-/**
- * E-Learning · Login animado
- * - Los ojos de Sabio siguen el cursor y "leen" lo que escribes en el correo
- * - Se tapa los ojos con la contraseña y destapa uno si la muestras
- * - Ojos felices al enviar, sacude la cabeza si hay error
- * - Cordón de la lámpara: clic para apagar / encender
- * - Las figuras flotantes se mueven con el cursor (parallax)
- */
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,7 +30,6 @@ const initAuthScene = () => {
     let lampOff = false;
     let timer = 0;
 
-    /* ---------- Mensaje del búho ---------- */
     const say = (text) => {
         if (!messageEl || messageEl.textContent.trim() === text) {
             return;
@@ -46,11 +37,10 @@ const initAuthScene = () => {
 
         messageEl.textContent = text;
         messageEl.classList.remove('pop');
-        void messageEl.offsetWidth; // reinicia la animación
+        void messageEl.offsetWidth;
         messageEl.classList.add('pop');
     };
 
-    /* ---------- Mirada ---------- */
     const lookAt = (x, y) => {
         eyes.forEach((eye) => {
             const rect = eye.getBoundingClientRect();
@@ -78,7 +68,6 @@ const initAuthScene = () => {
         lookAt(rect.left + 24 + progress * Math.max(rect.width - 48, 0), rect.top + rect.height / 2);
     };
 
-    /* ---------- Estados ---------- */
     const STATE_CLASSES = ['is-cover', 'is-peek', 'is-happy', 'is-error'];
 
     const setMode = (next) => {
@@ -148,7 +137,6 @@ const initAuthScene = () => {
         }
     });
 
-    // Safari no enfoca los botones al hacer clic, así que lo resolvemos aquí.
     document.addEventListener('click', (event) => {
         const toggle = event.target.closest && event.target.closest('[data-password-toggle]');
 
@@ -169,7 +157,6 @@ const initAuthScene = () => {
         }
     });
 
-    //LAMPARA//
     const lampToggle = scene.querySelector('[data-lamp-toggle]');
 
     if (lampToggle) {
@@ -184,7 +171,6 @@ const initAuthScene = () => {
         });
     }
 
-    /* ---------- Cursor: mirada + parallax ---------- */
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
@@ -224,7 +210,6 @@ const initAuthScene = () => {
         { passive: true },
     );
 
-    /* ---------- Al cargar ---------- */
     const hasError = bg.querySelector('.auth-glass [role="alert"], .auth-glass .text-red-300');
 
     window.requestAnimationFrame(() => {

@@ -9,13 +9,8 @@ use App\Services\CourseFileService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
-/**
- * Utilidades compartidas por los controladores de contenido del profesor:
- * autorización por curso, pertenencia unidad/tema y ordenamiento.
- */
 trait ResolvesCourseContent
 {
-    /** El curso debe pertenecer al profesor autenticado. */
     protected function ownCourse(Curso $curso): Curso
     {
         if ((int) $curso->profesor_id !== (int) Auth::id()) {
@@ -25,7 +20,6 @@ trait ResolvesCourseContent
         return $curso;
     }
 
-    /** La unidad debe pertenecer al curso de la URL. */
     protected function moduleOf(Curso $curso, Modulo $modulo): Modulo
     {
         if ((int) $modulo->curso_id !== (int) $curso->id) {
@@ -35,7 +29,6 @@ trait ResolvesCourseContent
         return $modulo;
     }
 
-    /** El tema debe pertenecer a la unidad de la URL. */
     protected function lessonOf(Modulo $modulo, Leccion $leccion): Leccion
     {
         if ((int) $leccion->modulo_id !== (int) $modulo->id) {
@@ -45,7 +38,6 @@ trait ResolvesCourseContent
         return $leccion;
     }
 
-    /** Valida toda la cadena curso → unidad → tema de una vez. */
     protected function resolveLesson(Curso $curso, Modulo $modulo, Leccion $leccion): void
     {
         $this->ownCourse($curso);
@@ -53,10 +45,6 @@ trait ResolvesCourseContent
         $this->lessonOf($modulo, $leccion);
     }
 
-    /**
-     * Reasigna orden = 1..n respetando el orden actual.
-     * Sirve para cerrar huecos después de eliminar.
-     */
     protected function normalizeOrder(Collection $items): void
     {
         foreach ($items->values() as $index => $item) {
@@ -67,11 +55,6 @@ trait ResolvesCourseContent
         }
     }
 
-    /**
-     * Sube o baja un elemento intercambiándolo con su vecino.
-     *
-     * @param  Collection  $items  hermanos ya ordenados (orden, id)
-     */
     protected function moveItem(Collection $items, int $id, string $direction): void
     {
         $items = $items->values();
@@ -95,13 +78,11 @@ trait ResolvesCourseContent
         $this->normalizeOrder(collect($list));
     }
 
-    /** Un tema con tareas o exámenes no se elimina desde aquí. */
     protected function lessonHasBlockers(Leccion $leccion): bool
     {
         return $leccion->tareas()->exists() || $leccion->examenes()->exists();
     }
 
-    /** Elimina un tema con sus videos, materiales y progreso (y archivos). */
     protected function deleteLessonCascade(Leccion $leccion): void
     {
         app(CourseFileService::class)->deleteForLesson($leccion);

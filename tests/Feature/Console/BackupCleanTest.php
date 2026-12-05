@@ -50,7 +50,6 @@ it('no borra archivos subido_* aunque excedan el límite', function () {
 
     $archivos = Storage::disk('local')->files('backups');
 
-    // 1 backup conservado + 2 archivos subido_* (nunca se borran)
     expect($archivos)->toHaveCount(3);
     expect($archivos)->toContain('backups/backup_20260102_000000.sql');
     expect($archivos)->toContain('backups/subido_20260103_000000.sql');

@@ -15,15 +15,12 @@ return new class extends Migration
                 ->constrained('iop_seguimientos')
                 ->restrictOnDelete();
 
-            // Ciclo 0 = diagnóstico inicial.
             $table->unsignedInteger('ciclo');
 
             $table->foreignId('recomendacion_id')
                 ->constrained('iop_recomendaciones')
                 ->restrictOnDelete();
 
-            // Transición que originó el siguiente refuerzo.
-            // Es NULL solamente para el ciclo inicial.
             $table->foreignId('transicion_origen_id')
                 ->nullable()
                 ->constrained('iop_transiciones')

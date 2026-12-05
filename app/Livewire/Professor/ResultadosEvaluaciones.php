@@ -14,10 +14,6 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-/**
- * Reportes académicos del profesor (por examen, estudiante, tema y tiempo)
- * y revisión / corrección manual de intentos.
- */
 class ResultadosEvaluaciones extends Component
 {
     use WithPagination;
@@ -36,7 +32,6 @@ class ResultadosEvaluaciones extends Component
 
     public ?int $detalleId = null;
 
-    /** [respuesta_id => puntaje manual] */
     public array $ajustes = [];
 
     public string $mensaje = '';
@@ -66,9 +61,6 @@ class ResultadosEvaluaciones extends Component
         $this->cerrarDetalle();
     }
 
-    /* ---------------------------------------------------------------
-     | Revisión de un intento y corrección manual
-     * ------------------------------------------------------------- */
 
     public function verDetalle(int $intentoId): void
     {
@@ -111,7 +103,6 @@ class ResultadosEvaluaciones extends Component
             ->get()
             ->keyBy('id');
 
-        // Máximo permitido por pregunta (varias filas de una misma pregunta comparten el tope).
         $totalesPorPregunta = [];
 
         foreach ($respuestas as $id => $respuesta) {
@@ -163,9 +154,6 @@ class ResultadosEvaluaciones extends Component
         $this->mensaje = 'Corrección guardada. La nota del estudiante se actualizó.';
     }
 
-    /* ---------------------------------------------------------------
-     | Render
-     * ------------------------------------------------------------- */
 
     public function render(AcademicReportService $reportes)
     {

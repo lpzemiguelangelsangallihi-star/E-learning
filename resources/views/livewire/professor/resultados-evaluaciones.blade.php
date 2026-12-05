@@ -11,7 +11,6 @@
 
 <div class="space-y-6">
 
-    {{-- Filtros --}}
     <x-ui.card>
         <div class="grid gap-4 md:grid-cols-3">
             <div>
@@ -46,7 +45,6 @@
         </p>
     </x-ui.card>
 
-    {{-- Descargas --}}
     <x-ui.card>
         <div class="mb-3">
             <h3 class="text-sm font-semibold text-slate-800">Descargar reportes (CSV, abre en Excel)</h3>
@@ -66,7 +64,6 @@
         </div>
     </x-ui.card>
 
-    {{-- Resumen --}}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-ui.stat-card title="Intentos finalizados" :value="$resumen['intentos']" icon="fa-solid fa-file-pen" />
         <x-ui.stat-card title="Estudiantes" :value="$resumen['estudiantes']" icon="fa-solid fa-users" type="success" />
@@ -75,7 +72,6 @@
             :description="'Aprueba con ' . \App\Models\Calificacion::NOTA_APROBACION . '/100'" />
     </div>
 
-    {{-- Pestañas --}}
     <x-ui.card :padding="false">
         <div class="flex flex-wrap gap-1 border-b border-slate-200 px-4">
             @foreach (['examenes' => 'Por examen', 'estudiantes' => 'Por estudiante', 'temas' => 'Por tema', 'tiempo' => 'En el tiempo', 'intentos' => 'Intentos y corrección'] as $clave => $nombre)
@@ -88,7 +84,6 @@
 
         <div class="overflow-x-auto">
 
-            {{-- POR EXAMEN --}}
             @if ($vista === 'examenes')
                 @if ($filas->isEmpty())
                     <x-ui.empty icon="fa-solid fa-chart-column" title="Sin resultados todavía" text="Cuando los estudiantes entreguen exámenes verás aquí su rendimiento." />
@@ -115,7 +110,6 @@
                     </table>
                 @endif
 
-            {{-- POR ESTUDIANTE --}}
             @elseif ($vista === 'estudiantes')
                 @if ($filas->isEmpty())
                     <x-ui.empty icon="fa-solid fa-user-graduate" title="Sin resultados" text="No hay estudiantes con exámenes entregados para este filtro." />
@@ -141,7 +135,6 @@
                     </table>
                 @endif
 
-            {{-- POR TEMA --}}
             @elseif ($vista === 'temas')
                 @if ($filas->isEmpty())
                     <x-ui.empty icon="fa-solid fa-book-open" title="Sin datos por tema" text="Se calcula con las respuestas de los exámenes entregados." />
@@ -178,7 +171,6 @@
                     </table>
                 @endif
 
-            {{-- EN EL TIEMPO --}}
             @elseif ($vista === 'tiempo')
                 <table class="min-w-[28rem] divide-y divide-slate-100">
                     <thead class="bg-slate-50"><tr>
@@ -206,7 +198,6 @@
                     </tbody>
                 </table>
 
-            {{-- INTENTOS Y CORRECCIÓN --}}
             @else
                 @if ($filas->isEmpty())
                     <x-ui.empty icon="fa-solid fa-inbox" title="Sin intentos" text="Aún no hay intentos entregados para este filtro." />
@@ -242,7 +233,6 @@
         </div>
     </x-ui.card>
 
-    {{-- Detalle / corrección manual --}}
     @if ($detalle)
         <x-ui.card id="detalle-intento">
             <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">

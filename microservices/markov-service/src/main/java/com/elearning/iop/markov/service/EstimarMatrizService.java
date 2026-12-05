@@ -33,7 +33,6 @@ public class EstimarMatrizService {
 
         List<List<Long>> conteos = request.conteos();
 
-        // Validación de los 16 conteos.
         for (List<Long> fila : conteos) {
 
             if (fila == null || fila.size() != ESTADOS) {
@@ -66,7 +65,6 @@ public class EstimarMatrizService {
 
             totales.add(total);
 
-            // S4 siempre es absorbente.
             if (i == 3) {
                 probabilidades.add(
                     List.of(0.0, 0.0, 0.0, 1.0)
@@ -74,7 +72,6 @@ public class EstimarMatrizService {
                 continue;
             }
 
-            // No inventar probabilidades sin datos suficientes.
             if (total < minimo) {
                 probabilidades.add(null);
                 completa = false;

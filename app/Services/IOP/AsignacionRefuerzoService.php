@@ -13,23 +13,12 @@ class AsignacionRefuerzoService
         private EjercicioRefuerzoService $ejercicios
     ) {}
 
-    /**
-     * Asigna un ejercicio a una recomendación Maximin.
-     *
-     * En esta primera versión:
-     * - Se asigna un ejercicio por recomendación.
-     * - Se selecciona el primer ejercicio activo
-     *   según el orden del catálogo.
-     * - Una asignación existente no se reemplaza.
-     */
     public function asignar(
         int $recomendacionId
     ): IopAsignacionRefuerzo {
 
         return DB::transaction(function () use ($recomendacionId) {
 
-            // Bloqueamos la recomendación para evitar
-            // asignaciones simultáneas duplicadas.
             $recomendacion = IopRecomendacion::query()
                 ->whereKey($recomendacionId)
                 ->lockForUpdate()
@@ -48,8 +37,6 @@ class AsignacionRefuerzoService
                 $recomendacion->alternativa_recomendada
             );
 
-            // Historial de ejercicios recibidos por el estudiante
-            // en esta lección, excluyendo la recomendación actual.
             $ejerciciosPrevios = IopAsignacionRefuerzo::query()
                 ->where('recomendacion_id', '!=', $recomendacion->id)
                 ->whereHas(
@@ -62,11 +49,8 @@ class AsignacionRefuerzoService
                 ->map(fn ($id) => (int) $id)
                 ->all();
             
-            // Cantidad de veces que recibió cada ejercicio.
             $frecuencias = array_count_values($ejerciciosPrevios);
             
-            // Preferimos el ejercicio menos utilizado.
-            // En caso de empate conservamos el orden del catálogo.
             $ejercicio = $disponibles
                 ->sortBy(
                     fn ($item) => $frecuencias[(int) $item->id] ?? 0

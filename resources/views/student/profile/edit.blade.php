@@ -10,7 +10,6 @@
 
     <div class="grid gap-6 lg:grid-cols-3">
 
-        {{-- Resumen --}}
         <x-ui.card class="h-fit">
             <div class="flex flex-col items-center text-center">
                 <div class="flex h-20 w-20 items-center justify-center rounded-full bg-[#1E3A8A] text-2xl font-bold text-white">
@@ -39,7 +38,6 @@
 
         <div class="space-y-6 lg:col-span-2">
 
-            {{-- Datos --}}
             <x-ui.card>
                 <h2 class="mb-1 text-base font-bold text-slate-800">Información personal</h2>
                 <p class="mb-6 text-sm text-slate-500">Actualiza tu nombre y correo.</p>
@@ -69,7 +67,6 @@
             </x-ui.card>
 
 
-            {{-- Contraseña --}}
             <x-ui.card>
                 <h2 class="mb-1 text-base font-bold text-slate-800">Cambiar contraseña</h2>
                 <p class="mb-6 text-sm text-slate-500">Mínimo 8 caracteres, con letras y números.</p>

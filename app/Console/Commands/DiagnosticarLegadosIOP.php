@@ -62,8 +62,6 @@ class DiagnosticarLegadosIOP extends Command
                         continue;
                     }
 
-                    // El ciclo que produjo S4 no necesita
-                    // generar una nueva recomendación.
                     $esCicloFinal = (
                         $seguimiento->estado_actual === 'S4'
                         && $numero === $actual
@@ -82,8 +80,6 @@ class DiagnosticarLegadosIOP extends Command
                     }
                 }
 
-                // Un seguimiento activo debe tener
-                // un refuerzo para su ciclo vigente.
                 if (
                     $seguimiento->activo &&
                     !$ciclos->has($actual) &&

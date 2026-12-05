@@ -32,15 +32,11 @@ class Modulo extends Model
         return $this->belongsTo(Curso::class, 'curso_id');
     }
 
-    /**
-     * @return array<string, string>
-     */
     protected function relacionesDeRuta(): array
     {
         return ['leccion' => 'lecciones'];
     }
 
-    /** Temas de la unidad, en su orden. */
     public function lecciones(): HasMany
     {
         return $this->hasMany(Leccion::class, 'modulo_id')

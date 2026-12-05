@@ -40,7 +40,6 @@
         </div>
     @enderror
 
-    {{-- FORMULARIO DE CREACIÓN / EDICIÓN --}}
 
     @if ($mostrarFormulario)
 
@@ -213,7 +212,6 @@
 
     @endif
 
-    {{-- LISTADO DE EJERCICIOS --}}
 
     <div class="space-y-4">
 

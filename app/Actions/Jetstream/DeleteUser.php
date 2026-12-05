@@ -11,9 +11,6 @@ class DeleteUser implements DeletesUsers
 {
     public function __construct(private UserDeletionService $usuarios) {}
 
-    /**
-     * Delete the given user.
-     */
     public function delete(User $user): void
     {
         $dependencias = $this->usuarios->academicDependencies($user);

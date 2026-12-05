@@ -6,10 +6,8 @@ use App\Models\Inscripcion;
 use App\Models\Notificacion;
 use App\Models\Tarea;
 
-/** Genera avisos para estudiantes con tareas publicadas próximas a vencer. */
 class RecordatorioTareasService
 {
-    /** Crea recordatorios para un estudiante o para todos los estudiantes activos. */
     public function generar(?int $estudianteId = null): int
     {
         $inscripciones = Inscripcion::query()

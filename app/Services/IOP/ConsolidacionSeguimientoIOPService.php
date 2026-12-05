@@ -31,7 +31,6 @@ class ConsolidacionSeguimientoIOPService
                 return false;
             }
 
-            // No utilizar seguimientos con simulaciones.
             if ($seguimiento->transiciones()
                 ->where('origen', 'simulacion')
                 ->exists()
@@ -111,8 +110,6 @@ class ConsolidacionSeguimientoIOPService
                     return false;
                 }
 
-                // La evaluación debe ser posterior
-                // a la evaluación precedente.
                 if (
                     $fechaAnterior !== null &&
                     !$intento->fecha_fin->greaterThan(
@@ -122,8 +119,6 @@ class ConsolidacionSeguimientoIOPService
                     return false;
                 }
 
-                // Cada transición consume el refuerzo
-                // del ciclo inmediatamente anterior.
                 $cicloAnterior = (int) $transicion->ciclo - 1;
 
                 if ($cicloAnterior < 0) {
@@ -149,8 +144,6 @@ class ConsolidacionSeguimientoIOPService
                     return false;
                 }
 
-                // La aprobación del refuerzo debe
-                // preceder a su evaluación.
                 if (
                     !$intento->fecha_fin->greaterThan(
                         $asignacion->completado_en
@@ -159,9 +152,6 @@ class ConsolidacionSeguimientoIOPService
                     return false;
                 }
 
-                // Para el segundo ciclo, el nuevo
-                // refuerzo debe ser posterior a
-                // la evaluación anterior.
                 if (
                     $fechaAnterior !== null &&
                     !$asignacion->completado_en->greaterThan(
@@ -187,7 +177,6 @@ class ConsolidacionSeguimientoIOPService
                 return false;
             }
 
-            // La última evaluación real provoca S4.
             $ultima = $ultimas->last();
 
             $ultima->update([

@@ -3,7 +3,6 @@
     description="Gestiona los cursos que tienes asignados."
 >
 
-    {{-- Mensajes --}}
     @if (session('success'))
         <div
             class="
@@ -40,7 +39,6 @@
     @endif
 
 
-    {{-- Cabecera --}}
     <div
         class="
             mb-6
@@ -83,7 +81,6 @@
     </div>
 
 
-    {{-- Filtros --}}
     <x-ui.card class="mb-6">
 
         <form
@@ -279,7 +276,6 @@
     </x-ui.card>
 
 
-    {{-- Cursos --}}
     <div
         class="
             grid gap-5

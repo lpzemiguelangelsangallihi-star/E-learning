@@ -21,7 +21,6 @@
         </a>
     </div>
 
-    {{-- MENSAJES DE CONFIRMACIÓN --}}
 
     @if (session()->has('mensaje_revision'))
         <div class="rounded-md bg-green-50 p-4 text-sm text-green-800">
@@ -29,7 +28,6 @@
         </div>
     @endif
 
-    {{-- FILTRO --}}
 
     <div class="rounded-lg border bg-white p-4">
         <label for="filtro-refuerzos"
@@ -50,7 +48,6 @@
         </select>
     </div>
 
-    {{-- LISTADO DE ENTREGAS --}}
 
     <div class="overflow-hidden rounded-lg border bg-white">
 
@@ -137,7 +134,6 @@
 
     </div>
 
-    {{-- DETALLE DE LA ENTREGA --}}
 
     @if ($detalle)
 
@@ -210,7 +206,6 @@
                     </p>
                 @endif
 
-                {{-- FORMULARIO DE REVISIÓN --}}
 
                 @if ($detalle->estado === 'en_revision')
 

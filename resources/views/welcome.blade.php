@@ -270,7 +270,6 @@
     </section>
 
 
-    {{-- ROLES --}}
     <section id="roles" class="py-24">
         <div class="mx-auto max-w-7xl px-6">
 

@@ -5,11 +5,6 @@ use App\Services\IOP\MarkovService;
 use App\Services\IOP\NormalizadorCalificacionService;
 use App\Services\IOP\SeguimientoService;
 
-/*
-|--------------------------------------------------------------------------
-| PRUEBAS DE MAXIMIN
-|--------------------------------------------------------------------------
-*/
 
 test('Maximin selecciona la alternativa con mayor utilidad minima', function () {
     $servicio = new MaximinService();
@@ -45,16 +40,9 @@ test('Maximin mantiene un desempate determinista', function () {
         'visual' => [5, 6, 7],
     ]);
 
-    // Ante igualdad, el algoritmo actual
-    // prioriza el orden teorico, practico, visual.
     expect($resultado['alternativa'])->toBe('teorico');
 });
 
-/*
-|--------------------------------------------------------------------------
-| PRUEBAS DE NORMALIZACION DE CALIFICACIONES
-|--------------------------------------------------------------------------
-*/
 
 test('Normaliza calificaciones a escala de cien puntos', function () {
     $servicio = new NormalizadorCalificacionService();
@@ -95,11 +83,6 @@ test('Rechaza calificaciones y puntajes maximos invalidos', function () {
     }
 });
 
-/*
-|--------------------------------------------------------------------------
-| PRUEBAS DE ESTADOS DE MARKOV
-|--------------------------------------------------------------------------
-*/
 
 test('Clasifica correctamente los estados S1 S2 y S3', function () {
     $servicio = new SeguimientoService();
@@ -125,11 +108,6 @@ test('Genera correctamente el vector inicial', function () {
         ->toEqual([0, 0, 0, 1]);
 });
 
-/*
-|--------------------------------------------------------------------------
-| PRUEBAS DE MATRICES Y PROYECCIONES
-|--------------------------------------------------------------------------
-*/
 
 test('La matriz de Markov tiene filas estocasticas', function () {
     $servicio = new MarkovService();

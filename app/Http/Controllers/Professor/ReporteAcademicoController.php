@@ -9,9 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-/**
- * Descarga en CSV (abre en Excel) de los reportes académicos del profesor.
- */
 class ReporteAcademicoController extends Controller
 {
     public const TIPOS = [
@@ -31,7 +28,6 @@ class ReporteAcademicoController extends Controller
         $curso = $filtros['curso'] ?? null;
         $examen = $filtros['examen'] ?? null;
 
-        // Solo cursos / exámenes propios.
         abort_if($curso && ! Curso::where('id', $curso)->where('profesor_id', $profesor->id)->exists(), 404);
         abort_if($examen && ! $reportes->examenes($profesor)->contains('id', $examen), 404);
 
@@ -41,7 +37,7 @@ class ReporteAcademicoController extends Controller
 
         return response()->streamDownload(function () use ($cabecera, $filas) {
             $salida = fopen('php://output', 'w');
-            fwrite($salida, "\xEF\xBB\xBF"); // UTF-8 para Excel
+            fwrite($salida, "\xEF\xBB\xBF");
 
             fputcsv($salida, $cabecera);
 
@@ -53,7 +49,6 @@ class ReporteAcademicoController extends Controller
         }, $nombre, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
-    /** @return array{0: array<int,string>, 1: iterable<array>} */
     private function datos(string $tipo, AcademicReportService $r, $profesor, ?int $curso, ?int $examen): array
     {
         $n = fn ($v) => $v === null ? '' : round((float) $v, 1);
@@ -113,7 +108,6 @@ class ReporteAcademicoController extends Controller
         };
     }
 
-    /** Evita que Excel interprete texto del usuario como fórmula. */
     private function seguro($valor)
     {
         if (! is_string($valor)) {

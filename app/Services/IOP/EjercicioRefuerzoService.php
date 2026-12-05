@@ -8,19 +8,12 @@ use InvalidArgumentException;
 
 class EjercicioRefuerzoService
 {
-    /**
-     * Categorías compatibles con Maximin.
-     */
     public const TIPOS = [
         'teorico',
         'practico',
         'visual',
     ];
 
-    /**
-     * Obtiene ejercicios activos de una lección
-     * correspondientes a la categoría recomendada.
-     */
     public function buscar(
         int $leccionId,
         string $tipo
@@ -40,10 +33,6 @@ class EjercicioRefuerzoService
             ->get();
     }
 
-    /**
-     * Obtiene ejercicios a partir de una recomendación
-     * Maximin que ya está registrada.
-     */
     public function buscarPorRecomendacion(
         int $recomendacionId
     ) {

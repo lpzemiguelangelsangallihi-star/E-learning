@@ -62,7 +62,6 @@
     @endif
 
 
-    {{-- Ventana emergente: inscribirse con código --}}
     <div
         x-show="open"
         x-cloak

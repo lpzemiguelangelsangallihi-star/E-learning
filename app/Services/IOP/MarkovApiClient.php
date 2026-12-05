@@ -144,14 +144,12 @@ class MarkovApiClient
             );
         }
     
-        // Comprobar que Java no ha modificado los conteos.
         if ($data['conteos'] !== $conteos) {
             throw new RuntimeException(
                 'Los conteos recibidos no coinciden.'
             );
         }
     
-        // Comprobar la coherencia de las probabilidades.
         $completa = true;
     
         foreach ($conteos as $i => $fila) {

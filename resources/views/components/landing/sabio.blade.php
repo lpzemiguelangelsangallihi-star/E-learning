@@ -1,4 +1,3 @@
-{{-- Mascota de la página de inicio. landing.js la coloca junto al panel académico. --}}
 <div class="lp-sabio" data-sabio hidden>
     <p class="lp-bubble" aria-live="polite"><span data-sabio-text>¡Hola! Soy Sabio, tu guía de estudio.</span></p>
     <button type="button" class="lp-sabio-btn" aria-label="Hablar con Sabio">

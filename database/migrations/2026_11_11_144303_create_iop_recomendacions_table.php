@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     
 
 public function up(): void
@@ -16,12 +13,10 @@ public function up(): void
     Schema::create('iop_recomendaciones', function (Blueprint $table) {
         $table->id();
 
-        // users.id = BIGINT UNSIGNED
         $table->foreignId('estudiante_id')
             ->constrained('users')
             ->restrictOnDelete();
 
-        // lecciones.id = INT con signo
         $table->integer('leccion_id');
 
         $table->foreign('leccion_id')
@@ -29,7 +24,6 @@ public function up(): void
             ->on('lecciones')
             ->restrictOnDelete();
 
-        // iop_modelos_decision.id = BIGINT UNSIGNED
         $table->foreignId('modelo_decision_id')
             ->constrained('iop_modelos_decision')
             ->restrictOnDelete();
@@ -50,9 +44,6 @@ public function up(): void
     });
 }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('iop_recomendaciones');

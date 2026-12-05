@@ -14,12 +14,6 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Materiales de un tema: archivos, enlaces y videos.
- *
- * - archivo / enlace  -> tabla `materiales`
- * - video             -> tabla `videos` (enlace YouTube/Vimeo o archivo subido)
- */
 class MaterialController extends Controller
 {
     use ResolvesCourseContent;
@@ -56,7 +50,7 @@ class MaterialController extends Controller
                         'required',
                         'file',
                         'mimes:pdf,jpg,jpeg,png,gif,webp,doc,docx,ppt,pptx,xls,xlsx,txt,zip',
-                        'max:10240', // 10 MB
+                        'max:10240',
                     ],
                 ]);
 
@@ -89,14 +83,14 @@ class MaterialController extends Controller
                 $mensaje = 'Enlace agregado correctamente.';
                 break;
 
-            default: // video
+            default:
                 $request->validate([
                     'video_url' => ['nullable', 'url', 'max:500'],
                     'video_archivo' => [
                         'nullable',
                         'file',
                         'mimetypes:video/mp4,video/webm,video/quicktime',
-                        'max:102400', // 100 MB
+                        'max:102400',
                     ],
                     'duracion' => ['nullable', 'integer', 'min:0', 'max:10000'],
                 ]);

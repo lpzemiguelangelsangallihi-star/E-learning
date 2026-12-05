@@ -1,7 +1,6 @@
 import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 
-//notis en tiempo real//
 window.Pusher = Pusher;
 
 const escapar = (texto) => {
@@ -28,12 +27,10 @@ const actualizarContador = (total) => {
 const insertarEnBandeja = (n) => {
     const lista = document.querySelector('[data-notif-list]');
 
-    // Solo en la primera página y si el filtro admite no leídas.
     if (!lista || lista.dataset.notifFiltro === 'leidas' || lista.dataset.notifPagina !== '1') {
         return;
     }
 
-    // Quita el estado vacío si estaba visible.
     lista.querySelector('[data-notif-vacio]')?.remove();
     if (!lista.querySelector('article')) {
         lista.innerHTML = '';
@@ -89,10 +86,6 @@ const mostrarToast = (n) => {
     });
 };
 
-/**
- * Vuelve a pedir la página actual y reemplaza solo los bloques marcados con
- * data-live-refresh (p. ej. "Por hacer" y la lista de evaluaciones).
- */
 const refrescarBloques = async () => {
     const bloques = document.querySelectorAll('[data-live-refresh]');
 
@@ -120,7 +113,6 @@ const refrescarBloques = async () => {
             }
         });
     } catch (e) {
-        // Sin conexión: el bloque se actualizará en la próxima carga.
     }
 };
 
@@ -142,7 +134,6 @@ const iniciar = () => {
         wssPort: import.meta.env.VITE_REVERB_PORT ?? 443,
         forceTLS: esquema === 'https',
         enabledTransports: ['ws', 'wss'],
-        // Autenticación del canal privado con la sesión web y el token CSRF.
         authEndpoint: '/broadcasting/auth',
         auth: {
             headers: {

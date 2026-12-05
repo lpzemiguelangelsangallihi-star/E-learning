@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Storage;
 
 require_once __DIR__.'/../../Support/EvaluacionHelpers.php';
 
-/* Tareas: ver, entregar, calificar, retroalimentación y acceso a archivos. */
 
 it('muestra la tarea publicada al estudiante inscrito', function () {
     $esc = evalEscenario();
@@ -116,13 +115,9 @@ it('guarda el archivo en almacenamiento privado y solo lo descarga su dueño o e
     $entrega = Entrega::firstOrFail();
     Storage::disk('local')->assertExists($entrega->archivo);
 
-    // El estudiante descarga su propio archivo.
     $this->get(route('student.evaluations.task.download', $tarea))->assertOk();
 
-    // Otro estudiante inscrito, sin entrega, no obtiene nada.
     
-    // Otro estudiante inscrito, sin entrega,
-    // no puede descargar el archivo.
     $otro = evalUsuario('estudiante');
 
     Inscripcion::create([
@@ -137,14 +132,12 @@ it('guarda el archivo en almacenamiento privado y solo lo descarga su dueño o e
         ->get(route('student.evaluations.task.download', $tarea))
         ->assertNotFound();
 
-    // El profesor propietario sí puede descargarlo.
     $this->flushSession();
 
     $this->actingAs($esc->profesor)
         ->get(route('professor.tasks.download', [$tarea, $entrega]))
         ->assertOk();
 
-    // Un profesor ajeno no tiene autorización.
     $otroProfesor = evalUsuario('profesor');
 
     $this->flushSession();
@@ -189,7 +182,6 @@ it('el profesor califica, el estudiante ve nota y retroalimentación y ya no pue
 
     expect($entrega->fresh()->respuesta)->toBe('Mi trabajo');
 
-    // Recalificar actualiza la misma calificación (sin duplicar).
     $this->flushSession();
     $this->actingAs($esc->profesor)
         ->put(route('professor.tasks.grade', [$tarea, $entrega]), ['calificacion' => 18]);

@@ -26,7 +26,6 @@
                 :description="'Última calificación: ' . ($seguimiento->ultima_calificacion ?? '—') . ' · Ciclo actual: ' . $seguimiento->ciclo_actual" />
         </div>
 
-        {{-- GUÍA DEL SIGUIENTE PASO --}}
         @php
             $estadoAsignacion = $asignacion?->estado;
             $mensajeSiguientePaso = match (true) {
@@ -65,7 +64,6 @@
                 <p class="mt-1">{{ $mensajeSiguientePaso }}</p>
             </x-ui.alert>
         </div>
-        {{-- EJERCICIO DE REFUERZO ASIGNADO --}}
         <x-ui.card>
             <h2 class="mb-4 text-base font-bold text-slate-800">
                 Ejercicio de refuerzo asignado
@@ -80,7 +78,6 @@
                             {{ ucfirst(str_replace('_', ' ', $asignacion->estado)) }}
                         </x-ui.badge>
                     </div>
-                    {{-- TIPO DE REFUERZO --}}
                     <div class="mt-3">
                         <p class="text-sm text-gray-500">
                             Tipo de refuerzo
@@ -89,7 +86,6 @@
                             {{ ucfirst($ejercicio->tipo) }}
                         </p>
                     </div>
-                    {{-- DESCRIPCIÓN --}}
                     <div class="mt-4">
                         <p class="text-sm font-semibold">
                             Descripción
@@ -98,7 +94,6 @@
                             {{ $ejercicio->descripcion }}
                         </p>
                     </div>
-                    {{-- INSTRUCCIONES --}}
                     <div class="mt-4">
                         <p class="text-sm font-semibold">
                             Instrucciones
@@ -107,7 +102,6 @@
                             {{ $ejercicio->instrucciones }}
                         </p>
                     </div>
-                    {{-- RECURSO EDUCATIVO --}}
                     @if ($ejercicio->url_recurso)
                         <div class="mt-4">
                             <x-ui.button :href="$ejercicio->url_recurso" target="_blank" rel="noopener noreferrer"
@@ -116,24 +110,20 @@
                             </x-ui.button>
                         </div>
                     @endif
-                    {{-- ENTREGA DEL EJERCICIO --}}
                     <div class="mt-6 border-t pt-5">
                         <h4 class="mb-3 text-base font-semibold text-gray-900">
                             Mi respuesta
                         </h4>
-                        {{-- MENSAJE DE ÉXITO --}}
                         @if (session()->has('mensaje_refuerzo'))
                             <div class="mb-4 rounded-xl border border-green-100 bg-green-50 p-3 text-sm text-green-800">
                                 {{ session('mensaje_refuerzo') }}
                             </div>
                         @endif
-                        {{-- FORMULARIO DE ENTREGA --}}
                         @if (in_array(
                             $asignacion->estado,
                             ['asignado', 'requiere_correccion'],
                             true
                         ))
-                            {{-- RETROALIMENTACIÓN DEL PROFESOR --}}
                             @if ($asignacion->estado === 'requiere_correccion')
                                 <div class="mb-4 rounded-xl border border-amber-100 bg-amber-50 p-4">
                                     <p class="font-semibold text-amber-900">
@@ -190,7 +180,6 @@
                                     </span>
                                 </x-ui.button>
                             </form>
-                        {{-- EJERCICIO EN REVISIÓN --}}
                         @elseif ($asignacion->estado === 'en_revision')
                             <div class="rounded-xl border border-blue-100 bg-blue-50 p-4">
                                 <p class="font-semibold text-blue-900">
@@ -215,7 +204,6 @@
                                     </p>
                                 @endif
                             </div>
-                        {{-- EJERCICIO COMPLETADO --}}
                         @elseif ($asignacion->estado === 'completado')
                             <div class="rounded-xl border border-green-100 bg-green-50 p-4">
                                 <p class="font-semibold text-green-900">
@@ -244,7 +232,6 @@
                             </div>
                         @endif
                     </div>
-                    {{-- FECHA DE ASIGNACIÓN --}}
                     <div class="mt-5 border-t pt-3 text-xs text-gray-500">
                         Asignado el:
                         {{ $asignacion->asignado_en?->format('d/m/Y H:i')
@@ -265,7 +252,6 @@
                 </p>
             @endif
         </x-ui.card>
-        {{-- HISTORIAL COMPLETO DE REFUERZOS IOP --}}
         <x-ui.card>
             <h2 class="text-base font-bold text-slate-800">
                 Historial de refuerzos adaptativos
@@ -281,8 +267,6 @@
                         $rec = $ciclo->recomendacion;
                         $actividad = $rec?->asignacionRefuerzo;
                         $ejercicioHistorico = $actividad?->ejercicio;
-                        // La evaluación del ciclo siguiente
-                        // mide el refuerzo del ciclo actual.
                         $evaluacion = $evaluacionesPorCiclo->get(
                             (int) $ciclo->ciclo
                         );
@@ -358,7 +342,6 @@
                                 </p>
                             </div>
                         </div>
-                        {{-- JUSTIFICACIÓN MATEMÁTICA MAXIMIN --}}
                         @if ($rec && is_array($rec->matriz_utilizada))
                             <details class="mt-4 rounded-lg border border-gray-200 bg-white p-4">
                                 <summary class="cursor-pointer font-semibold text-gray-900">
@@ -531,7 +514,6 @@
                 @endforelse
             </div>
         </x-ui.card>
-        {{-- HISTORIAL DE TRANSICIONES --}}
         <x-ui.card>
             <h2 class="mb-4 text-base font-bold text-slate-800">
                 Historial de transiciones

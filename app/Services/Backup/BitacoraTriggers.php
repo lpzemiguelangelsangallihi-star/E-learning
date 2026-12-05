@@ -5,23 +5,14 @@ namespace App\Services\Backup;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-/**
- * Recrea los triggers de auditoría de usuarios después de una restauración.
- *
- * El respaldo generado por la aplicación no incluye triggers, y al hacer
- * DROP TABLE sobre `users` MySQL los elimina. Este servicio los vuelve a
- * crear para que la bitácora siga funcionando después de restaurar.
- */
 class BitacoraTriggers
 {
-    /** @var array<int, string> */
     private const NOMBRES = [
         'bitacoras_users_after_insert',
         'bitacoras_users_after_update',
         'bitacoras_users_before_delete',
     ];
 
-    /** @var array<int, array{0: string, 1: string, 2: string, 3: string}> */
     private const EVENTOS = [
         ['bitacoras_users_after_insert', 'AFTER INSERT', 'NEW', 'Se creó'],
         ['bitacoras_users_after_update', 'AFTER UPDATE', 'NEW', 'Se actualizó'],
@@ -49,8 +40,6 @@ class BitacoraTriggers
                 );
             }
         } catch (\Throwable $e) {
-            // No se debe considerar fallida toda la restauración solo porque
-            // el archivo restaurado no tenga la estructura esperada.
             Log::warning(
                 'No se pudieron recrear los triggers de bitácoras después de restaurar: '
                 .$e->getMessage()

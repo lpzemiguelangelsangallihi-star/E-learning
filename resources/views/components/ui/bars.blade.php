@@ -1,5 +1,5 @@
 @props([
-    'items' => [],   // [['label' => 'Cursos', 'value' => 8, 'color' => '#2563EB', 'icon' => 'fa-solid fa-book-open'], ...]
+    'items' => [],
 ])
 
 @php

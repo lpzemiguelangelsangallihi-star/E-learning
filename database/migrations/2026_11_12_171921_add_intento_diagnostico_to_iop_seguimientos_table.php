@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('iop_seguimientos', function (Blueprint $table) {
-            // intentos_examen.id es INT con signo.
             $table->integer('intento_diagnostico_id')
                 ->nullable();
 

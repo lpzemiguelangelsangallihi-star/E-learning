@@ -133,10 +133,6 @@ class CourseController extends Controller
 
     public function destroy(Curso $curso)
     {
-        /*
-         * Evitamos eliminar cursos que tengan
-         * estudiantes inscritos.
-         */
         if ($curso->inscripciones()->exists()) {
 
             return back()->with(

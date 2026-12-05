@@ -120,7 +120,6 @@ class RestoreDatabase extends Command
             return 1;
         }
 
-        // El respaldo no incluye triggers, así que se recrean al final.
         $triggers->recreate();
 
         $this->info("Base de datos restaurada desde '{$filename}'.");
@@ -128,13 +127,8 @@ class RestoreDatabase extends Command
         return 0;
     }
 
-    /**
-     * @param array<int, string> $statements
-     */
     private function restoreMysql(array $statements): void
     {
-        // MySQL/MariaDB no permite transacciones reales con DROP/CREATE TABLE:
-        // cada DDL confirma automáticamente. Por eso no se usa DB::transaction.
         DB::unprepared('SET NAMES utf8mb4');
         DB::unprepared('SET FOREIGN_KEY_CHECKS = 0');
 
@@ -147,9 +141,6 @@ class RestoreDatabase extends Command
         }
     }
 
-    /**
-     * @param array<int, string> $statements
-     */
     private function restoreSqlite(array $statements): void
     {
         foreach ($statements as $statement) {
@@ -157,9 +148,6 @@ class RestoreDatabase extends Command
         }
     }
 
-    /**
-     * @param array<int, string> $statements
-     */
     private function contieneCreateTable(array $statements): bool
     {
         foreach ($statements as $statement) {
@@ -171,11 +159,6 @@ class RestoreDatabase extends Command
         return false;
     }
 
-    /**
-     * Evita que un archivo subido cambie de base de datos o cree usuarios.
-     *
-     * @param array<int, string> $statements
-     */
     private function buscarSentenciaPeligrosa(array $statements): ?string
     {
         $prefijos = [

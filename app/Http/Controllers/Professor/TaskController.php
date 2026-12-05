@@ -18,7 +18,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
-/** Tareas del profesor: CRUD, estados y calificación de entregas. */
 class TaskController extends Controller
 {
     public function __construct(
@@ -188,7 +187,6 @@ class TaskController extends Controller
         $estadoAnterior = $tarea->estado;
         $tarea->update(['estado' => $estado]);
 
-        // Al publicar por primera vez, avisar a los estudiantes inscritos activos.
         if ($estado === 'publicada' && $estadoAnterior !== 'publicada') {
             $cursoId = $tarea->leccion?->modulo?->curso?->id;
 
@@ -220,7 +218,6 @@ class TaskController extends Controller
         return back()->with('success', "Tarea {$estado}.");
     }
 
-    /** Entregas de una tarea. */
     public function submissions(Tarea $tarea)
     {
         $tarea->load('leccion.modulo.curso');
@@ -263,7 +260,6 @@ class TaskController extends Controller
         return back()->with('success', 'Calificación guardada.');
     }
 
-    /** Descarga privada del archivo que subió el estudiante. */
     public function download(Tarea $tarea, Entrega $entrega)
     {
         $tarea->load('leccion.modulo.curso');

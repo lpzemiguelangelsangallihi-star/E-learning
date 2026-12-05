@@ -15,9 +15,6 @@ class EvaluationController extends Controller
     ) {
     }
 
-    /**
-     * Evaluaciones pendientes.
-     */
     public function index()
     {
         $pendientes = $this->paginar($this->evaluaciones->pending(Auth::id()), 12);
@@ -25,9 +22,6 @@ class EvaluationController extends Controller
         return view('student.evaluations.index', compact('pendientes'));
     }
 
-    /**
-     * Historial de evaluaciones.
-     */
     public function history()
     {
         $historial = $this->paginar($this->evaluaciones->history(Auth::id()), 20);

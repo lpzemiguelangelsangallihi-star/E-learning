@@ -26,21 +26,11 @@ use App\Services\IOP\MatrizPersonalIOPService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Página pública
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Notificaciones del usuario autenticado
-|--------------------------------------------------------------------------
-*/
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified', 'role:estudiante'])
     ->prefix('notificaciones')
     ->name('notificaciones.')
@@ -50,15 +40,6 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified',
             ->name('leida');
     });
 
-/*
-|--------------------------------------------------------------------------
-| Dashboard general después del login
-|--------------------------------------------------------------------------
-|
-| Jetstream redirige aquí.
-| Según el rol, enviamos al usuario a su módulo.
-|
-*/
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
@@ -82,11 +63,6 @@ Route::middleware([
     })
     ->name('dashboard');
 
-/*
-|--------------------------------------------------------------------------
-| ADMINISTRADOR
-|--------------------------------------------------------------------------
-*/
 
 Route::middleware([
     'auth:sanctum',
@@ -98,11 +74,6 @@ Route::middleware([
     ->name('admin.')
     ->group(function () {
 
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -111,11 +82,6 @@ Route::middleware([
             [BitacoraController::class, 'index']
         )->name('bitacora.index');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Usuarios
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/usuarios', [UserController::class, 'index'])->name('users.index');
         Route::get('/usuarios/crear', [UserController::class, 'create'])->name('users.create');
@@ -125,11 +91,6 @@ Route::middleware([
         Route::patch('/usuarios/{user:ulid}/estado', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
         Route::delete('/usuarios/{user:ulid}', [UserController::class, 'destroy'])->name('users.destroy');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Cursos
-        |--------------------------------------------------------------------------
-        */
 
         Route::get(
             '/cursos',
@@ -146,11 +107,6 @@ Route::middleware([
             [AdminCourseController::class, 'destroy']
         )->name('courses.destroy');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Respaldos
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/backups', [BackupController::class, 'index'])->name('backups.index');
         Route::post('/backups', [BackupController::class, 'store'])->name('backups.store');
@@ -158,22 +114,12 @@ Route::middleware([
         Route::get('/backups/{backup}', [BackupController::class, 'show'])->name('backups.download');
         Route::post('/backups/{backup}/restore', [BackupController::class, 'restore'])->name('backups.restore');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Estadísticas
-        |--------------------------------------------------------------------------
-        */
 
         Route::get(
             '/estadisticas',
             [StatisticsController::class, 'index']
         )->name('statistics.index');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Perfil
-        |--------------------------------------------------------------------------
-        */
 
         Route::get(
             '/perfil',
@@ -185,11 +131,6 @@ Route::middleware([
             [ProfileController::class, 'update']
         )->name('profile.update');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Configuración
-        |--------------------------------------------------------------------------
-        */
 
         Route::get(
             '/configuracion',
@@ -203,11 +144,6 @@ Route::middleware([
 
     });
 
-/*
-|--------------------------------------------------------------------------
-| PROFESOR
-|--------------------------------------------------------------------------
-*/
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
@@ -281,11 +217,6 @@ Route::middleware([
 
     });
 
-/*
-|--------------------------------------------------------------------------
-| ESTUDIANTE
-|--------------------------------------------------------------------------
-*/
 
 Route::middleware([
     'auth:sanctum',
@@ -361,15 +292,6 @@ Route::middleware([
 
 require __DIR__.'/academico.php';
 
-/*
-|--------------------------------------------------------------------------
-| Archivos académicos privados
-|--------------------------------------------------------------------------
-|
-| Los materiales, videos y adjuntos de tareas se sirven solo a usuarios
-| con acceso al curso correspondiente.
-|
-*/
 Route::middleware(['auth', 'signed', 'throttle:archivos'])
     ->prefix('archivos')
     ->name('files.')
@@ -384,11 +306,6 @@ Route::middleware(['auth', 'signed', 'throttle:archivos'])
             ->name('tarea');
     });
 
-/*
-|--------------------------------------------------------------------------
-| INVESTIGACIÓN OPERATIVA II - ESTUDIANTE
-|--------------------------------------------------------------------------
-*/
 
 Route::middleware([
     'auth:sanctum',

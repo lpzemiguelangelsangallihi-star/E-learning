@@ -37,8 +37,6 @@ class AuditarIntegridadIOP extends Command
 
             $numeroActual = (int) $seguimiento->ciclo_actual;
 
-            // En S4 no existe un nuevo refuerzo:
-            // la última evaluación cerró el seguimiento.
             $ultimoCicloEsperado =
                 $seguimiento->estado_actual === 'S4'
                     ? $numeroActual - 1
@@ -118,8 +116,6 @@ class AuditarIntegridadIOP extends Command
                 }
             }
 
-            // Cada transición debe corresponder a
-            // un refuerzo del ciclo anterior.
             for ($numero = 1; $numero <= $numeroActual; $numero++) {
                 $transicion = $transiciones->get($numero);
 

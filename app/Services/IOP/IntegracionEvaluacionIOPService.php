@@ -24,9 +24,6 @@ public function __construct(
     private MatrizMarkovService $matrices
 ) {}
 
-    /**
-     * Obtiene un intento finalizado y su nota en escala 0-100.
-     */
     private function obtenerIntento(int $intentoId): array
     {
         $intento = IntentoExamen::with('examen')
@@ -51,11 +48,6 @@ public function __construct(
         return [$intento, $nota];
     }
 
-    /**
-     * Primera evaluación diagnóstica.
-     *
-     * Crea una recomendación Maximin e inicia a0.
-     */
     public function procesarDiagnostico(
         int $intentoId
     ): IopSeguimiento {
@@ -71,7 +63,6 @@ public function __construct(
                         'El examen no está configurado como diagnóstico IOP.',
                 ]);
             }
-            // Serializa el procesamiento para el estudiante.
             User::whereKey($intento->estudiante_id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -84,7 +75,6 @@ public function __construct(
                 ->first();
 
             if ($existente) {
-                // Repetir el mismo diagnóstico es seguro.
                 if (
                     (int) $existente->intento_diagnostico_id
                     === (int) $intento->id
@@ -94,7 +84,6 @@ public function __construct(
                     return $existente;
                 }
 
-                // Nunca sobrescribir un seguimiento previo.
                 throw ValidationException::withMessages([
                     'seguimiento' =>
                         'Ya existe un seguimiento para esta lección. '
@@ -108,12 +97,9 @@ public function __construct(
                 $leccionId,
                 (float) $nota
             );             
-            // Asignar automáticamente el ejercicio que
-            // corresponde a la alternativa Maximin.
             $this->asignaciones->asignar(
                 (int) $recomendacion->id
             );             
-            // Iniciar el seguimiento académico.
             $seguimiento = $this->seguimientos->iniciar(
                 (int) $recomendacion->id
             );
@@ -127,12 +113,6 @@ public function __construct(
             return $seguimiento->refresh();
         });
     }
-    /**
-     * Procesa una evaluación real de refuerzo.
-     *
-     * Verifica el ciclo actual, registra Markov,
-     * comprueba S4 y genera el siguiente refuerzo.
-     */
     
 public function procesarSeguimiento(
     int $intentoId
@@ -154,7 +134,6 @@ public function procesarSeguimiento(
                 ]);
             }
 
-            // Serializar las operaciones del estudiante.
             User::query()
                 ->whereKey($intento->estudiante_id)
                 ->lockForUpdate()
@@ -170,8 +149,6 @@ public function procesarSeguimiento(
 
             $referencia = 'intento_examen:' . $intento->id;
 
-            // Repetir una evaluación procesada
-            // nunca genera otro ciclo.
             $existente = IopTransicion::query()
                 ->where('referencia_externa', $referencia)
                 ->first();
@@ -218,7 +195,6 @@ public function procesarSeguimiento(
                 ]);
             }
 
-            // Impedir mezclar simulaciones con datos reales.
             if ($seguimiento->transiciones()
                 ->where('origen', 'simulacion')
                 ->exists()
@@ -245,8 +221,6 @@ public function procesarSeguimiento(
                 ]);
             }
 
-            // Consultar el ciclo que el estudiante
-            // debe completar antes de esta evaluación.
             $cicloActual = $seguimiento->ciclosRefuerzo()
                 ->where('ciclo', $seguimiento->ciclo_actual)
                 ->with('recomendacion.asignacionRefuerzo')
@@ -282,8 +256,6 @@ public function procesarSeguimiento(
                 ]);
             }
 
-            // La evaluación debe ocurrir después
-            // de aprobar el ejercicio.
             if (
                 !$intento->fecha_fin->greaterThan(
                     $asignacion->completado_en
@@ -296,7 +268,6 @@ public function procesarSeguimiento(
                 ]);
             }
 
-            // Mantener el orden de las evaluaciones.
             $ultimaTransicion = $seguimiento->transiciones()
                 ->orderByDesc('ciclo')
                 ->first();
@@ -351,7 +322,6 @@ public function procesarSeguimiento(
                 }
             }
 
-            // 1. Registrar la transición académica real.
             $transicion = $this->seguimientos
                 ->registrarEvaluacion(
                     (int) $seguimiento->id,
@@ -360,14 +330,11 @@ public function procesarSeguimiento(
                     $referencia
                 );
 
-            // 2. Comprobar la consolidación del aprendizaje.
             $consolidado = $this->consolidacion
                 ->consolidarSiCorresponde(
                     (int) $seguimiento->id
                 );
 
-            // 3. Si no alcanzó S4, preparar
-            //    automáticamente la siguiente actividad.
             if (!$consolidado) {
                 $this->ciclosRefuerzo->generarSiguiente(
                     (int) $transicion->id
@@ -378,9 +345,6 @@ public function procesarSeguimiento(
             return $transicion->refresh();
         });
 
-        // Actualizar la matriz estadística después
-        // de registrar correctamente la transición.
-        // Un fallo estadístico no revierte la evaluación.
         try {
             $leccionId = $transicion->seguimiento()
                 ->value('leccion_id');

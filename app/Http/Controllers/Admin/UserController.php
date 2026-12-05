@@ -381,7 +381,6 @@ class UserController extends Controller
             'estado' => $nuevoEstado,
         ]);
 
-        // Cierra de inmediato las sesiones abiertas del usuario desactivado.
         if ($nuevoEstado === 'inactivo' && Schema::hasTable('sessions')) {
             DB::table('sessions')
                 ->where('user_id', $user->id)

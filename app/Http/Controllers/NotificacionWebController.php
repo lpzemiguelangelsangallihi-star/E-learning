@@ -11,7 +11,6 @@ use Illuminate\View\View;
 
 class NotificacionWebController extends Controller
 {
-    /** Bandeja exclusiva del estudiante y avisos de tareas próximas a vencer. */
     public function index(Request $request, RecordatorioTareasService $recordatorios): View
     {
         abort_unless($request->user()->rol?->nombre === 'estudiante', 403);
@@ -44,7 +43,6 @@ class NotificacionWebController extends Controller
         ]);
     }
 
-    /** Marca como leída solo una notificación del estudiante autenticado. */
     public function marcarLeida(Request $request, Notificacion $notificacion): RedirectResponse
     {
         abort_unless($request->user()->rol?->nombre === 'estudiante', 403);

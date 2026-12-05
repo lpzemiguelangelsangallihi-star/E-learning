@@ -33,9 +33,6 @@ class Leccion extends Model
         return $this->belongsTo(Modulo::class, 'modulo_id');
     }
 
-    /**
-     * @return array<string, string>
-     */
     protected function relacionesDeRuta(): array
     {
         return [

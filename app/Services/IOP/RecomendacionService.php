@@ -26,7 +26,6 @@ public function __construct(
         float $calificacion
     ): IopRecomendacion {
 
-        // Validar los datos antes de registrar una recomendación.
         Validator::make([
             'estudiante_id' => $estudianteId,
             'leccion_id' => $leccionId,
@@ -53,7 +52,6 @@ public function __construct(
                 ]);
             }
             
-            // Construir la matriz adaptada a la nota obtenida.
             
 $matrizInicial = $this->adaptador->adaptar(
     $modelo->matriz_utilidades,
@@ -67,7 +65,6 @@ $matrizAdaptada = $this->matrizPersonal->adaptar(
 );
 
 
-            // Aplicar Maximin a las utilidades adaptadas.
             $resultado = $this->maximin->recomendar(
                 $matrizAdaptada
             );

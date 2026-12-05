@@ -21,7 +21,6 @@
 <x-guest-layout>
     <div class="auth-bg flex items-center justify-center px-4 py-10 sm:px-6">
 
-        {{-- Fondo animado: líneas fluidas + luces en la paleta azul, acento amarillo --}}
         <svg class="auth-swirl" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
                 <linearGradient id="authLineA" x1="0" y1="0" x2="1" y2="1">
@@ -45,9 +44,7 @@
         <div class="auth-orb -bottom-24 right-0 h-96 w-96 bg-[#1E3A8A]/70" style="animation-delay: -6s"></div>
         <div class="auth-orb left-1/2 top-1/3 h-52 w-52 bg-[#EAB308]/10" style="animation-delay: -3s"></div>
 
-        {{-- Figuras de aprendizaje que flotan y siguen el cursor --}}
         @php
-            // [contenido, icono|texto, izquierda %, arriba %, tamaño px, profundidad, retraso s, duración s, dorado, solo escritorio]
             $floaters = [
                 ['i', 'fa-atom',                  8, 14, 68, 28, 0.0, 7.0, false, false],
                 ['i', 'fa-calculator',           18, 62, 62, 18, 0.6, 8.0, false, false],

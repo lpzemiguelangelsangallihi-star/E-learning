@@ -3,7 +3,6 @@
     description="Consulta y administra los cursos de la plataforma."
 >
 
-    {{-- Mensajes --}}
     @if (session('success'))
 
         <div
@@ -52,7 +51,6 @@
     @endif
 
 
-    {{-- Filtros --}}
     <x-ui.card class="mb-6">
 
         <form
@@ -65,7 +63,6 @@
             "
         >
 
-            {{-- Buscar --}}
             <div>
 
                 <label
@@ -119,7 +116,6 @@
             </div>
 
 
-            {{-- Materia --}}
             <div>
 
                 <label
@@ -171,7 +167,6 @@
             </div>
 
 
-            {{-- Estado --}}
             <div>
 
                 <label
@@ -231,7 +226,6 @@
             </div>
 
 
-            {{-- Botones --}}
             <div class="flex gap-2">
 
                 <button
@@ -284,7 +278,6 @@
     </x-ui.card>
 
 
-    {{-- Tabla --}}
     <x-ui.card :padding="false">
 
         <div class="overflow-x-auto">
@@ -398,7 +391,6 @@
                             "
                         >
 
-                            {{-- Curso --}}
                             <td
                                 class="
                                     px-6 py-4
@@ -503,7 +495,6 @@
                             </td>
 
 
-                            {{-- Profesor --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -548,7 +539,6 @@
                             </td>
 
 
-                            {{-- Materia --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -566,7 +556,6 @@
                             </td>
 
 
-                            {{-- Estudiantes --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -595,7 +584,6 @@
                             </td>
 
 
-                            {{-- Estado --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -619,7 +607,6 @@
                             </td>
 
 
-                            {{-- Acciones --}}
                             <td
                                 class="
                                     whitespace-nowrap
@@ -635,7 +622,6 @@
                                     "
                                 >
 
-                                    {{-- Ocultar/publicar --}}
                                     @if ($curso->estado !== 'borrador')
 
                                         <form
@@ -696,7 +682,6 @@
                                     @endif
 
 
-                                    {{-- Eliminar --}}
                                     <form
                                         method="POST"
                                         action="{{
@@ -808,7 +793,6 @@
         </div>
 
 
-        {{-- Paginación --}}
         @if ($cursos->hasPages())
 
             <div

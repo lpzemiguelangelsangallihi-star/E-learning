@@ -11,7 +11,6 @@ class UsersSeeder extends Seeder
 {
     public function run(): void
     {
-        // Nunca crear cuentas demo fuera de desarrollo o pruebas.
         if (! app()->environment(['local', 'testing'])) {
             $this->command?->warn(
                 'UsersSeeder omitido: solo se ejecuta en entornos local/testing.'

@@ -9,7 +9,6 @@
         $otros = max(0, $stats['users'] - $stats['students'] - $stats['teachers']);
     @endphp
 
-    {{-- Bienvenida --}}
     <x-dashboard.hero
         class="mb-6"
         :eyebrow="now()->translatedFormat('l d \d\e F')"
@@ -36,7 +35,6 @@
         </x-slot:actions>
     </x-dashboard.hero>
 
-    {{-- Estadísticas --}}
     <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
         <x-ui.stat-card
@@ -78,12 +76,10 @@
         />
 
         <x-ui.stat-card title="Inscripciones activas" :value="$stats['activeEnrollments']" icon="fa-solid fa-clipboard-list" type="success" />
-        {{-- <x-ui.stat-card title="Progreso promedio" :value="$stats['averageProgress'] . '%'" icon="fa-solid fa-chart-line" type="success" /> --}}
         <x-ui.stat-card title="Eventos registrados" :value="$stats['activityEvents']" icon="fa-solid fa-clock-rotate-left" />
 
     </section>
 
-    {{-- Gráficas --}}
     <section class="mt-6 grid gap-6 lg:grid-cols-3">
 
         <x-ui.card>
@@ -138,10 +134,8 @@
 
     </section>
 
-    {{-- Contenido reciente --}}
     <section class="mt-6 grid gap-6 xl:grid-cols-2">
 
-        {{-- Usuarios recientes --}}
         <x-ui.card>
 
             <div class="mb-4">
@@ -182,7 +176,6 @@
 
         </x-ui.card>
 
-        {{-- Cursos recientes --}}
         <x-ui.card>
 
             <div class="mb-4">

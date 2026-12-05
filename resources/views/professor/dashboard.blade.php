@@ -9,7 +9,6 @@
         $borradores = max(0, $stats['courses'] - $stats['published']);
     @endphp
 
-    {{-- Bienvenida --}}
     <x-dashboard.hero
         class="mb-6"
         :eyebrow="now()->translatedFormat('l d \d\e F')"
@@ -38,7 +37,6 @@
         </x-slot:actions>
     </x-dashboard.hero>
 
-    {{-- 6 columnas: 3 + 2 tarjetas anchas, sin huecos en ningún ancho --}}
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
 
         <div class="lg:col-span-2">
@@ -88,7 +86,6 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
 
-        {{-- Entregas por calificar --}}
         <x-ui.card>
             <div class="mb-5 flex items-start justify-between gap-4">
                 <div>
@@ -136,7 +133,6 @@
             </div>
         </x-ui.card>
 
-        {{-- Próximos vencimientos --}}
         <x-ui.card>
             <div class="mb-5 flex items-start justify-between gap-4">
                 <div>
@@ -197,7 +193,6 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
 
-        {{-- Cursos recientes --}}
         <x-ui.card class="lg:col-span-2">
 
             <div class="mb-6 flex items-center justify-between gap-4">
@@ -270,7 +265,6 @@
 
         <div class="space-y-6">
 
-            {{-- Estado de los cursos --}}
             <x-ui.card>
                 <h2 class="text-base font-bold text-slate-800">Estado de tus cursos</h2>
                 <p class="mb-6 mt-1 text-sm text-slate-500">Publicados frente a pendientes.</p>
@@ -285,7 +279,6 @@
                 />
             </x-ui.card>
 
-            {{-- Accesos rápidos --}}
             <x-ui.card>
                 <h2 class="mb-4 text-base font-bold text-slate-800">Accesos rápidos</h2>
 

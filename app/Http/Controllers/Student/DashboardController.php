@@ -60,7 +60,6 @@ class DashboardController extends Controller
             ->where('estudiante_id', $estudianteId)
             ->value('experiencia_total');
 
-        // Tareas con fecha límite: alimentan el calendario y "Esta semana".
         $conFecha = $pendientes
             ->filter(fn (array $item) => $item['tipo'] === 'tarea' && $item['fecha_limite'] !== null)
             ->values();

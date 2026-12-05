@@ -10,7 +10,6 @@
 
 <div class="space-y-6">
 
-    {{-- Barra superior: título, progreso y tiempo --}}
     <x-ui.card>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
@@ -57,7 +56,6 @@
 
     <div class="grid gap-6 lg:grid-cols-[1fr_16rem]">
 
-        {{-- Pregunta actual --}}
         <x-ui.card>
             @if ($pregunta)
                 <div wire:key="pregunta-{{ $pregunta->id }}">
@@ -122,7 +120,6 @@
             @endif
         </x-ui.card>
 
-        {{-- Navegación --}}
         <div class="space-y-4">
             <x-ui.card>
                 <p class="mb-3 text-sm font-bold text-slate-800">Preguntas</p>

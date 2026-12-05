@@ -30,13 +30,10 @@ it('solo el administrador puede acceder a la página de respaldos', function () 
     $profesor = backupUsuario('profesor');
     $admin = backupUsuario('administrador');
 
-    // El profesor no debe acceder (redirigido a su panel)
     $this->actingAs($profesor)
         ->get(route('admin.backups.index'))
         ->assertRedirect(route('professor.dashboard'));
 
-    // El administrador no debe ser redirigido al panel del profesor
-    // (eso significaría que el role middleware lo bloquea incorrectamente)
     $response = $this->actingAs($admin)
         ->get(route('admin.backups.index'));
 

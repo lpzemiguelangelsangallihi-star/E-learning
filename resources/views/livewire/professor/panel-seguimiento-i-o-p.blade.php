@@ -41,7 +41,6 @@
     </div>
 
 
-    {{-- INDICADORES GENERALES --}}
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
@@ -66,7 +65,6 @@
 
     </div>
 
-    {{-- ALERTAS ACADÉMICAS IOP --}}
 
     @if (
         $estadisticas['correcciones'] > 0 ||
@@ -109,7 +107,6 @@
     @endif
 
 
-    {{-- FILTROS --}}
 
     <div class="flex flex-col gap-4 rounded-lg
                 border bg-white p-5 md:flex-row">
@@ -163,7 +160,6 @@
 
     </div>
 
-    {{-- TABLA DE SEGUIMIENTOS --}}
 
     <div class="overflow-hidden rounded-lg border bg-white">
 
@@ -188,7 +184,6 @@
                     @forelse ($seguimientos as $seguimiento)
 
                         @php
-                            // Obtener únicamente el ciclo vigente.
                             $cicloVigente = $seguimiento
                                 ->ciclosRefuerzo
                                 ->firstWhere(

@@ -25,10 +25,6 @@ class RevisionRefuerzosIOP extends Component
         $this->cerrarDetalle();
     }
 
-    /**
-     * Consulta únicamente asignaciones de los
-     * cursos que pertenecen al profesor.
-     */
     private function consultarAsignaciones()
     {
         return IopAsignacionRefuerzo::query()
@@ -41,9 +37,6 @@ class RevisionRefuerzosIOP extends Component
             );
     }
 
-    /**
-     * Seleccionar una entrega para revisión.
-     */
     public function verDetalle(int $id): void
     {
         $asignacion = $this->consultarAsignaciones()
@@ -65,9 +58,6 @@ class RevisionRefuerzosIOP extends Component
         $this->resetErrorBag();
     }
 
-    /**
-     * Aprobar una entrega.
-     */
     public function aprobar(
         EntregaRefuerzoService $servicio
     ): void {
@@ -77,9 +67,6 @@ class RevisionRefuerzosIOP extends Component
         );
     }
 
-    /**
-     * Solicitar correcciones al estudiante.
-     */
     public function solicitarCorreccion(
         EntregaRefuerzoService $servicio
     ): void {
@@ -118,7 +105,6 @@ class RevisionRefuerzosIOP extends Component
                 'La retroalimentación es demasiado extensa.',
         ]);
 
-        // Verificación adicional de propiedad del curso.
         $asignacion = $this->consultarAsignaciones()
             ->whereKey($this->asignacionId)
             ->firstOrFail();

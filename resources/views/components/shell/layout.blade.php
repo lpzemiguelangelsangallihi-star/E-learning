@@ -1,12 +1,12 @@
 @props([
     'title',
     'description' => null,
-    'role',            // Texto del rol: "Profesor", "Administrador", "Estudiante"
-    'panel',           // Subtítulo bajo la marca: "Panel del profesor"
-    'home',            // Ruta del dashboard
-    'items' => [],     // [etiqueta, ruta, activo(bool), icono]
-    'bell' => 0,       // null = sin campana · número = notificaciones sin leer
-    'flash' => false,  // mostrar mensajes de sesión (success / error / info)
+    'role',
+    'panel',
+    'home',
+    'items' => [],
+    'bell' => 0,
+    'flash' => false,
 ])
 
 @php
@@ -29,7 +29,6 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet">
 
-    {{-- Evita el parpadeo: decide rail / drawer antes de pintar --}}
     <script>
         (function () {
             try {
@@ -51,7 +50,6 @@
 
     <div class="shell-overlay" data-shell-overlay></div>
 
-    {{-- ============ SIDEBAR DE VIDRIO ============ --}}
     <aside class="shell-sidebar" data-shell-sidebar aria-label="Navegación principal">
 
         <div class="shell-brand">
@@ -99,7 +97,6 @@
         </div>
     </aside>
 
-    {{-- ============ CONTENIDO ============ --}}
     <div class="shell-main">
 
         <header class="shell-top">
@@ -130,7 +127,6 @@
                        aria-label="Ver notificaciones" title="Notificaciones">
                         <i class="fa-regular fa-bell" aria-hidden="true"></i>
 
-                        {{-- El contador se actualiza en tiempo real (resources/js/notificaciones.js) --}}
                         <span data-notif-badge data-count="{{ $bell }}"
                               class="{{ $bell > 0 ? 'flex' : 'hidden' }} absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-[#DC2626] px-1 text-[10px] font-bold text-white ring-2 ring-white">{{ $bell > 99 ? '99+' : $bell }}</span>
                     </a>

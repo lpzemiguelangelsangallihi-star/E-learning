@@ -12,7 +12,6 @@
 
 <div class="space-y-6">
 
-    {{-- Mensajes --}}
     @if ($mensaje)
         <div class="flex items-start gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700" role="status">
             <i class="fa-solid fa-circle-check mt-0.5" aria-hidden="true"></i>
@@ -27,7 +26,6 @@
         </div>
     @endif
 
-    {{-- Cabecera --}}
     <x-ui.card>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div class="min-w-0">
@@ -77,7 +75,6 @@
         @endif
     </x-ui.card>
 
-    {{-- Datos del examen --}}
     <x-ui.card>
         <h2 class="mb-4 text-base font-bold text-slate-800">Datos del examen</h2>
 
@@ -142,7 +139,6 @@
         </form>
     </x-ui.card>
 
-    {{-- Preguntas --}}
     <x-ui.card>
         <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 class="text-base font-bold text-slate-800">Preguntas</h2>
@@ -156,7 +152,6 @@
             @endif
         </div>
 
-        {{-- Formulario de pregunta --}}
         @if ($formAbierto)
             <form wire:submit="guardarPregunta" class="mb-6 space-y-5 rounded-xl border border-blue-200 bg-blue-50/40 p-5">
                 <h3 class="text-sm font-bold text-slate-800">
@@ -186,7 +181,6 @@
                     @error('q_texto') <p class="mt-1 text-xs text-[#DC2626]">{{ $message }}</p> @enderror
                 </div>
 
-                {{-- Opciones según el tipo --}}
                 @if ($q_tipo === 'verdadero_falso')
                     <div>
                         <p class="{{ $label }}">Respuesta correcta</p>
@@ -263,7 +257,6 @@
             </form>
         @endif
 
-        {{-- Lista --}}
         @if ($preguntas->isEmpty())
             <x-ui.empty
                 icon="fa-solid fa-circle-question"
@@ -320,7 +313,6 @@
         @endif
     </x-ui.card>
 
-    {{-- Banco de preguntas --}}
     @if (! $bloqueado)
         <x-ui.card>
             <h2 class="text-base font-bold text-slate-800">Banco de preguntas</h2>

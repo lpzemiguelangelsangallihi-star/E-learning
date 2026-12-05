@@ -19,9 +19,6 @@ class MarkovService
         private MarkovApiClient $apiClient
     ) {}
 
-    /**
-     * Verifica que P sea una matriz estocástica 4x4.
-     */
     public function validarMatriz(array $matriz): void
     {
         if (count($matriz) !== 4) {
@@ -61,7 +58,6 @@ class MarkovService
             }
         }
 
-        // S4 es absorbente en el modelo de refuerzo.
         $absorbente = [0, 0, 0, 1];
 
         foreach ($absorbente as $j => $valor) {
@@ -73,9 +69,6 @@ class MarkovService
         }
     }
 
-    /**
-     * Valida una distribución de probabilidad a0.
-     */
     public function validarVector(array $vector): void
     {
         if (count($vector) !== 4) {
@@ -108,9 +101,6 @@ class MarkovService
         }
     }
 
-    /**
-     * Multiplica dos matrices cuadradas 4x4.
-     */
     private function multiplicarMatrices(
         array $a,
         array $b
@@ -131,9 +121,6 @@ class MarkovService
         return $resultado;
     }
 
-    /**
-     * Calcula P^n mediante exponenciación binaria.
-     */
     public function potenciaMatriz(
         array $matriz,
         int $n
@@ -174,9 +161,6 @@ class MarkovService
         return $resultado;
     }
 
-    /**
-     * Calcula an = a0 * P^n.
-         */
 
     public function proyectar(
         array $vectorInicial,
@@ -220,7 +204,6 @@ class MarkovService
             }
         }
 
-        // Respaldo: algoritmo original PHP.
         $potencia = $this->potenciaMatriz(
             $matriz,
             $ciclos
@@ -238,16 +221,6 @@ class MarkovService
         return $resultado;
     }
 
-    /**
-     * Estima P utilizando las transiciones almacenadas.
-     *
-     * $origen:
-     * - simulacion: datos de prueba
-     * - evaluacion: evaluaciones reales
-     *
-     * Si una fila no tiene observaciones suficientes,
-     * se devuelve null para esa fila.
-     */
     public function estimarMatriz(
         string $origen = 'simulacion',
         ?int $leccionId = null,
@@ -267,7 +240,6 @@ class MarkovService
 
         $estados = ['S1', 'S2', 'S3', 'S4'];
 
-        // Matriz de conteos, inicialmente en cero.
         $conteos = array_fill(
             0,
             4,
@@ -283,7 +255,6 @@ class MarkovService
             )
             ->where('t.origen', $origen);
 
-        // Opcional: estimar solamente para una lección.
         if ($leccionId !== null) {
             $consulta->where('s.leccion_id', $leccionId);
         }
@@ -300,7 +271,6 @@ class MarkovService
             )
             ->get();
 
-        // Convertir los registros en conteos por estado.
         foreach ($registros as $registro) {
             $i = array_search(
                 $registro->estado_anterior,
@@ -327,7 +297,6 @@ class MarkovService
         $totales = [];
 
         
-        // Estimación mediante Spring Boot.
         if (config('services.markov.enabled', false)) {
             try {
                 $estimacion = $this->apiClient->estimar(
@@ -360,7 +329,6 @@ class MarkovService
             }
         }
 
-        // Respaldo: cálculo original en PHP.
         $probabilidades = [];
         $totales = [];
 
@@ -369,7 +337,6 @@ class MarkovService
             $total = array_sum($conteos[$i]);
             $totales[] = $total;
 
-            // S4 es un estado absorbente.
             if ($i === 3) {
                 $probabilidades[] = [0.0, 0.0, 0.0, 1.0];
                 continue;

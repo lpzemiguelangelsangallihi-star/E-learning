@@ -12,10 +12,6 @@ class MatrizPersonalIOPService
         'visual',
     ];
 
-    /**
-     * Reconstruye la evidencia individual
-     * sin modificar el historial académico.
-     */
     public function evidencia(
         int $estudianteId,
         int $leccionId
@@ -90,13 +86,6 @@ class MatrizPersonalIOPService
         return $datos;
     }
 
-    /**
-     * Combina las utilidades iniciales con
-     * resultados individuales.
-     *
-     * Las bonificaciones exploratorias son
-     * una política provisional, no datos reales.
-     */
     public function adaptar(
         array $matrizInicial,
         int $estudianteId,
@@ -111,7 +100,6 @@ class MatrizPersonalIOPService
             array_column($evidencia, 'observaciones')
         );
 
-        // Sin historial: conservar la política inicial.
         if ($total === 0) {
             return $matrizInicial;
         }
@@ -122,12 +110,8 @@ class MatrizPersonalIOPService
             $cantidad = $evidencia[$tipo]['observaciones'];
             $mejora = $evidencia[$tipo]['mejora_promedio'];
 
-            // Prioridad de exploración para alternativas
-            // que todavía no tienen evaluaciones.
             $exploracion = $cantidad === 0 ? 20.0 : 0.0;
 
-            // Una mejora de 30 puntos aporta +3
-            // a la utilidad, por ejemplo.
             $bonificacion = $cantidad > 0
                 ? (float) $mejora / 10.0
                 : 0.0;

@@ -16,11 +16,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 
-/*
-|--------------------------------------------------------------------------
-| Seguridad de acceso: sesiones inactivas, archivos, propiedad y borrado
-|--------------------------------------------------------------------------
-*/
 
 function seguridadUsuario(string $rol, array $atributos = []): User
 {

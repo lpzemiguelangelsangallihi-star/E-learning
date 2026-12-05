@@ -29,7 +29,6 @@ return Application::configure(
             'active' => EnsureUserIsActive::class,
         ]);
 
-        // Toda petición web comprueba que la cuenta siga activa.
         $middleware->web(append: [
             EnsureUserIsActive::class,
         ]);
@@ -37,7 +36,6 @@ return Application::configure(
     })
 
     ->withExceptions(function (Exceptions $exceptions) {
-        //
     })
 
     ->create();

@@ -1,4 +1,3 @@
-/** Interacciones de la portada y de Sabio. */
 document.addEventListener('DOMContentLoaded', () => {
     const hero = document.getElementById('inicio');
     if (!hero) return;
@@ -33,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(tick, 2300);
     }
 
-    /* Progreso del hero, barra y encabezado */
     const bar = Object.assign(document.createElement('div'), { className: 'lp-progress' });
     document.body.prepend(bar);
     const header = document.querySelector('header.fixed');
@@ -46,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* Iluminación de tarjetas y menú activo */
     document.querySelectorAll(':is(#caracteristicas, #materias, #roles) .grid > *').forEach((card) => card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -58,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('section[id]').forEach((s) => spy.observe(s));
 
-    /* Figuritas flotantes */
     const figs = [['fa-atom', 6, 26, 46, 24], ['fa-calculator', 84, 24, 50, 18], ['π', 14, 62, 52, 30], ['fa-flask', 78, 58, 52, 20, 1], ['fa-lightbulb', 92, 40, 46, 26, 1], ['E=mc²', 3, 44, 72, 18]];
     const els = figs.map(([c, l, t, s, d, gold], i) => {
         const el = document.createElement('div');
@@ -77,7 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
         els.forEach((el) => { const d = +el.dataset.depth; el.style.transform = `translate(${-x * d}px, ${-y * d}px)`; });
     });
 
-    /* Sabio: ojos que siguen el cursor y habla al hacer clic */
     const sabio = document.querySelector('[data-sabio]');
     if (!sabio) return;
     sabio.hidden = false;

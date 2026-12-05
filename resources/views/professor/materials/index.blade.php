@@ -35,7 +35,6 @@
         </x-ui.card>
 
 
-        {{-- Nuevo recurso --}}
         <x-ui.card class="mb-6">
 
             <h3 class="text-base font-bold text-slate-800">Nuevo material</h3>
@@ -74,7 +73,6 @@
                 </div>
 
 
-                {{-- Archivo --}}
                 <div data-recurso="archivo">
                     <label for="archivo" class="{{ $label }}">Archivo</label>
                     <input
@@ -89,14 +87,12 @@
                     @error('archivo')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
 
-                {{-- Enlace --}}
                 <div data-recurso="enlace">
                     <label for="enlace" class="{{ $label }}">Enlace</label>
                     <input id="enlace" name="enlace" type="url" maxlength="500" value="{{ old('enlace') }}" placeholder="https://ejemplo.com/recurso" class="{{ $input }}">
                     @error('enlace')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
 
-                {{-- Video --}}
                 <div data-recurso="video" class="space-y-4">
 
                     <div>
@@ -147,7 +143,6 @@
         </x-ui.card>
 
 
-        {{-- Videos --}}
         @if ($leccion->videos->isNotEmpty())
 
             <h3 class="mb-3 text-base font-bold text-slate-800">Videos</h3>
@@ -177,7 +172,6 @@
         @endif
 
 
-        {{-- Archivos y enlaces --}}
         @if ($leccion->materiales->isNotEmpty())
 
             <h3 class="mb-3 text-base font-bold text-slate-800">Archivos y enlaces</h3>

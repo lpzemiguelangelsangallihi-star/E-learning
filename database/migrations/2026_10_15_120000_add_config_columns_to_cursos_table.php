@@ -13,7 +13,6 @@ return new class extends Migration
                 ->default('basico')
                 ->after('objetivos');
 
-            // Duración estimada en horas.
             $table->unsignedInteger('duracion')
                 ->default(0)
                 ->after('nivel');

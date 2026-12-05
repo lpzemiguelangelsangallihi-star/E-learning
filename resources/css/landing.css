@@ -1,10 +1,7 @@
-/* Portada */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { background: #0B1226; color: #E2E8F0; }
-/* Barra de progreso */
 .lp-progress { position: fixed; top: 0; left: 0; z-index: 70; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #2563EB, #60A5FA, #EAB308); }
 
-/* encabezado oscuro de cristal */
 header.fixed { background: rgba(11,18,38,.55) !important; border-color: rgba(255,255,255,.08) !important; backdrop-filter: blur(14px); transition: box-shadow .3s; }
 header.fixed.is-scrolled { box-shadow: 0 14px 30px -18px #000; }
 header.fixed [class*="text-slate"] { color: #fff; }
@@ -13,7 +10,6 @@ header.fixed nav a { position: relative; } header.fixed nav a:hover, header.fixe
 header.fixed nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #60A5FA; transform: scaleX(0); transition: transform .25s; }
 header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform: scaleX(1); }
 
-/* ---------- Hero ---------- */
 .lp-hero { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; padding: 7rem 1.5rem 14rem;
   background: radial-gradient(70% 55% at 50% 38%, rgba(37,99,235,.38), transparent 70%), linear-gradient(180deg, #172554 0%, #0F1B3D 55%, #0B1226 100%); }
 .lp-sky { position: absolute; inset: 0; z-index: -1; opacity: .9; animation: lpTwinkle 5s ease-in-out infinite alternate;
@@ -28,7 +24,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 .lp-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
 .lp-cta a { transition: transform .2s, box-shadow .2s, background-color .2s; } .lp-cta a:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -14px rgba(147,197,253,.7); }
 
-/* montañas con parallax (--p lo calcula landing.js) */
 .lp-m { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1; pointer-events: none; }
 .lp-m svg { display: block; width: 100%; height: 100%; }
 .lp-m1 { transform: translateY(calc(var(--p, 0) * 130px)); }
@@ -36,12 +31,10 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 .lp-m3 { height: 27%; }
 .lp-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: 3; background: linear-gradient(180deg, transparent, #0B1226); pointer-events: none; }
 
-/* figuritas */
 .lp-fig { position: absolute; z-index: 0; pointer-events: none; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .lp-fig > div { display: grid; place-items: center; border-radius: 16px; color: #BFDBFE; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(4px); animation: authBob var(--dur, 7s) ease-in-out var(--d, 0s) infinite alternate; }
 .lp-fig.is-gold > div { color: #FDE68A; background: rgba(234,179,8,.1); border-color: rgba(234,179,8,.35); } .lp-fig span { font-weight: 700; }
 
-/* Sabio sobre la montaña */
 .lp-sabio { position: absolute; z-index: 4; right: 6%; bottom: 13%; width: 120px; }
 .lp-sabio-btn { display: block; width: 100%; cursor: pointer; background: none; border: 0; padding: 0; transition: transform .25s cubic-bezier(.34,1.56,.64,1); } .lp-sabio-btn:hover { transform: scale(1.08) rotate(-2deg); }
 .lp-sabio-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 4px; border-radius: 12px; }
@@ -49,7 +42,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 .lp-bubble { position: absolute; right: 100%; bottom: 60%; width: 190px; margin-right: 4px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: #1E293B; font-size: 13px; font-weight: 500; line-height: 1.35; box-shadow: 0 14px 30px -14px #000; }
 .lp-bubble span:empty::before { content: '\200b'; }
 
-/* ---------- Secciones oscuras: Características · Materias · Usuarios ---------- */
 #caracteristicas, #materias, #roles { position: relative; background: transparent; }
 #materias { background: linear-gradient(180deg, rgba(30,58,138,.28), rgba(11,18,38,0)); }
 #caracteristicas h2, #materias h2, #roles h2 { color: #fff; }
@@ -71,7 +63,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 #roles .grid > :nth-child(1) { --c: #2563EB; } #roles .grid > :nth-child(2) { --c: #16A34A; }
 #roles .grid > * { border-radius: 24px; }
 
-/* Características en "bento": la primera tarjeta es grande */
 @media (min-width: 1024px) {
   #caracteristicas .grid { grid-template-columns: repeat(4, 1fr); counter-reset: lp; }
   #caracteristicas .grid > :nth-child(1) { grid-column: span 2; grid-row: span 2; padding: 2.4rem; }
@@ -87,12 +78,8 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 @media (max-width: 767px) { .lp-sabio { width: 88px; right: 3%; bottom: 11%; } .lp-bubble { width: 150px; font-size: 12px; } .lp-hero { padding-bottom: 11rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
-/* ==========================================================================
-   TEMA CLARO (sobrescribe los colores oscuros de arriba)
-   ========================================================================== */
 body { background: #F8FAFC; color: #1E293B; }
 
-/* encabezado claro */
 header.fixed { background: rgba(255,255,255,.78) !important; border-color: #E2E8F0 !important; backdrop-filter: blur(14px); }
 header.fixed.is-scrolled { box-shadow: 0 14px 30px -20px rgba(30,58,138,.5); }
 header.fixed [class*="text-slate"] { color: #0F172A; }
@@ -100,7 +87,6 @@ header.fixed a { color: #334155; } header.fixed a[class*="bg-"] { color: #fff; }
 header.fixed nav a:hover, header.fixed nav a.is-active { color: #2563EB; }
 header.fixed nav a::after { background: #2563EB; }
 
-/* hero: cielo celeste con sol cálido y nubes suaves */
 .lp-hero { background: radial-gradient(40% 45% at 82% 18%, rgba(234,179,8,.28), transparent 70%), radial-gradient(70% 55% at 30% 30%, rgba(37,99,235,.2), transparent 70%), linear-gradient(180deg, #DCEBFF 0%, #EEF5FF 60%, #F8FAFC 100%); }
 .lp-sky { opacity: 1; filter: blur(10px); animation: lpDrift 22s ease-in-out infinite alternate;
   background-image: radial-gradient(ellipse 190px 46px at 14% 28%, #fff, transparent), radial-gradient(ellipse 240px 56px at 70% 40%, #fff, transparent), radial-gradient(ellipse 170px 40px at 40% 68%, rgba(255,255,255,.9), transparent), radial-gradient(ellipse 210px 50px at 92% 74%, #fff, transparent); }
@@ -115,16 +101,13 @@ header.fixed nav a::after { background: #2563EB; }
 .lp-cta a:last-child:hover { background: #EFF6FF; border-color: #2563EB; box-shadow: 0 14px 30px -16px rgba(37,99,235,.5); }
 .lp-cta a:hover { box-shadow: 0 16px 34px -14px rgba(37,99,235,.55); }
 
-/* montañas claras */
 .lp-m1 path { fill: #DCE9FF; } .lp-m2 path { fill: #BDD5FA; } .lp-m3 path:first-child { fill: #8DB4F5; } .lp-m3 path:last-child { stroke: #fff; stroke-opacity: .95; }
 .lp-hero::after { background: linear-gradient(180deg, transparent, #F8FAFC); }
 
-/* figuritas y Sabio */
 .lp-fig > div { color: #2563EB; background: #fff; border-color: #DBEAFE; box-shadow: 0 14px 30px -16px rgba(37,99,235,.55); }
 .lp-fig.is-gold > div { color: #B45309; background: #FEF9C3; border-color: #FDE68A; }
 .lp-bubble { border: 1px solid #DBEAFE; box-shadow: 0 14px 30px -16px rgba(30,58,138,.5); }
 
-/* secciones claras */
 #caracteristicas { background: radial-gradient(60% 40% at 50% 0%, rgba(37,99,235,.08), transparent 70%); }
 #materias { background: linear-gradient(180deg, #EFF6FF, #F8FAFC); }
 #roles { background: radial-gradient(60% 50% at 50% 100%, rgba(234,179,8,.08), transparent 70%); }

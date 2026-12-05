@@ -1,10 +1,4 @@
-/* ==========================================================================
-   E-Learning · Login animado (Sabio, el búho)
-   Paleta: Primary #2563EB · Dark Blue #1E3A8A / #172554 · Warning #EAB308
-   Todo lo que está aquí es visual; la lógica está en resources/js/auth.js
-   ========================================================================== */
 
-/* ---------- Fondo ---------- */
 .auth-bg {
     position: relative;
     min-height: 100vh;
@@ -46,7 +40,6 @@
     animation: authDrift 18s ease-in-out infinite;
 }
 
-/* ---------- Figuras flotantes (siguen el cursor con data-depth) ---------- */
 .auth-float {
     position: absolute;
     z-index: 1;
@@ -79,14 +72,12 @@
 .auth-float.lg-only { display: none; }
 @media (min-width: 1024px) { .auth-float.lg-only { display: block; } }
 
-/* ---------- Tarjeta de cristal ---------- */
 .auth-glass {
     --cut: 28px;
     position: relative;
     background: linear-gradient(160deg, rgba(30, 58, 138, .55), rgba(23, 37, 84, .78));
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
-    /* esquinas cortadas en diagonal, como el diseño de referencia */
     clip-path: polygon(
         var(--cut) 0, 100% 0,
         100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%,
@@ -121,11 +112,9 @@
     pointer-events: none;
     animation: authCornerIn .6s .6s both;
 }
-/* línea dorada sobre el corte diagonal */
 .auth-corner.tl { top: 0; left: 0; background: linear-gradient(to bottom right, transparent calc(50% - 1px), #EAB308 calc(50% - 1px), #EAB308 calc(50% + 1px), transparent calc(50% + 1px)); }
 .auth-corner.br { bottom: 0; right: 0; background: linear-gradient(to top left, transparent calc(50% - 1px), #EAB308 calc(50% - 1px), #EAB308 calc(50% + 1px), transparent calc(50% + 1px)); }
 
-/* ---------- Inputs y botón ---------- */
 input.auth-input {
     color-scheme: dark;
     transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
@@ -169,15 +158,6 @@ div:has(> input.auth-input:focus) > span { color: #93C5FD; }
 }
 .el-shine:hover:not(:disabled)::after { left: 130%; }
 
-/* ==========================================================================
-   Sabio, el búho
-   Estados (los pone auth.js sobre [data-mascot-scene]):
-   is-cover  → se tapa los ojos (contraseña oculta)
-   is-peek   → destapa un ojo (contraseña visible)
-   is-happy  → ojos felices (al enviar)
-   is-error  → sacude la cabeza (credenciales incorrectas)
-   lamp-off  → se apagó la lámpara
-   ========================================================================== */
 .auth-scene {
     isolation: isolate;
     background:
@@ -188,7 +168,7 @@ div:has(> input.auth-input:focus) > span { color: #93C5FD; }
 @media (min-width: 1024px) {
     .auth-scene { border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, .1); }
 }
-.auth-scene::before {            /* oscuridad cuando se apaga la lámpara */
+.auth-scene::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -226,10 +206,8 @@ div:has(> input.auth-input:focus) > span { color: #93C5FD; }
     transform-origin: 50% 50%;
     transition: transform .5s cubic-bezier(.34, 1.4, .5, 1);
 }
-/* cada ala sube hasta su ojo (ojos en x=135 y x=185, y=252) */
 .is-cover .hand-l { transform: translate(37px, -54px) rotate(10deg) scale(1.2, .95); }
 .is-cover .hand-r { transform: translate(-37px, -54px) rotate(-10deg) scale(1.2, .95); }
-/* contraseña visible: el ala derecha baja y deja ver ese ojo */
 .is-peek  .hand-r { transform: translate(-4px, -8px) rotate(-6deg); }
 
 .is-happy .eye-open { display: none; }
@@ -248,7 +226,6 @@ div:has(> input.auth-input:focus) > span { color: #93C5FD; }
 .sabio-mini .mascot-bot,
 .sabio-mini .mascot-lamp { animation: none; }
 
-/* ---------- Keyframes ---------- */
 @keyframes authFlow   { to { stroke-dashoffset: -1820; } }
 @keyframes authDrift  { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -24px) scale(1.08); } }
 @keyframes authBob    { from { transform: translateY(0) rotate(var(--r0, -6deg)); } to { transform: translateY(-14px) rotate(var(--r1, 6deg)); } }
@@ -266,7 +243,6 @@ div:has(> input.auth-input:focus) > span { color: #93C5FD; }
 @keyframes sabioShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px) rotate(-2deg); } 40% { transform: translateX(8px) rotate(2deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 
 
-/* ---------- Accesibilidad: sin movimiento si el sistema lo pide ---------- */
 @media (prefers-reduced-motion: reduce) {
     .auth-bg, .auth-bg *, .auth-bg *::before, .auth-bg *::after {
         animation-duration: .01ms !important;
@@ -277,16 +253,9 @@ div:has(> input.auth-input:focus) > span { color: #93C5FD; }
 }
 
 
-/* ==========================================================================
-   Ojos de Sabio
-   animations.css dejaba los ojos cerrados con opacity: 0 y auth.css ocultaba
-   los abiertos al iniciar sesión, así que el búho se quedaba sin ojos.
-   Estas reglas (más específicas) mantienen siempre unos ojos visibles.
-   ========================================================================== */
 .auth-scene .eye-open { opacity: 1; }
 .auth-scene.is-happy .eye-open { display: none; }
 .auth-scene.is-happy .eye-closed { display: block; opacity: 1; }
 
-/* Búho del hero de los dashboards: siempre con los ojos abiertos */
 .dash-hero .auth-scene .eye-open { display: inline; opacity: 1; }
 .dash-hero .auth-scene .eye-closed { display: none; }

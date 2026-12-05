@@ -30,8 +30,6 @@ class Notificacion extends Model
 
     protected static function booted(): void
     {
-        // Tiempo real: avisa al navegador del usuario. Un fallo del servidor
-        // WebSocket nunca debe impedir que la notificación quede guardada.
         static::created(function (Notificacion $notificacion) {
             try {
                 event(new NotificacionCreada($notificacion));

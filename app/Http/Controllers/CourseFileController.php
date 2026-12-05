@@ -12,12 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Entrega archivos académicos solo a quienes tienen acceso al curso.
- *
- * Los archivos nuevos viven en el disco privado, así que no se pueden abrir
- * con /storage/... sin pasar por estas rutas autorizadas.
- */
 class CourseFileController extends Controller
 {
     public function __construct(private CourseFileService $files) {}
@@ -58,7 +52,6 @@ class CourseFileController extends Controller
         return $this->serve($tarea->archivo);
     }
 
-    /** Profesor dueño del curso o estudiante inscrito en un curso publicado. */
     private function authorizeLesson(Request $request, ?Leccion $leccion): void
     {
         abort_unless($leccion, 404);

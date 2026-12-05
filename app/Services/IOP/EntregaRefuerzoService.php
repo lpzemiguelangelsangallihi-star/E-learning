@@ -12,9 +12,6 @@ use App\Models\IopCicloRefuerzo;
 
 class EntregaRefuerzoService
 {
-    /**
-     * El estudiante entrega su actividad.
-     */
     public function entregar(
         int $asignacionId,
         User $estudiante,
@@ -63,8 +60,6 @@ class EntregaRefuerzoService
             if (!$inscrito || $curso->estado !== 'publicado') {
                 abort(403, 'No tienes acceso activo a este curso.');
             }
-            // Verificar que el ejercicio pertenezca
-            // al ciclo vigente de un seguimiento real.
             $seguimiento = IopSeguimiento::query()
                 ->where('estudiante_id', $estudiante->id)
                 ->where(
@@ -102,8 +97,6 @@ class EntregaRefuerzoService
                         .'al ciclo de refuerzo vigente.',
                 ]);
             }
-            // En esta versión solo aceptamos entregas
-            // nuevas o correcciones solicitadas.
             if (!in_array(
                 $asignacion->estado,
                 ['asignado', 'requiere_correccion'],
@@ -129,9 +122,6 @@ class EntregaRefuerzoService
         });
     }
 
-    /**
-     * El docente revisa una actividad entregada.
-     */
     public function revisar(
         int $asignacionId,
         User $profesor,

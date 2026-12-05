@@ -1,17 +1,12 @@
-/**
- * Shell del dashboard: sidebar contraíble, drawer móvil, búsqueda rápida y
- * luz que sigue al cursor en las cards.
- */
 
 const html = document.documentElement;
 const LS_KEY = 'el.sidebar';
 
 const store = {
     get: () => { try { return localStorage.getItem(LS_KEY); } catch (e) { return null; } },
-    set: (v) => { try { localStorage.setItem(LS_KEY, v); } catch (e) { /* sin storage */ } },
+    set: (v) => { try { localStorage.setItem(LS_KEY, v); } catch (e) {   } },
 };
 
-/* ---------- Modo del sidebar según el ancho ---------- */
 const syncMode = () => {
     const w = window.innerWidth;
     const collapsed = store.get() === 'collapsed';
@@ -25,7 +20,6 @@ const syncMode = () => {
     }
 };
 
-/* ---------- Drawer móvil ---------- */
 const sidebar = () => document.querySelector('[data-shell-sidebar]');
 
 function openDrawer() {
@@ -48,7 +42,6 @@ const toggleCollapse = () => {
     html.classList.toggle('sb-rail', next === 'collapsed');
 };
 
-/* ---------- Búsqueda rápida ---------- */
 const initJump = () => {
     const links = [...document.querySelectorAll('[data-shell-link]')].map((a) => ({
         label: a.dataset.label,
@@ -126,7 +119,6 @@ const initJump = () => {
     });
 };
 
-/* ---------- Luz que sigue al cursor en las cards ---------- */
 const initCardGlow = () => {
     document.addEventListener('pointermove', (e) => {
         const card = e.target.closest?.('.el-card');

@@ -2,7 +2,7 @@
     'eyebrow' => null,
     'title',
     'subtitle' => null,
-    'sabio' => null,   // frase de Sabio; si es null no aparece el búho
+    'sabio' => null,
 ])
 
 @pushOnce('page-assets')
@@ -11,11 +11,9 @@
 
 <section {{ $attributes->class('dash-hero text-white shadow-lg shadow-blue-900/20') }}>
 
-    {{-- Esquinas doradas, igual que el login --}}
     <span class="auth-corner tl" aria-hidden="true"></span>
     <span class="auth-corner br" aria-hidden="true"></span>
 
-    {{-- Luces animadas de fondo --}}
     <div class="auth-orb -right-10 -top-16 h-64 w-64 bg-sky-300/25" aria-hidden="true"></div>
     <div class="auth-orb -bottom-24 left-1/3 h-56 w-56 bg-[#2563EB]/60" style="animation-delay: -5s" aria-hidden="true"></div>
 

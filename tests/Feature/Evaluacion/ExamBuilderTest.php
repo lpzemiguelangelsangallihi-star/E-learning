@@ -7,7 +7,6 @@ use Livewire\Livewire;
 
 require_once __DIR__.'/../../Support/EvaluacionHelpers.php';
 
-/* Creación, publicación y cierre de exámenes por el profesor. */
 
 it('el profesor crea un examen en borrador desde el formulario', function () {
     $esc = evalEscenario();
@@ -74,7 +73,6 @@ it('no publica un examen con una pregunta mal armada', function () {
     $esc = evalEscenario();
     $x = evalExamen($esc, ['estado' => 'borrador']);
 
-    // Opción múltiple sin ninguna correcta.
     $x->multiple->opciones()->update(['es_correcta' => false]);
 
     $this->actingAs($esc->profesor);

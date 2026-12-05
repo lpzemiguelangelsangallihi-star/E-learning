@@ -17,7 +17,6 @@ class TareaPolicy
             && (int) $curso->profesor_id === (int) $user->id;
     }
 
-    /** Estudiante inscrito; la tarea debe estar publicada o cerrada (visible). */
     public function view(User $user, Tarea $tarea): bool
     {
         if ($user->rol?->nombre !== 'estudiante' || $tarea->estado === 'borrador') {
@@ -33,7 +32,6 @@ class TareaPolicy
         return in_array((int) $curso->id, array_map('intval', Inscripcion::cursoIdsDe($user->id)), true);
     }
 
-    /** Solo se entrega mientras la tarea esté publicada. */
     public function submit(User $user, Tarea $tarea): bool
     {
         return $tarea->estado === 'publicada' && $this->view($user, $tarea);

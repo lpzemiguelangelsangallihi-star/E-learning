@@ -8,12 +8,8 @@ use Illuminate\Support\Str;
 
 return new class extends Migration
 {
-    /**
-     * Código de acceso que el estudiante usa para inscribirse a un curso.
-     */
     public function up(): void
     {
-        // Si la columna ya existe (migración anterior del mismo cambio), no se repite.
         $yaExiste = Schema::hasColumn('cursos', 'codigo_acceso');
 
         if (!$yaExiste) {
@@ -24,7 +20,6 @@ return new class extends Migration
             });
         }
 
-        // Los cursos que ya existen reciben su código.
         DB::table('cursos')
             ->whereNull('codigo_acceso')
             ->pluck('id')

@@ -326,10 +326,6 @@ class CourseController extends Controller
             );
     }
 
-    /**
-     * Publicar u ocultar un curso.
-     * borrador/oculto -> publicado | publicado -> oculto
-     */
     public function toggleStatus(Curso $curso)
     {
         $this->authorizeCourse($curso);
@@ -352,9 +348,6 @@ class CourseController extends Controller
         );
     }
 
-    /**
-     * Estudiantes inscritos en un curso del profesor.
-     */
     public function students(Request $request, Curso $curso)
     {
         $this->authorizeCourse($curso);

@@ -4,12 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Refuerza las tablas académicas existentes (no crea tablas nuevas):
- *  - Evita dos intentos con el mismo número para el mismo estudiante.
- *  - Índice para consultar rápido las respuestas de un intento.
- *  - Permite al profesor decidir si el estudiante ve las respuestas correctas.
- */
 return new class extends Migration
 {
     public function up(): void

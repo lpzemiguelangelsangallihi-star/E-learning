@@ -8,10 +8,6 @@ use App\Models\User;
 
 class AccesoLeccionIOPService
 {
-    /**
-     * Comprueba que el estudiante tenga acceso
-     * a la lección correspondiente.
-     */
     public function autorizar(
         User $estudiante,
         int $leccionId

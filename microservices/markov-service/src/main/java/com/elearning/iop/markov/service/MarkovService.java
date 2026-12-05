@@ -54,7 +54,6 @@ public class MarkovService {
             }
         }
 
-        // El estado S4 es absorbente.
         double[] absorbente = {0.0, 0.0, 0.0, 1.0};
 
         for (int j = 0; j < ESTADOS; j++) {
@@ -135,7 +134,6 @@ public class MarkovService {
             );
         }
 
-        // Matriz identidad I4.
         double[][] resultado = new double[ESTADOS][ESTADOS];
 
         for (int i = 0; i < ESTADOS; i++) {
@@ -150,7 +148,6 @@ public class MarkovService {
             }
         }
 
-        // Exponenciación binaria.
         while (ciclos > 0) {
 
             if (ciclos % 2 == 1) {

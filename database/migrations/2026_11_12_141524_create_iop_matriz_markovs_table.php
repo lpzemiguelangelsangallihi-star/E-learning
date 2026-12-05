@@ -11,8 +11,6 @@ return new class extends Migration
         Schema::create('iop_matrices_markov', function (Blueprint $table) {
             $table->id();
 
-            // lecciones.id utiliza INT con signo.
-            // NULL permitirá matrices globales en el futuro.
             $table->integer('leccion_id')->nullable();
 
             $table->foreign('leccion_id')
@@ -26,7 +24,6 @@ return new class extends Migration
 
             $table->json('conteos');
 
-            // Puede contener filas null cuando faltan datos.
             $table->json('probabilidades');
 
             $table->json('totales');

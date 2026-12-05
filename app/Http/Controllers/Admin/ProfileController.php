@@ -10,11 +10,6 @@ use Illuminate\Validation\Rules\Password;
 
 class ProfileController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Perfil
-    |--------------------------------------------------------------------------
-    */
 
     public function edit(Request $request)
     {
@@ -88,11 +83,6 @@ class ProfileController extends Controller
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | Configuración
-    |--------------------------------------------------------------------------
-    */
 
     public function settings(Request $request)
     {

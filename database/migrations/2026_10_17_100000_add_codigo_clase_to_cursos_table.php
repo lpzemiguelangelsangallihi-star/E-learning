@@ -17,7 +17,6 @@ return new class extends Migration
             });
         }
 
-        // Cursos que ya existían reciben su código.
         $usados = DB::table('cursos')->whereNotNull('codigo_clase')->pluck('codigo_clase')->all();
 
         foreach (DB::table('cursos')->whereNull('codigo_clase')->pluck('id') as $id) {

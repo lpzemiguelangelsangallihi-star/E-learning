@@ -18,7 +18,6 @@ return [
                 'useTLS' => env('REVERB_SCHEME', 'https') === 'https',
             ],
             'client_options' => [
-                // Opciones de Guzzle
             ],
         ],
 

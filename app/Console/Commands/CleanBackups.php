@@ -49,7 +49,6 @@ class CleanBackups extends Command
             $respaldoPorFecha[$archivo] = $fecha;
         }
 
-        // Ordenar del más reciente al más antiguo.
         arsort($respaldoPorFecha);
 
         $total = count($respaldoPorFecha);
@@ -63,7 +62,6 @@ class CleanBackups extends Command
         $aConservar = array_slice(array_keys($respaldoPorFecha), 0, $keep);
         $aEliminar = array_diff(array_keys($respaldoPorFecha), $aConservar);
 
-        // Nunca eliminar el respaldo más reciente (por seguridad adicional).
         $masReciente = array_keys($respaldoPorFecha)[0] ?? null;
         $aEliminar = array_values(array_diff($aEliminar, [$masReciente]));
 

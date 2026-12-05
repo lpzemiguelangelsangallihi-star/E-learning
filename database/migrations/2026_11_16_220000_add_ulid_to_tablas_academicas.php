@@ -6,16 +6,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
-/**
- * Identificadores públicos para los recursos académicos.
- *
- * Las llaves primarias numéricas se conservan para las relaciones internas;
- * la columna `ulid` es la que se expone en las rutas para evitar que los
- * identificadores se puedan enumerar.
- */
 return new class extends Migration
 {
-    /** @var array<int, string> */
     private const TABLAS = [
         'cursos',
         'modulos',

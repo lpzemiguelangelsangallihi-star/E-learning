@@ -23,19 +23,15 @@ return new class extends Migration
             $table->decimal('calificacion_anterior', 5, 2);
             $table->decimal('calificacion_nueva', 5, 2);
 
-            // Permite distinguir pruebas de evaluaciones reales.
             $table->string('origen', 20)
                 ->default('simulacion');
 
-            // Identificador del evento de evaluación,
-            // cuando integremos el módulo de Miguel.
             $table->string('referencia_externa', 100)
                 ->nullable()
                 ->unique();
 
             $table->timestamps();
 
-            // Evita registrar el mismo ciclo dos veces.
             $table->unique(
                 ['seguimiento_id', 'ciclo'],
                 'iop_transicion_seguimiento_ciclo_unique'

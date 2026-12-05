@@ -8,7 +8,6 @@ use App\Models\User;
 
 class ExamenPolicy
 {
-    /** El profesor dueño del curso al que pertenece el examen. */
     public function manage(User $user, Examen $examen): bool
     {
         $curso = $examen->leccion?->modulo?->curso;
@@ -18,7 +17,6 @@ class ExamenPolicy
             && (int) $curso->profesor_id === (int) $user->id;
     }
 
-    /** Estudiante inscrito en el curso y examen publicado. */
     public function take(User $user, Examen $examen): bool
     {
         if ($user->rol?->nombre !== 'estudiante' || $examen->estado !== 'publicado') {
@@ -40,10 +38,6 @@ class ExamenPolicy
         return in_array((int) $curso->id, array_map('intval', Inscripcion::cursoIdsDe($user->id)), true);
     }
 
-    /**
-     * Ver la ficha del examen: publicado (como "take") o cerrado cuando el
-     * estudiante ya tiene intentos y necesita volver a consultar sus resultados.
-     */
     public function view(User $user, Examen $examen): bool
     {
         if ($this->take($user, $examen)) {

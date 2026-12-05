@@ -53,9 +53,6 @@ class BackupController extends Controller
         return back()->with('success', 'Respaldo generado correctamente.');
     }
 
-    /**
-     * Recibe un archivo .sql descargado previamente y lo restaura.
-     */
     public function upload(Request $request)
     {
         $request->validate([
@@ -181,8 +178,6 @@ class BackupController extends Controller
         try {
             BitacoraService::registrar($accion);
         } catch (\Throwable $e) {
-            // Si el respaldo restaurado no tiene la misma estructura, la
-            // restauración ya se completó; no se debe reportar como fallida.
             Log::warning('No se pudo registrar la acción en la bitácora: '.$e->getMessage());
         }
     }

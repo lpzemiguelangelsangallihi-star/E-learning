@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
-/** CRUD de exámenes del profesor (las preguntas se editan en el componente Livewire). */
 class ExamController extends Controller
 {
     public function index(Request $request)
@@ -124,7 +123,6 @@ class ExamController extends Controller
             ->with('success', 'Examen eliminado.');
     }
 
-    /** Temas de los cursos del profesor, para elegir dónde vive el examen/tarea. */
     private function leccionesDelProfesor()
     {
         return Leccion::query()

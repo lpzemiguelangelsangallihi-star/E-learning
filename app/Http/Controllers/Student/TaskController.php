@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 
-/** Tareas del estudiante: ver instrucciones y entregar. */
 class TaskController extends Controller
 {
     public function __construct(private TaskService $tareas) {}
@@ -73,7 +72,6 @@ class TaskController extends Controller
             ->with('success', 'Tu entrega fue registrada.');
     }
 
-    /** Descarga del archivo que el propio estudiante entregó (almacenamiento privado). */
     public function download(Tarea $tarea)
     {
         $tarea->load('leccion.modulo.curso');

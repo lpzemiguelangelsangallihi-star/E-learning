@@ -17,11 +17,6 @@ use App\Livewire\Professor\PanelSeguimientoIOP;
 
 require_once __DIR__ . '/../../Support/EvaluacionHelpers.php';
 
-/*
-|--------------------------------------------------------------------------
-| Preparar un seguimiento real para las pruebas de seguridad
-|--------------------------------------------------------------------------
-*/
 
 function iopEscenarioSeguridad(): object
 {
@@ -77,11 +72,6 @@ function iopEscenarioSeguridad(): object
     return $esc;
 }
 
-/*
-|--------------------------------------------------------------------------
-| 1. Un estudiante ajeno no puede entregar el refuerzo
-|--------------------------------------------------------------------------
-*/
 
 test('un estudiante no puede entregar refuerzos ajenos', function () {
 
@@ -103,11 +93,6 @@ test('un estudiante no puede entregar refuerzos ajenos', function () {
         ->toBe('asignado');
 });
 
-/*
-|--------------------------------------------------------------------------
-| 2. El estudiante no puede aprobar su propio refuerzo
-|--------------------------------------------------------------------------
-*/
 
 test('el estudiante no puede aprobar su propio refuerzo', function () {
 
@@ -134,11 +119,6 @@ test('el estudiante no puede aprobar su propio refuerzo', function () {
         ->toBe('en_revision');
 });
 
-/*
-|--------------------------------------------------------------------------
-| 3. Un profesor ajeno no puede revisar el refuerzo
-|--------------------------------------------------------------------------
-*/
 
 test('un profesor ajeno no puede aprobar refuerzos', function () {
 
@@ -167,11 +147,6 @@ test('un profesor ajeno no puede aprobar refuerzos', function () {
         ->toBe('en_revision');
 });
 
-/*
-|--------------------------------------------------------------------------
-| 4. El profesor propietario sí puede aprobar el refuerzo
-|--------------------------------------------------------------------------
-*/
 
 test('el profesor propietario puede aprobar refuerzos', function () {
 
@@ -200,11 +175,6 @@ test('el profesor propietario puede aprobar refuerzos', function () {
     expect($resultado->completado_en)->not->toBeNull();
 });
 
-/*
-|--------------------------------------------------------------------------
-| 5. Un estudiante no inscrito no accede a la lección
-|--------------------------------------------------------------------------
-*/
 
 test('un estudiante no inscrito no accede a IOP', function () {
 
@@ -222,11 +192,6 @@ test('un estudiante no inscrito no accede a IOP', function () {
     )->toThrow(HttpException::class);
 });
 
-/*
-|--------------------------------------------------------------------------
-| 6. Un estudiante inscrito sí accede a su lección
-|--------------------------------------------------------------------------
-*/
 
 test('un estudiante inscrito accede a su leccion IOP', function () {
 
@@ -355,7 +320,6 @@ test('profesor ajeno no puede seleccionar un refuerzo', function () {
         \Illuminate\Database\Eloquent\ModelNotFoundException::class
     );
 
-    // El profesor ajeno no modificó el refuerzo.
     expect($esc->asignacion->fresh()->estado)
         ->toBe('en_revision');
 });
@@ -364,7 +328,6 @@ test('estudiante corrige y reentrega un refuerzo desde Livewire', function () {
 
     $esc = iopEscenarioSeguridad();
 
-    // 1. Primera entrega del estudiante.
     $this->actingAs($esc->estudiante);
 
     Livewire::test(SeguimientoIOP::class, [
@@ -377,7 +340,6 @@ test('estudiante corrige y reentrega un refuerzo desde Livewire', function () {
     expect($esc->asignacion->fresh()->estado)
         ->toBe('en_revision');
 
-    // 2. El profesor solicita correcciones.
     $this->flushSession();
     $this->actingAs($esc->profesor);
 
@@ -398,7 +360,6 @@ test('estudiante corrige y reentrega un refuerzo desde Livewire', function () {
     expect($asignacion->completado_en)
         ->toBeNull();
 
-    // 3. El estudiante presenta una solución corregida.
     $this->flushSession();
     $this->actingAs($esc->estudiante);
 
@@ -422,11 +383,9 @@ test('estudiante corrige y reentrega un refuerzo desde Livewire', function () {
             'Solución corregida con el procedimiento completo.'
         );
 
-    // La nueva entrega elimina la revisión anterior.
     expect($asignacion->revisado_por)
         ->toBeNull();
 
-    // 4. El profesor aprueba la nueva respuesta.
     $this->flushSession();
     $this->actingAs($esc->profesor);
 
@@ -571,9 +530,6 @@ test('reporte IOP protege contenido que parece formula', function () {
 
     $csv = $respuesta->streamedContent();
 
-    // El valor exportado debe comenzar con
-    // un apostrofe para impedir su ejecución
-    // como fórmula en una hoja de cálculo.
     expect($csv)->toContain("'=SUM(1,1)");
 });
 
@@ -593,7 +549,6 @@ test('ejercicio asignado no puede editarse desde el catalogo', function () {
         ->call('editar', $ejercicioId)
         ->assertHasErrors(['ejercicio']);
 
-    // El ejercicio sigue vinculado a la asignación.
     expect(
         (int) $esc->asignacion->fresh()->ejercicio_id
     )->toBe((int) $ejercicioId);

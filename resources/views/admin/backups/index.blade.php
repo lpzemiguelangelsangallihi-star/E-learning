@@ -76,7 +76,6 @@
 
         @endif
 
-        {{-- Generar respaldo --}}
         <x-ui.card class="mb-6">
 
             <div class="mb-6 flex items-start gap-3">
@@ -167,7 +166,6 @@
 
         </x-ui.card>
 
-        {{-- Restaurar desde archivo --}}
         <x-ui.card class="mb-6">
 
             <div class="mb-6 flex items-start gap-3">
@@ -317,7 +315,6 @@
 
         </x-ui.card>
 
-        {{-- Respaldos disponibles --}}
         <x-ui.card>
 
             <div class="mb-6">

@@ -1,10 +1,8 @@
-/* Página de inicio · estilo cinematográfico (hero con montañas + secciones oscuras) */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { background: #0B1226; color: #E2E8F0; }
 :root { --t0: 0s; }
 .lp-intro-on { --t0: 1.25s; }
 
-/* barra de progreso + puertas de apertura */
 .lp-progress { position: fixed; top: 0; left: 0; z-index: 70; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #2563EB, #60A5FA, #EAB308); }
 .lp-intro { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
 .lp-door { position: absolute; left: 0; width: 100%; height: 50%; background: #0B1226; transition: transform 1.1s .55s cubic-bezier(.76, 0, .2, 1); }
@@ -14,7 +12,6 @@ body { background: #0B1226; color: #E2E8F0; }
 .lp-intro-logo i { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 18px; font-size: 28px; background: #2563EB; box-shadow: 0 0 60px rgba(96,165,250,.7); animation: lpPulse 1s ease-in-out infinite alternate; }
 .lp-intro.open .lp-intro-logo { opacity: 0; transform: scale(1.4); }
 
-/* encabezado oscuro de cristal */
 header.fixed { background: rgba(11,18,38,.55) !important; border-color: rgba(255,255,255,.08) !important; backdrop-filter: blur(14px); transition: box-shadow .3s; }
 header.fixed.is-scrolled { box-shadow: 0 14px 30px -18px #000; }
 header.fixed [class*="text-slate"] { color: #fff; }
@@ -23,7 +20,6 @@ header.fixed nav a { position: relative; } header.fixed nav a:hover, header.fixe
 header.fixed nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #60A5FA; transform: scaleX(0); transition: transform .25s; }
 header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform: scaleX(1); }
 
-/* ---------- Hero ---------- */
 .lp-hero { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; padding: 7rem 1.5rem 14rem;
   background: radial-gradient(70% 55% at 50% 38%, rgba(37,99,235,.38), transparent 70%), linear-gradient(180deg, #172554 0%, #0F1B3D 55%, #0B1226 100%); }
 .lp-sky { position: absolute; inset: 0; z-index: -1; opacity: .9; animation: lpTwinkle 5s ease-in-out infinite alternate;
@@ -42,7 +38,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 .lp-js .lp-lead { animation-delay: calc(var(--t0) + .75s); } .lp-js .lp-cta { animation-delay: calc(var(--t0) + .9s); }
 .lp-w { display: inline-block; margin-right: .26em; animation: lpRise .7s calc(var(--t0) + .25s + var(--w) * 70ms) cubic-bezier(.2,.8,.2,1) both; }
 
-/* montañas con parallax (--p lo calcula landing.js) */
 .lp-m { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 1; pointer-events: none; }
 .lp-m svg { display: block; width: 100%; height: 100%; animation: lpMount 1.6s var(--t0) cubic-bezier(.2,.8,.2,1) both; }
 .lp-m1 { transform: translateY(calc(var(--p, 0) * 130px)); } .lp-m1 svg { animation-delay: calc(var(--t0) + .3s); }
@@ -50,12 +45,10 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 .lp-m3 { height: 27%; }
 .lp-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: 3; background: linear-gradient(180deg, transparent, #0B1226); pointer-events: none; }
 
-/* figuritas */
 .lp-fig { position: absolute; z-index: 0; pointer-events: none; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .lp-fig > div { display: grid; place-items: center; border-radius: 16px; color: #BFDBFE; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(4px); animation: authBob var(--dur, 7s) ease-in-out var(--d, 0s) infinite alternate; }
 .lp-fig.is-gold > div { color: #FDE68A; background: rgba(234,179,8,.1); border-color: rgba(234,179,8,.35); } .lp-fig span { font-weight: 700; }
 
-/* Sabio sobre la montaña */
 .lp-sabio { position: absolute; z-index: 4; right: 6%; bottom: 13%; width: 120px; }
 .lp-sabio-btn { display: block; width: 100%; cursor: pointer; background: none; border: 0; padding: 0; transition: transform .25s cubic-bezier(.34,1.56,.64,1); } .lp-sabio-btn:hover { transform: scale(1.08) rotate(-2deg); }
 .lp-sabio-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 4px; border-radius: 12px; }
@@ -64,7 +57,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 .lp-bubble span:empty::before { content: '\200b'; }
 .lp-js .lp-sabio { animation: lpRise .9s calc(var(--t0) + 1.4s) both; }
 
-/* ---------- Secciones oscuras: Características · Materias · Usuarios ---------- */
 #caracteristicas, #materias, #roles { position: relative; background: transparent; }
 #materias { background: linear-gradient(180deg, rgba(30,58,138,.28), rgba(11,18,38,0)); }
 #caracteristicas h2, #materias h2, #roles h2 { color: #fff; }
@@ -86,7 +78,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
 #roles .grid > :nth-child(1) { --c: #2563EB; } #roles .grid > :nth-child(2) { --c: #16A34A; }
 #roles .grid > * { border-radius: 24px; }
 
-/* Características en "bento": la primera tarjeta es grande */
 @media (min-width: 1024px) {
   #caracteristicas .grid { grid-template-columns: repeat(4, 1fr); counter-reset: lp; }
   #caracteristicas .grid > :nth-child(1) { grid-column: span 2; grid-row: span 2; padding: 2.4rem; }
@@ -95,7 +86,6 @@ header.fixed nav a:hover::after, header.fixed nav a.is-active::after { transform
   #caracteristicas .grid > :nth-child(6) { grid-column: 1 / -1; }
 }
 
-/* revelado al hacer scroll */
 .lp-js [data-reveal] { opacity: 0; transform: translateY(30px); transition-delay: calc(var(--i, 0) * 80ms); }
 .lp-js [data-reveal="left"] { transform: translateX(-50px); } .lp-js [data-reveal="right"] { transform: translateX(50px); }
 .lp-js [data-reveal].in { opacity: 1; transform: none; }

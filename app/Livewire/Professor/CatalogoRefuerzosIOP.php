@@ -38,10 +38,6 @@ class CatalogoRefuerzosIOP extends Component
         $this->autorizarLeccion();
     }
 
-    /**
-     * Comprueba que la lección pertenezca
-     * a un curso del profesor autenticado.
-     */
     private function autorizarLeccion(): Leccion
     {
         $profesor = Auth::user();
@@ -154,8 +150,6 @@ class CatalogoRefuerzosIOP extends Component
                 $this->ejercicioId
             );
 
-            // No modificar contenido que ya fue
-            // entregado a un estudiante.
             if ($this->tieneAsignaciones($ejercicio)) {
                 throw ValidationException::withMessages([
                     'ejercicio' =>
@@ -186,8 +180,6 @@ class CatalogoRefuerzosIOP extends Component
     {
         $ejercicio = $this->obtenerEjercicio($id);
 
-        // Desactivar impide futuras asignaciones.
-        // No elimina ejercicios ya entregados.
         $ejercicio->update([
             'activo' => !$ejercicio->activo,
         ]);

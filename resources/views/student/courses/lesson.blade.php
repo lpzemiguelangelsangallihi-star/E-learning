@@ -14,7 +14,6 @@
 
         <div class="space-y-6 lg:col-span-2">
 
-            {{-- Contenido --}}
             <x-ui.card>
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <p class="text-xs font-semibold uppercase tracking-wide text-[#2563EB]">{{ $leccion->modulo->titulo }}</p>
@@ -38,7 +37,6 @@
             </x-ui.card>
 
 
-            {{-- Videos --}}
 @if ($leccion->videos->isNotEmpty())
     <x-ui.card>
         <h2 class="mb-4 text-base font-bold text-slate-800">
@@ -53,7 +51,6 @@
     </x-ui.card>
 @endif
 
-            {{-- Materiales --}}
             @if ($leccion->materiales->isNotEmpty())
                 <x-ui.card>
                     <h2 class="mb-4 text-base font-bold text-slate-800">Materiales</h2>
@@ -98,7 +95,6 @@
             @endif
 
 
-            {{-- SEGUIMIENTO DE APRENDIZAJE IOP --}}
                         
             <x-ui.card>
                 <div class="flex flex-wrap items-center justify-between gap-4">
@@ -136,7 +132,6 @@
             </x-ui.card>
 
 
-            {{-- Navegación --}}
             <div class="flex flex-col gap-3 sm:flex-row sm:justify-between">
                 @if ($anterior)
                     <x-ui.button :href="route('student.lessons.show', [$curso, $anterior])" variant="secondary" icon="fa-solid fa-arrow-left">
@@ -155,7 +150,6 @@
         </div>
 
 
-        {{-- Lateral --}}
         <div class="space-y-6">
 
             <x-ui.card>

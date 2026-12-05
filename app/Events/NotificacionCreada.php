@@ -8,10 +8,6 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 
-/**
- * Se emite en cuanto se crea una notificación y llega al navegador del
- * usuario destinatario a través de su canal privado (Laravel Reverb).
- */
 class NotificacionCreada implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets;

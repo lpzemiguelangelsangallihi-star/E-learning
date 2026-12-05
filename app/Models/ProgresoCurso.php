@@ -40,10 +40,6 @@ class ProgresoCurso extends Model
         return $this->belongsTo(User::class, 'estudiante_id');
     }
 
-    /**
-     * Recalcula el progreso del estudiante en un curso a partir de
-     * las lecciones publicadas que ya completó.
-     */
     public static function recalcular(int $cursoId, int $estudianteId): self
     {
         $leccionIds = Leccion::query()
@@ -91,7 +87,6 @@ class ProgresoCurso extends Model
 
         $progreso->save();
 
-        // La inscripción se marca como finalizada al completar el curso.
         Inscripcion::query()
             ->where('curso_id', $cursoId)
             ->where('estudiante_id', $estudianteId)

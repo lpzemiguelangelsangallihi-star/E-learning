@@ -9,10 +9,6 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Reportes académicos del profesor: por examen, estudiante, tema y tiempo.
- * Todas las notas se expresan en escala 0-100.
- */
 class AcademicReportService
 {
     public function cursos(User $profesor): Collection
@@ -35,7 +31,6 @@ class AcademicReportService
             ->get(['e.id', 'e.titulo']);
     }
 
-    /** Intentos finalizados de los cursos del profesor (base de los reportes). */
     private function base(User $profesor, ?int $cursoId, ?int $examenId): Builder
     {
         return DB::table('intentos_examen as i')
@@ -51,7 +46,6 @@ class AcademicReportService
 
     private const PORCENTAJE = 'i.calificacion / NULLIF(e.puntaje_maximo, 0) * 100';
 
-    /** Resumen general. */
     public function resumen(User $profesor, ?int $cursoId, ?int $examenId): array
     {
         $fila = $this->base($profesor, $cursoId, $examenId)
@@ -71,7 +65,6 @@ class AcademicReportService
         ];
     }
 
-    /** Rendimiento por examen (y su curso). */
     public function porExamen(User $profesor, ?int $cursoId, ?int $examenId): Collection
     {
         return $this->base($profesor, $cursoId, $examenId)
@@ -87,7 +80,6 @@ class AcademicReportService
             ->get();
     }
 
-    /** Rendimiento por estudiante. */
     public function porEstudiante(User $profesor, ?int $cursoId, ?int $examenId, string $buscar = ''): Collection
     {
         return $this->base($profesor, $cursoId, $examenId)
@@ -112,10 +104,6 @@ class AcademicReportService
             ->get();
     }
 
-    /**
-     * Dificultad por tema (lección): porcentaje de puntaje conseguido
-     * sobre el puntaje posible, y la pregunta más difícil de cada tema.
-     */
     public function porTema(User $profesor, ?int $cursoId, ?int $examenId): Collection
     {
         $filas = DB::table('respuestas_estudiante as r')
@@ -163,7 +151,6 @@ class AcademicReportService
             ->values();
     }
 
-    /** Evolución mensual (últimos 12 meses) del promedio y la cantidad de intentos. */
     public function evolucion(User $profesor, ?int $cursoId, ?int $examenId): Collection
     {
         $desde = now()->startOfMonth()->subMonths(11);
@@ -193,7 +180,6 @@ class AcademicReportService
         return $meses;
     }
 
-    /** Intentos finalizados para el listado (con paginación en el componente). */
     public function intentos(User $profesor, ?int $cursoId, ?int $examenId, string $buscar = '')
     {
         return DB::table('intentos_examen as i')
@@ -219,7 +205,6 @@ class AcademicReportService
             ->selectRaw("TRIM(CONCAT(u.nombre, ' ', COALESCE(u.apellido_paterno, ''), ' ', COALESCE(u.apellido_materno, ''))) as estudiante");
     }
 
-    /** Progreso de cada estudiante inscrito en los cursos del profesor. */
     public function progresoEstudiantes(User $profesor, ?int $cursoId): Collection
     {
         return DB::table('inscripciones as ins')
@@ -239,7 +224,6 @@ class AcademicReportService
             ->get();
     }
 
-    /** Resumen de tareas: entregas, pendientes y promedio por tarea. */
     public function tareas(User $profesor, ?int $cursoId): Collection
     {
         return DB::table('tareas as t')
@@ -261,7 +245,6 @@ class AcademicReportService
             ->get();
     }
 
-    /** Ranking de estudiantes por promedio de exámenes (posición 1 = mejor). */
     public function ranking(User $profesor, ?int $cursoId, ?int $examenId): Collection
     {
         return $this->porEstudiante($profesor, $cursoId, $examenId)

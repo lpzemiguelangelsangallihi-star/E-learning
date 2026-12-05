@@ -11,13 +11,6 @@ use Illuminate\Validation\ValidationException;
 
 class SeguimientoService
 {    
-    /**
-     * Clasifica una calificación normalizada
-     * entre 0 y 100, incluyendo decimales.
-     *
-     * S4 se alcanza mediante el servicio de
-     * consolidación, no por esta clasificación.
-     */
     public function clasificarEstado(float $nota): string
     {
         if (
@@ -37,9 +30,6 @@ class SeguimientoService
         };
     }
 
-    /**
-     * Construye el vector inicial a0.
-     */
     public function generarVectorInicial(string $estado): array
     {
         return match ($estado) {
@@ -53,10 +43,6 @@ class SeguimientoService
         };
     }
 
-    /**
-     * Inicia un seguimiento a partir de una
-     * recomendación Maximin ya registrada.
-     */
     public function iniciar(int $recomendacionId): IopSeguimiento
     {
         return DB::transaction(function () use ($recomendacionId) {
@@ -71,8 +57,6 @@ class SeguimientoService
 
             $vector = $this->generarVectorInicial($estado);
 
-            // Evita abrir un segundo seguimiento
-            // para la misma pareja estudiante/lección.
             return IopSeguimiento::firstOrCreate(
                 [
                     'estudiante_id' => $recomendacion->estudiante_id,
@@ -93,10 +77,6 @@ class SeguimientoService
     }
 
 
-    /**
-     * Registra una nueva evaluación y actualiza
-     * el estado del estudiante.
-     */
     public function registrarEvaluacion(
         int $seguimientoId,
         float $nuevaCalificacion,
@@ -104,7 +84,6 @@ class SeguimientoService
         ?string $referenciaExterna = null
     ): IopTransicion {
     
-        // Validamos antes de modificar la base de datos.
         $nuevoEstado = $this->clasificarEstado(
             $nuevaCalificacion
         );
@@ -132,13 +111,11 @@ class SeguimientoService
             $referenciaExterna
         ) {
     
-            // Bloqueamos el seguimiento durante su actualización.
             $seguimiento = IopSeguimiento::query()
                 ->lockForUpdate()
                 ->findOrFail($seguimientoId);
     
     
-            // Una evaluación real no debe registrarse dos veces.
             if ($referenciaExterna !== null) {
                 $existente = IopTransicion::where(
                     'referencia_externa',
@@ -163,7 +140,6 @@ class SeguimientoService
                 ]);
             }
     
-            // Evita alterar un seguimiento ya consolidado.
             if ($seguimiento->estado_actual === 'S4') {
                 throw ValidationException::withMessages([
                     'estado' => 'El estudiante ya alcanzó S4.',

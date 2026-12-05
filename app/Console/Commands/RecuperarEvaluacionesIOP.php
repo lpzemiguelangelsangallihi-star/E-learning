@@ -48,7 +48,6 @@ class RecuperarEvaluacionesIOP extends Command
             $intentoFiltro = $id;
         }
 
-        // Prohibir recuperaciones masivas accidentales.
         if ($ejecutar && $intentoFiltro === null) {
             $this->error(
                 'Para recuperar una evaluación debes indicar '
@@ -83,8 +82,6 @@ class RecuperarEvaluacionesIOP extends Command
         $recuperados = 0;
         $fallidos = 0;
 
-        // Orden cronológico para conservar la secuencia
-        // de diagnóstico y evaluaciones posteriores.
         
             $intentos = IntentoExamen::query()
                 ->with('examen')

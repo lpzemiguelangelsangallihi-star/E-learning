@@ -11,13 +11,8 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
-/** Entrega y calificación de tareas. */
 class TaskService
 {
-    /**
-     * Crea o reemplaza la entrega del estudiante.
-     * Si pasó la fecha límite queda marcada como "tarde".
-     */
     public function entregar(Tarea $tarea, User $estudiante, ?string $respuesta, ?UploadedFile $archivo): Entrega
     {
         return DB::transaction(function () use ($tarea, $estudiante, $respuesta, $archivo) {
@@ -65,7 +60,6 @@ class TaskService
         });
     }
 
-    /** Califica una entrega, guarda la nota en "calificaciones" y audita el cambio. */
     public function calificar(Entrega $entrega, float $nota, ?string $retroalimentacion): Entrega
     {
         return DB::transaction(function () use ($entrega, $nota, $retroalimentacion) {

@@ -11,9 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
-/**
- * Temas (tabla `lecciones`), asociados a una unidad y por lo tanto a un curso.
- */
 class LessonController extends Controller
 {
     use ResolvesCourseContent;
@@ -102,7 +99,6 @@ class LessonController extends Controller
         return back();
     }
 
-    /** Publicar u ocultar un tema desde la estructura. */
     public function toggleStatus(Curso $curso, Modulo $modulo, Leccion $leccion)
     {
         $this->resolveLesson($curso, $modulo, $leccion);

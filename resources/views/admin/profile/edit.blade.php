@@ -31,7 +31,6 @@
         @endif
 
 
-        {{-- Resumen --}}
         <x-ui.card class="mb-6">
 
             <div
@@ -103,7 +102,6 @@
         </x-ui.card>
 
 
-        {{-- Formulario --}}
         <form
             method="POST"
             action="{{ route('admin.profile.update') }}"
@@ -148,7 +146,6 @@
                     "
                 >
 
-                    {{-- Nombre --}}
                     <div>
 
                         <label
@@ -201,7 +198,6 @@
                     </div>
 
 
-                    {{-- Apellido paterno --}}
                     <div>
 
                         <label
@@ -246,7 +242,6 @@
                     </div>
 
 
-                    {{-- Apellido materno --}}
                     <div>
 
                         <label
@@ -291,7 +286,6 @@
                     </div>
 
 
-                    {{-- Email --}}
                     <div>
 
                         <label

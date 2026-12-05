@@ -20,10 +20,8 @@ class MaximinService
 
     public function recomendar(array $matriz): array
     {
-        // Validar la matriz antes del cálculo.
         $this->validarMatriz($matriz);
 
-        // Utilizar Spring Boot cuando esté habilitado.
         if (config('services.maximin.enabled', false)) {
             try {
                 $resultado = $this->apiClient->recomendar(
@@ -50,7 +48,6 @@ class MaximinService
             }
         }
 
-        // Algoritmo original PHP como respaldo.
         return $this->calcularLocal($matriz);
     }
 

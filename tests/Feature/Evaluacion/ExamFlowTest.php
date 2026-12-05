@@ -9,11 +9,6 @@ use Livewire\Livewire;
 
 require_once __DIR__.'/../../Support/EvaluacionHelpers.php';
 
-/*
-| Flujo completo del estudiante: ver examen, iniciar, resolver, entregar y ver resultado.
-| IMPORTANTE: estas pruebas usan RefreshDatabase; configura una base de datos de PRUEBAS
-| (DB_DATABASE distinta a la de desarrollo) antes de ejecutarlas.
-*/
 
 it('muestra la ficha del examen con la vista correcta', function () {
     $esc = evalEscenario();
@@ -37,7 +32,6 @@ it('inicia un intento, abre la pantalla de resolución y retoma el mismo intento
 
     $this->get(route('student.evaluations.exam.attempt', $intento))->assertOk();
 
-    // Iniciar otra vez no crea un segundo intento: retoma el abierto.
     $this->post(route('student.evaluations.exam.start', $x->examen))
         ->assertRedirect(route('student.evaluations.exam.attempt', $intento));
 
@@ -78,7 +72,6 @@ it('acepta respuesta corta sin importar mayúsculas ni tildes', function () {
     $servicio->guardarRespuesta($intento, $x->corta, '  INVESTIGACION ');
     $intento = $servicio->finalizar($intento);
 
-    // Solo la corta es correcta: 1 de 4 puntos => 25.
     expect((float) $intento->calificacion)->toBe(25.0);
 });
 
@@ -89,12 +82,10 @@ it('da crédito parcial en selección múltiple y penaliza los errores', functio
     $servicio = app(ExamAttemptService::class);
     $intento = $servicio->iniciar($x->examen, $esc->estudiante);
 
-    // W correcta + Y incorrecta => (1 - 1) / 2 = 0
     $servicio->guardarRespuesta($intento, $x->varias, [evalOpcion($x->varias, 'W'), evalOpcion($x->varias, 'Y')]);
     $intento = $servicio->finalizar($intento);
     expect((float) $intento->calificacion)->toBe(0.0);
 
-    // Otro examen: solo W => 1/2 = 0.5 de 1 punto => 12.5 sobre 100 (4 preguntas de 1 pt)
     $y = evalExamen($esc, ['titulo' => 'Otro']);
     $intento2 = $servicio->iniciar($y->examen, $esc->estudiante);
     $servicio->guardarRespuesta($intento2, $y->varias, [evalOpcion($y->varias, 'W')]);
@@ -146,7 +137,6 @@ it('no permite guardar respuestas en un intento ya entregado', function () {
     $intento = $servicio->iniciar($x->examen, $esc->estudiante);
     $servicio->finalizar($intento);
 
-    // Se usa la instancia vieja (estado en memoria "en_proceso") a propósito.
     expect(fn () => $servicio->guardarRespuesta($intento, $x->multiple, evalOpcion($x->multiple, 'B')))
         ->toThrow(ExamException::class, 'ya fue entregado');
 });
@@ -164,7 +154,6 @@ it('cierra el intento cuando se acaba el tiempo y rechaza respuestas tardías', 
     expect(fn () => $servicio->guardarRespuesta($intento, $x->vf, evalOpcion($x->vf, 'Verdadero')))
         ->toThrow(ExamException::class, 'tiempo');
 
-    // Al abrir el intento vencido se entrega solo y redirige al resultado.
     $this->actingAs($esc->estudiante)
         ->get(route('student.evaluations.exam.attempt', $intento))
         ->assertRedirect(route('student.evaluations.exam.result', $intento));

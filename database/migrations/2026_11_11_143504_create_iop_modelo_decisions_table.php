@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     
 public function up(): void
 {
@@ -17,7 +14,6 @@ public function up(): void
 
         $table->string('nombre', 100);
 
-        // Matriz de utilidades en formato JSON.
         $table->json('matriz_utilidades');
 
         $table->string('metodo', 30)->default('maximin');
@@ -31,9 +27,6 @@ public function up(): void
 }
 
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('iop_modelos_decision');

@@ -10,10 +10,6 @@ use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
-/**
- * Sesión de resolución de un examen: navegación entre preguntas,
- * guardado automático, control de tiempo y entrega.
- */
 class ResolverExamen extends Component
 {
     #[Locked]
@@ -21,7 +17,6 @@ class ResolverExamen extends Component
 
     public int $actual = 0;
 
-    /** [pregunta_id => id de opción | [ids] | texto] */
     public array $respuestas = [];
 
     public string $aviso = '';
@@ -40,7 +35,6 @@ class ResolverExamen extends Component
 
         $guardadas = $servicio->respuestasGuardadas($intento);
 
-        // Valor inicial por tipo (los checkboxes necesitan un arreglo).
         foreach (Pregunta::where('examen_id', $intento->examen_id)->get(['id', 'tipo']) as $pregunta) {
             $this->respuestas[$pregunta->id] = $guardadas[$pregunta->id] ?? match ($pregunta->tipo) {
                 'varias_respuestas' => [],
@@ -59,7 +53,6 @@ class ResolverExamen extends Component
         return $intento;
     }
 
-    /** Se ejecuta al cambiar cualquier respuesta: guarda esa pregunta. */
     public function updatedRespuestas($valor, $clave): void
     {
         $preguntaId = (int) explode('.', (string) $clave)[0];
@@ -110,7 +103,6 @@ class ResolverExamen extends Component
         }
     }
 
-    /** Entrega el examen (también la llama el temporizador al llegar a cero). */
     public function finalizar(ExamAttemptService $servicio)
     {
         $intento = $this->intento();

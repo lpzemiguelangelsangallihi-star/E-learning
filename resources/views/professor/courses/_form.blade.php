@@ -55,7 +55,6 @@
             "
         >
 
-            {{-- Materia --}}
             <div class="md:col-span-2">
 
                 <label
@@ -127,7 +126,6 @@
             </div>
 
 
-            {{-- Título --}}
             <div class="md:col-span-2">
 
                 <label
@@ -185,7 +183,6 @@
             </div>
 
 
-            {{-- Descripción --}}
             <div class="md:col-span-2">
 
                 <label
@@ -235,7 +232,6 @@
             </div>
 
 
-            {{-- Imagen de portada --}}
             <div
                 class="md:col-span-2"
                 x-data="{
@@ -330,7 +326,6 @@
             </div>
 
 
-            {{-- Estado --}}
             @if ($curso)
 
                 <div class="md:col-span-2">

@@ -78,7 +78,6 @@ $stats['completedStudents'] = $progressBase()
             ->get();
 
 
-        // Tareas con entregas que todavía no tienen nota (la más antigua primero).
         $porCalificar = Tarea::query()
             ->with('leccion.modulo.curso')
             ->where('profesor_id', $profesorId)
@@ -101,7 +100,6 @@ $stats['completedStudents'] = $progressBase()
             ->whereIn('e.estado', ['entregada', 'tarde'])
             ->count();
 
-        // Próximos vencimientos de las tareas publicadas.
         $proximas = Tarea::query()
             ->with('leccion.modulo.curso')
             ->where('profesor_id', $profesorId)

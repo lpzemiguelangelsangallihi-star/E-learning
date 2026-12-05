@@ -5,13 +5,6 @@ namespace App\Support;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\URL;
 
-/**
- * Genera enlaces temporales y firmados para archivos privados.
- *
- * La firma impide alterar la URL o compartirla indefinidamente; la
- * autorización del controlador sigue siendo la que decide quién puede ver
- * el archivo.
- */
 final class ArchivosPrivados
 {
     public const MINUTOS_VIGENCIA = 30;

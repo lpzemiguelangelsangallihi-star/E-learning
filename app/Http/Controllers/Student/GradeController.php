@@ -16,7 +16,6 @@ class GradeController extends Controller
             ->orderByDesc('fecha')
             ->get();
 
-        // Agrupadas por curso, con su promedio.
         $porCurso = $calificaciones
             ->groupBy('curso_id')
             ->map(fn ($items) => [

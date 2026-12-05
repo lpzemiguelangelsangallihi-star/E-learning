@@ -10,7 +10,6 @@ use Livewire\Livewire;
 
 require_once __DIR__.'/../../Support/EvaluacionHelpers.php';
 
-/* Reportes académicos del profesor y corrección manual de intentos. */
 
 function evalIntentoCompleto(object $esc, object $x, $estudiante, bool $correcto): IntentoExamen
 {
@@ -32,13 +31,10 @@ it('abre la pantalla de reportes del profesor', function () {
 
     $esc = evalEscenario();
 
-    // El profesor propietario puede abrir los reportes.
     $this->actingAs($esc->profesor)
         ->get(route('professor.reports.index'))
         ->assertOk();
 
-    // Un estudiante no puede acceder a los reportes.
-    // El middleware de roles lo redirige a su panel.
     $this->flushSession();
 
     $this->actingAs($esc->estudiante)
@@ -53,8 +49,8 @@ it('calcula el resumen: intentos, estudiantes, promedio y aprobación', function
     $otro = evalUsuario('estudiante');
     \App\Models\Inscripcion::create(['curso_id' => $esc->curso->id, 'estudiante_id' => $otro->id, 'estado' => 'activo']);
 
-    evalIntentoCompleto($esc, $x, $esc->estudiante, true);   // 100
-    evalIntentoCompleto($esc, $x, $otro, false);             // 0
+    evalIntentoCompleto($esc, $x, $esc->estudiante, true);
+    evalIntentoCompleto($esc, $x, $otro, false);
 
     $r = app(AcademicReportService::class)->resumen($esc->profesor, null, null);
 
@@ -63,7 +59,6 @@ it('calcula el resumen: intentos, estudiantes, promedio y aprobación', function
         ->and($r['promedio'])->toBe(50.0)
         ->and($r['aprobacion'])->toBe(50.0);
 
-    // Las demás vistas del reporte no deben fallar.
     $svc = app(AcademicReportService::class);
     expect($svc->porExamen($esc->profesor, null, null))->toHaveCount(1)
         ->and($svc->porEstudiante($esc->profesor, null, null))->toHaveCount(2)
@@ -85,7 +80,7 @@ it('otro profesor no ve datos de cursos ajenos', function () {
 it('el profesor corrige manualmente una respuesta y se actualiza la nota y la calificación', function () {
     $esc = evalEscenario();
     $x = evalExamen($esc);
-    $intento = evalIntentoCompleto($esc, $x, $esc->estudiante, false);   // todo vacío = 0
+    $intento = evalIntentoCompleto($esc, $x, $esc->estudiante, false);
 
     $fila = RespuestaEstudiante::where('intento_id', $intento->id)->where('pregunta_id', $x->corta->id)->firstOrFail();
 
@@ -134,8 +129,8 @@ it('guarda la mejor nota cuando hay varios intentos', function () {
     $esc = evalEscenario();
     $x = evalExamen($esc, ['intentos_permitidos' => 2]);
 
-    evalIntentoCompleto($esc, $x, $esc->estudiante, true);    // 100
-    evalIntentoCompleto($esc, $x, $esc->estudiante, false);   // 0
+    evalIntentoCompleto($esc, $x, $esc->estudiante, true);
+    evalIntentoCompleto($esc, $x, $esc->estudiante, false);
 
     expect(Calificacion::where('examen_id', $x->examen->id)->count())->toBe(1)
         ->and((float) Calificacion::where('examen_id', $x->examen->id)->first()->calificacion)->toBe(100.0);
@@ -157,7 +152,6 @@ it('descarga reportes en CSV y respeta la propiedad de cursos', function () {
 
     $this->get(route('professor.reports.export', ['tipo' => 'inexistente']))->assertNotFound();
 
-    // Otro profesor no puede descargar datos de un curso ajeno.
     $otro = evalUsuario('profesor');
     $this->actingAs($otro)
         ->get(route('professor.reports.export', ['tipo' => 'examenes', 'curso' => $esc->curso->id]))

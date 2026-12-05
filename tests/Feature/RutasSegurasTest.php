@@ -11,11 +11,6 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 
-/*
-|--------------------------------------------------------------------------
-| Rutas públicas con ULID, bindings anidados y archivos firmados
-|--------------------------------------------------------------------------
-*/
 
 function rutasSegurasUsuario(string $rol, array $atributos = []): User
 {

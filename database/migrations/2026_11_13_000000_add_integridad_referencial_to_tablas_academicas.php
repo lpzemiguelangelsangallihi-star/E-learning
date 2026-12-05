@@ -5,27 +5,13 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Auditoría de integridad referencial de las tablas académicas.
- *
- * Antes de crear cada llave foránea se respaldan y eliminan los registros
- * huérfanos (filas que apuntan a un usuario, curso, lección, etc. inexistente).
- * El respaldo queda en la tabla "integridad_referencial_respaldo" y se
- * restaura automáticamente al revertir la migración.
- */
 return new class extends Migration
 {
     private const TABLA_RESPALDO = 'integridad_referencial_respaldo';
 
-    /**
-     * [tabla, columna, tabla_referenciada, acción_al_eliminar, referencia_a_users]
-     *
-     * @return array<int, array{0: string, 1: string, 2: string, 3: string, 4: bool}>
-     */
     private function relaciones(): array
     {
         return [
-            // Estructura académica.
             ['cursos', 'profesor_id', 'users', 'restrict', true],
             ['cursos', 'materia_id', 'materias', 'set null', false],
             ['modulos', 'curso_id', 'cursos', 'cascade', false],
@@ -33,13 +19,11 @@ return new class extends Migration
             ['videos', 'leccion_id', 'lecciones', 'cascade', false],
             ['materiales', 'leccion_id', 'lecciones', 'cascade', false],
 
-            // Tareas y entregas.
             ['tareas', 'leccion_id', 'lecciones', 'cascade', false],
             ['tareas', 'profesor_id', 'users', 'restrict', true],
             ['entregas', 'tarea_id', 'tareas', 'cascade', false],
             ['entregas', 'estudiante_id', 'users', 'cascade', true],
 
-            // Evaluaciones.
             ['examenes', 'leccion_id', 'lecciones', 'cascade', false],
             ['examenes', 'profesor_id', 'users', 'restrict', true],
             ['preguntas', 'examen_id', 'examenes', 'cascade', false],
@@ -55,7 +39,6 @@ return new class extends Migration
             ['calificaciones', 'tarea_id', 'tareas', 'set null', false],
             ['calificaciones', 'examen_id', 'examenes', 'set null', false],
 
-            // Inscripciones y progreso.
             ['inscripciones', 'curso_id', 'cursos', 'cascade', false],
             ['inscripciones', 'estudiante_id', 'users', 'cascade', true],
             ['progreso_cursos', 'curso_id', 'cursos', 'cascade', false],
@@ -63,7 +46,6 @@ return new class extends Migration
             ['progreso_lecciones', 'leccion_id', 'lecciones', 'cascade', false],
             ['progreso_lecciones', 'estudiante_id', 'users', 'cascade', true],
 
-            // Foros y mensajería.
             ['foros', 'curso_id', 'cursos', 'cascade', false],
             ['publicaciones_foro', 'foro_id', 'foros', 'cascade', false],
             ['publicaciones_foro', 'usuario_id', 'users', 'cascade', true],
@@ -72,7 +54,6 @@ return new class extends Migration
             ['mensajes', 'remitente_id', 'users', 'cascade', true],
             ['mensajes', 'destinatario_id', 'users', 'cascade', true],
 
-            // Datos personales del estudiante.
             ['notificaciones', 'usuario_id', 'users', 'cascade', true],
             ['rachas', 'estudiante_id', 'users', 'cascade', true],
             ['usuario_experiencia', 'estudiante_id', 'users', 'cascade', true],
@@ -103,8 +84,6 @@ return new class extends Migration
             });
         }
 
-        // Las columnas que apuntan a users.id vuelven a ser INT con signo,
-        // tal como estaban definidas originalmente.
         foreach ($this->relaciones() as [$tabla, $columna, $referencia, $alEliminar, $esUsuario]) {
             if (! $esUsuario || ! Schema::hasTable($tabla) || ! Schema::hasColumn($tabla, $columna)) {
                 continue;
@@ -187,8 +166,6 @@ return new class extends Migration
             return;
         }
 
-        // users.id es BIGINT UNSIGNED; la columna debe tener exactamente el
-        // mismo tipo para poder crear la llave foránea en MySQL/MariaDB.
         if ($esUsuario) {
             Schema::table($tabla, function (Blueprint $table) use ($columna) {
                 $table->unsignedBigInteger($columna)->change();

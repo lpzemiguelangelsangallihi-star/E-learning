@@ -11,10 +11,6 @@ use App\Models\Rol;
 use App\Models\Tarea;
 use App\Models\User;
 
-/*
-| Ayudas compartidas por las pruebas del módulo de evaluaciones.
-| Se cargan con require_once desde cada archivo de prueba.
-*/
 
 if (! function_exists('evalUsuario')) {
     function evalUsuario(string $rol): User
@@ -38,7 +34,6 @@ if (! function_exists('evalUsuario')) {
 }
 
 if (! function_exists('evalEscenario')) {
-    /** Profesor + curso publicado + unidad + tema publicado + estudiante inscrito. */
     function evalEscenario(): object
     {
         $profesor = evalUsuario('profesor');
@@ -60,9 +55,6 @@ if (! function_exists('evalEscenario')) {
 }
 
 if (! function_exists('evalPregunta')) {
-    /**
-     * @param  array<int, array{0:string,1:bool}>  $opciones  [texto, es_correcta]
-     */
     function evalPregunta(Examen $examen, string $tipo, array $opciones, float $puntaje = 1, int $orden = 1): Pregunta
     {
         $p = Pregunta::create([
@@ -82,7 +74,6 @@ if (! function_exists('evalPregunta')) {
 }
 
 if (! function_exists('evalExamen')) {
-    /** Examen publicado con una pregunta de cada tipo (1 punto cada una, nota máxima 100). */
     function evalExamen(object $esc, array $attrs = []): object
     {
         $examen = Examen::create($attrs + [

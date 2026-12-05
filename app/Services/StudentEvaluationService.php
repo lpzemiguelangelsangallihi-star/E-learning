@@ -9,14 +9,8 @@ use App\Models\IntentoExamen;
 use App\Models\Tarea;
 use Illuminate\Support\Collection;
 
-/**
- * Evaluaciones (tareas y exámenes) vistas desde el estudiante.
- */
 class StudentEvaluationService
 {
-    /**
-     * Evaluaciones que el estudiante todavía puede resolver.
-     */
     public function pending(int $estudianteId): Collection
     {
         $cursoIds = Inscripcion::cursoIdsDe($estudianteId);
@@ -77,16 +71,12 @@ class StudentEvaluationService
                     : 'Sin límite de tiempo',
             ]);
 
-        // Primero lo que vence antes; lo que no tiene fecha va al final.
         return $tareas
             ->concat($examenes)
             ->sortBy(fn (array $item) => $item['fecha_limite']?->timestamp ?? PHP_INT_MAX)
             ->values();
     }
 
-    /**
-     * Exámenes finalizados y tareas entregadas, de la más reciente a la más antigua.
-     */
     public function history(int $estudianteId): Collection
     {
         $examenes = IntentoExamen::query()

@@ -10,17 +10,6 @@ class ConsolidacionIOPService
 
     public const EVALUACIONES_CONSECUTIVAS = 2;
 
-    /**
-     * Determina si un estudiante cumple
-     * las condiciones para alcanzar S4.
-     *
-     * Las transiciones deben estar ordenadas
-     * cronológicamente, de más antigua a más reciente.
-     *
-     * Cada transición contiene:
-     * - origen
-     * - calificacion_nueva
-     */
     public function puedeConsolidar(
         array $transiciones,
         bool $refuerzoVerificado

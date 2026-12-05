@@ -8,10 +8,6 @@ use Livewire\Livewire;
 
 require_once __DIR__.'/../../Support/EvaluacionHelpers.php';
 
-/*
-| Tipo de evaluación IOP: diagnóstico, refuerzo, ordinaria y ninguno.
-| IMPORTANTE: usan RefreshDatabase; configura una base de datos de PRUEBAS.
-*/
 
 function finalizarConTipo(string $tipo): IntentoExamen
 {

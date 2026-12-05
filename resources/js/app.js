@@ -1,8 +1,5 @@
 import './animations';
 
-/**
- * Mostrar / ocultar contraseña
- */
 const initializePasswordToggles = () => {
     document.querySelectorAll('[data-password-toggle]').forEach((button) => {
 

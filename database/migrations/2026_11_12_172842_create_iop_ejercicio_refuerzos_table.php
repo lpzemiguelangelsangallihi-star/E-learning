@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('iop_ejercicios_refuerzo', function (Blueprint $table) {
             $table->id();
 
-            // lecciones.id es INT con signo.
             $table->integer('leccion_id');
 
             $table->foreign('leccion_id')
@@ -23,7 +22,6 @@ return new class extends Migration
 
             $table->text('descripcion');
 
-            // Categoría que utiliza Maximin.
             $table->string('tipo', 20);
 
             $table->text('instrucciones');

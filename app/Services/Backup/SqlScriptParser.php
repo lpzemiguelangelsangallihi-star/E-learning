@@ -2,20 +2,8 @@
 
 namespace App\Services\Backup;
 
-/**
- * Divide un script SQL en sentencias individuales.
- *
- * El separador es el punto y coma, pero se ignoran los que aparecen dentro
- * de cadenas, identificadores entre backticks y comentarios. También se
- * respetan los escapes de MySQL con barra invertida y las comillas dobles
- * repetidas ('' o ""), que antes provocaban que un texto como O'Brien; test
- * partiera la sentencia en dos.
- */
 class SqlScriptParser
 {
-    /**
-     * @return array<int, string>
-     */
     public function parse(string $sql): array
     {
         $sql = $this->quitarBom($sql);
@@ -34,7 +22,6 @@ class SqlScriptParser
             if ($inLineComment) {
                 if ($char === "\n" || $char === "\r") {
                     $inLineComment = false;
-                    // Un comentario equivale a un espacio, no a una unión.
                     $current .= ' ';
                 }
 
@@ -54,8 +41,6 @@ class SqlScriptParser
             if ($inString) {
                 $current .= $char;
 
-                // En MySQL una barra invertida escapa el siguiente carácter.
-                // En identificadores entre backticks no se usa este escape.
                 if ($char === '\\' && $quote !== '`') {
                     if ($i + 1 < $length) {
                         $current .= $sql[++$i];
@@ -65,7 +50,6 @@ class SqlScriptParser
                 }
 
                 if ($char === $quote) {
-                    // Comilla escapada por duplicación: '' o "".
                     if ($next === $quote) {
                         $current .= $sql[++$i];
 
@@ -86,8 +70,6 @@ class SqlScriptParser
                 continue;
             }
 
-            // En MySQL "--" solo inicia comentario si le sigue un espacio,
-            // un salto de línea o el final del archivo.
             if ($char === '-' && $next === '-') {
                 $tercero = $i + 2 < $length ? $sql[$i + 2] : '';
 
@@ -128,9 +110,6 @@ class SqlScriptParser
         return $statements;
     }
 
-    /**
-     * @param array<int, string> $statements
-     */
     private function agregar(array &$statements, string $statement): void
     {
         $statement = trim($statement);

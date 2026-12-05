@@ -1,9 +1,3 @@
-/* ==========================================================
-   Shell "Glass" · sidebar flotante + barra superior
-   Admin · Profesor · Estudiante comparten este archivo.
-   Colores solo de la paleta: #2563EB #1E3A8A #172554 #EAB308
-   #16A34A #DC2626 #F8FAFC #E2E8F0 #1E293B
-   ========================================================== */
 
 :root {
     --sb-w: 17rem;
@@ -12,7 +6,6 @@
     --card-radius: 16px;
 }
 
-/* ---------- Sidebar ---------- */
 
 .shell-sidebar {
     position: fixed;
@@ -89,7 +82,6 @@
     transition: transform 0.3s var(--ease-out);
 }
 
-/* Navegación */
 .shell-nav {
     display: flex;
     flex: 1;
@@ -134,7 +126,6 @@
 }
 .shell-link:hover .shell-ico { transform: scale(1.1) rotate(-6deg); }
 
-/* Activo: píldora blanca + punto dorado, como el rail de referencia */
 .shell-link.is-active {
     background: #fff;
     color: #1E3A8A;
@@ -160,7 +151,6 @@
     animation: el-corner-in 0.5s var(--ease-spring) 0.3s backwards;
 }
 
-/* Usuario */
 .shell-user {
     display: flex;
     align-items: center;
@@ -195,7 +185,6 @@
 }
 .shell-logout button:hover { background: #DC2626; color: #fff; }
 
-/* ---------- Modo rail (tablet o contraído) ---------- */
 
 html.sb-rail .shell-sidebar { width: var(--sb-rail); padding-inline: 0.75rem; }
 html.sb-rail .shell-text { display: none; }
@@ -220,7 +209,6 @@ html.sb-rail .shell-user {
     border-color: transparent;
 }
 
-/* Tooltips del rail */
 html.sb-rail .shell-link::after,
 html.sb-rail .shell-logout button::after {
     content: attr(data-label);
@@ -251,7 +239,6 @@ html.sb-rail .shell-logout button:focus-visible::after {
 }
 html.sb-tablet .shell-collapse { display: none; }
 
-/* ---------- Móvil: drawer ---------- */
 
 .shell-overlay {
     position: fixed;
@@ -274,7 +261,6 @@ html.sb-drawer .shell-collapse { display: none; }
 body.shell-locked { overflow: hidden; }
 body.shell-locked .shell-overlay { opacity: 1; pointer-events: auto; }
 
-/* ---------- Contenido ---------- */
 
 .shell-main {
     min-height: 100vh;
@@ -392,7 +378,6 @@ html.sb-drawer .shell-search { width: 2.5rem; min-width: 0; justify-content: cen
 }
 @media (max-width: 639px) { .shell-chip { padding-right: 0.25rem; } }
 
-/* ---------- Búsqueda rápida (Ctrl K) ---------- */
 
 .shell-jump {
     position: fixed;
@@ -459,7 +444,6 @@ html.sb-drawer .shell-search { width: 2.5rem; min-width: 0; justify-content: cen
 .shell-jump-item.is-sel i { background: rgba(255, 255, 255, 0.18); color: #fff; }
 .shell-jump-empty { padding: 1.25rem; text-align: center; font-size: 0.875rem; color: #64748B; }
 
-/* ---------- Fondo y cards (vidrio claro) ---------- */
 
 .app-shell::before {
     background:
@@ -480,7 +464,6 @@ html.sb-drawer .shell-search { width: 2.5rem; min-width: 0; justify-content: cen
     box-shadow: 0 1px 2px rgba(30, 41, 59, 0.04), 0 22px 40px -22px rgba(37, 99, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-/* Icono de las stat-cards: mosaico con degradado */
 .stat-tile {
     display: grid;
     flex: none;

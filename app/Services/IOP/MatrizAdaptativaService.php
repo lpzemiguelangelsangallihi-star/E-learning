@@ -7,23 +7,8 @@ use InvalidArgumentException;
 class MatrizAdaptativaService
 {
 
-    /**
-     * Versión de la política experimental
-     * de adaptación de utilidades.
-     *
-     * Cambiarla cuando cambien umbrales,
-     * bonificaciones o criterios pedagógicos.
-     */
     public const VERSION_POLITICA = '1.0.0';
 
-    /**
-     * Política experimental de adaptación.
-     *
-     * Se añade una bonificación uniforme a los
-     * escenarios de una alternativa, según la nota.
-     *
-     * La matriz original nunca se modifica.
-     */
     public function adaptar(
         array $matriz,
         float $calificacion

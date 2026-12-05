@@ -41,7 +41,6 @@
 
 <x-ui.card hover class="group overflow-hidden">
 
-    {{-- Luz de color en la esquina: crece al pasar el mouse --}}
     <span class="el-stat-orb {{ $styles['orb'] }}" aria-hidden="true"></span>
 
     <div class="relative flex items-center gap-4">
@@ -84,7 +83,6 @@
         </p>
     @endif
 
-    {{-- Línea de color que se dibuja al pasar el mouse --}}
     <span class="el-stat-line {{ $styles['orb'] }}" aria-hidden="true"></span>
 
 </x-ui.card>
