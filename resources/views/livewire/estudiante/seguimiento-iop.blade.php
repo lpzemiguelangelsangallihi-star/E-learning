@@ -26,60 +26,6 @@
                 :description="'Última calificación: ' . ($seguimiento->ultima_calificacion ?? '—') . ' · Ciclo actual: ' . $seguimiento->ciclo_actual" />
         </div>
 
-        <x-ui.card>
-            <details>
-                <summary class="cursor-pointer font-semibold text-gray-900">
-                    ¿Qué significan los estados S1, S2, S3 y S4?
-                </summary>
-                <div class="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                        <strong>S1 — Refuerzo inicial</strong>
-                        <p class="mt-1 text-sm text-gray-600">
-                            Calificación entre 0 y 50.
-                        </p>
-                    </div>
-                    <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                        <strong>S2 — En desarrollo</strong>
-                        <p class="mt-1 text-sm text-gray-600">
-                            Calificación mayor que 50
-                            y menor que 70.
-                        </p>
-                    </div>
-                    <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                        <strong>S3 — Rendimiento satisfactorio</strong>
-                        <p class="mt-1 text-sm text-gray-600">
-                            Calificación entre 70 y 100,
-                            sin consolidación todavía.
-                        </p>
-                    </div>
-                    <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                        <strong>S4 — Aprendizaje consolidado</strong>
-                        <p class="mt-1 text-sm text-gray-600">
-                            Dos evaluaciones reales consecutivas
-                            con nota mínima de 70 y sus
-                            refuerzos previamente aprobados.
-                        </p>
-                    </div>
-                </div>
-            </details>
-        </x-ui.card>
-        @if ($seguimiento && $cicloRefuerzo)
-            <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
-                <p class="text-sm font-semibold text-blue-900">
-                    Ciclo de refuerzo
-                    {{ $cicloRefuerzo->ciclo }}
-                </p>
-                <p class="mt-1 text-sm text-blue-700">
-                    @if ($cicloRefuerzo->ciclo === 0)
-                        Actividad recomendada después
-                        de tu diagnóstico inicial.
-                    @else
-                        Nueva actividad recomendada
-                        según tu última evaluación.
-                    @endif
-                </p>
-            </div>
-        @endif
         {{-- GUÍA DEL SIGUIENTE PASO --}}
         @php
             $estadoAsignacion = $asignacion?->estado;
@@ -100,10 +46,25 @@
                     'Consulta el estado de tu actividad con tu profesor.',
             };
         @endphp
-        <x-ui.alert type="info">
-            <h2 class="font-semibold">Tu siguiente paso</h2>
-            <p class="mt-1">{{ $mensajeSiguientePaso }}</p>
-        </x-ui.alert>
+        <div @class(['grid gap-3 [overflow-wrap:anywhere] sm:gap-4', 'grid-cols-2' => $cicloRefuerzo])>
+            @if ($cicloRefuerzo)
+                <div class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm">
+                    <h2 class="font-semibold text-blue-900">Ciclo de refuerzo {{ $cicloRefuerzo->ciclo }}</h2>
+                    <p class="mt-1 text-blue-700">
+                        @if ($cicloRefuerzo->ciclo === 0)
+                            Actividad recomendada después de tu diagnóstico inicial.
+                        @else
+                            Nueva actividad recomendada según tu última evaluación.
+                        @endif
+                    </p>
+                </div>
+            @endif
+
+            <x-ui.alert type="info">
+                <h2 class="font-semibold">Tu siguiente paso</h2>
+                <p class="mt-1">{{ $mensajeSiguientePaso }}</p>
+            </x-ui.alert>
+        </div>
         {{-- EJERCICIO DE REFUERZO ASIGNADO --}}
         <x-ui.card>
             <h2 class="mb-4 text-base font-bold text-slate-800">
