@@ -5,6 +5,10 @@
     'sabio' => null,   // frase de Sabio; si es null no aparece el búho
 ])
 
+@pushOnce('page-assets')
+    @vite('resources/css/auth.css')
+@endPushOnce
+
 <section {{ $attributes->class('dash-hero text-white shadow-lg shadow-blue-900/20') }}>
 
     {{-- Esquinas doradas, igual que el login --}}

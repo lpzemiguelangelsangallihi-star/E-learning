@@ -7,7 +7,7 @@
 @endphp
 
 <div class="space-y-5">
-    @foreach ($items as $i => $item)
+    @foreach ($items as $item)
         <div>
             <div class="mb-2 flex items-center justify-between gap-3 text-sm">
                 <span class="flex min-w-0 items-center gap-2 font-medium text-slate-600">
@@ -17,13 +17,13 @@
                     <span class="truncate">{{ $item['label'] }}</span>
                 </span>
 
-                <span class="font-semibold text-slate-800" data-count-up="{{ $item['value'] }}">{{ $item['value'] }}</span>
+                <span class="font-semibold text-slate-800">{{ $item['value'] }}</span>
             </div>
 
             <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
-                    class="el-bar-fill h-full rounded-full"
-                    style="--i: {{ $i }}; width: {{ max(3, ($item['value'] / $max) * 100) }}%; background: {{ $item['color'] ?? '#2563EB' }}"
+                    class="h-full rounded-full"
+                    style="width: {{ max(3, ($item['value'] / $max) * 100) }}%; background: {{ $item['color'] ?? '#2563EB' }}"
                 ></div>
             </div>
         </div>

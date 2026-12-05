@@ -6,12 +6,7 @@
 
     <title>E-Learning</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+    @vite(['resources/css/app.css', 'resources/css/landing.css', 'resources/js/landing.js'])
 </head>
 
 <body class="bg-slate-50 text-slate-800">
@@ -87,7 +82,7 @@
         <div class="lp-sky"></div>
         <div class="lp-inner">
             <span class="lp-badge">Plataforma educativa inteligente</span>
-            <h1>Aprende, enseña y mejora tu rendimiento <span>en un solo lugar</span></h1>
+            <h1>Aprende, enseña y mejora tu rendimiento <span data-landing-phrase>en un solo lugar</span></h1>
             <p class="lp-lead">Nuestra plataforma E-Learning permite gestionar cursos, aulas virtuales, materiales, evaluaciones y progreso académico, ofreciendo una experiencia organizada para estudiantes y profesores.</p>
             <div class="lp-cta">
                 @guest

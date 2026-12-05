@@ -11,7 +11,7 @@
     </div>
 
     <x-ui.card :padding="false">
-        @if ($historial->isEmpty())
+        @if ($historial->total() === 0)
             <x-ui.empty
                 icon="fa-solid fa-clock-rotate-left"
                 title="Todavía no tienes evaluaciones realizadas"
@@ -80,6 +80,9 @@
                     </tbody>
                 </table>
             </div>
+            @if ($historial->hasPages())
+                <div class="border-t border-slate-100 p-4">{{ $historial->links() }}</div>
+            @endif
         @endif
     </x-ui.card>
 

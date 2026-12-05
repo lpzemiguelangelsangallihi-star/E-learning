@@ -1,76 +1,33 @@
-<div class="space-y-7 pb-10">
-    <div class="rounded-2xl border border-slate-200 bg-white px-6 py-6 shadow-sm">
-        <h1 class="text-3xl font-bold tracking-tight text-slate-900">
-            Seguimiento del aprendizaje
-        </h1>
-        <p class="mt-2 text-sm text-slate-500">
-            Investigación Operativa II —
-            Lección {{ $leccionId }}
-        </p>
+<div class="space-y-6">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-slate-500">{{ $leccion->titulo }}</p>
+
+        <x-ui.button :href="route('student.lessons.show', [$leccion->modulo->curso, $leccion])" variant="secondary"
+            icon="fa-solid fa-arrow-left" class="w-full shrink-0 sm:w-auto">
+            Volver al tema
+        </x-ui.button>
     </div>
+
     @if (!$seguimiento)
-        <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-6">
-            <h2 class="text-lg font-bold text-blue-900">
-                Comienza tu aprendizaje adaptativo
-            </h2>
-            <p class="mt-2 text-sm text-blue-800">
-                Todavía no tienes un seguimiento IOP
-                registrado para esta lección.
-            </p>
-            <p class="mt-3 text-sm text-blue-800">
-                Primero debes completar el examen
-                diagnóstico asignado por tu profesor.
-                Con el resultado, el sistema podrá
-                seleccionar una actividad de refuerzo.
-            </p>
-            <p class="mt-3 text-xs text-blue-700">
-                Encontrarás el examen en la sección
-                de evaluaciones de la lección, si
-                ya está disponible.
-            </p>
-        </div>
+        <x-ui.card>
+            <x-ui.empty
+                icon="fa-solid fa-chart-line"
+                title="Comienza tu aprendizaje adaptativo"
+                text="Completa el examen diagnóstico en las evaluaciones del tema cuando tu profesor lo publique. El resultado permitirá recomendarte una actividad de refuerzo."
+            />
+        </x-ui.card>
     @else
-    {{-- RESUMEN MAXIMIN Y MARKOV --}}
-        <div class="grid gap-5 md:grid-cols-2">
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm text-gray-500">
-                    Recomendación Maximin
-                </p>
-                <h2 class="mt-2 text-xl font-bold text-slate-900">
-                    {{ ucfirst(
-                        $recomendacion?->alternativa_recomendada
-                        ?? 'No disponible'
-                    ) }}
-                </h2>
-                <p class="mt-2 text-sm">
-                    Valor Maximin:
-                    {{ $recomendacion?->valor_maximin ?? '-' }}
-                </p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p class="text-sm text-gray-500">
-                    Estado actual
-                </p>
-                <h2 class="mt-2 text-3xl font-bold text-blue-700">
-                    {{ \App\Support\EstadosIOP::nombre(
-    $seguimiento->estado_actual
-) }}
-                </h2>
-                <p class="mt-2 text-sm">
-                    Última calificación:
-                    {{ \App\Support\EstadosIOP::nombre(
-    $seguimiento->estado_actual
-) }}
-                </p>
-                <p class="text-sm">
-                    Ciclo actual:
-                    {{ \App\Support\EstadosIOP::nombre(
-    $seguimiento->estado_actual
-) }}
-                </p>
-            </div>
-            {{-- EXPLICACIÓN DE LOS ESTADOS MARKOV --}}
-            <details class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="grid gap-4 [overflow-wrap:anywhere] md:grid-cols-2">
+            <x-ui.stat-card title="Recomendación Maximin"
+                :value="ucfirst($recomendacion?->alternativa_recomendada ?? 'No disponible')"
+                icon="fa-solid fa-lightbulb" :description="'Valor Maximin: ' . ($recomendacion?->valor_maximin ?? '—')" />
+            <x-ui.stat-card title="Estado actual" :value="\App\Support\EstadosIOP::nombre($seguimiento->estado_actual)"
+                icon="fa-solid fa-chart-line"
+                :description="'Última calificación: ' . ($seguimiento->ultima_calificacion ?? '—') . ' · Ciclo actual: ' . $seguimiento->ciclo_actual" />
+        </div>
+
+        <x-ui.card>
+            <details>
                 <summary class="cursor-pointer font-semibold text-gray-900">
                     ¿Qué significan los estados S1, S2, S3 y S4?
                 </summary>
@@ -95,7 +52,7 @@
                             sin consolidación todavía.
                         </p>
                     </div>
-<div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
                         <strong>S4 — Aprendizaje consolidado</strong>
                         <p class="mt-1 text-sm text-gray-600">
                             Dos evaluaciones reales consecutivas
@@ -105,7 +62,7 @@
                     </div>
                 </div>
             </details>
-        </div>
+        </x-ui.card>
         @if ($seguimiento && $cicloRefuerzo)
             <div class="rounded-lg border border-blue-200 bg-blue-50 p-4">
                 <p class="text-sm font-semibold text-blue-900">
@@ -143,25 +100,13 @@
                     'Consulta el estado de tu actividad con tu profesor.',
             };
         @endphp
-        <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-6">
-            <div class="flex items-start gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
-                    <i class="fa-solid fa-route"
-                    aria-hidden="true"></i>
-                </div>
-                <div>
-                    <h2 class="font-bold text-blue-900">
-                        Tu siguiente paso
-                    </h2>
-                    <p class="mt-2 text-sm text-blue-800">
-                        {{ $mensajeSiguientePaso }}
-                    </p>
-                </div>
-            </div>
-        </div>
+        <x-ui.alert type="info">
+            <h2 class="font-semibold">Tu siguiente paso</h2>
+            <p class="mt-1">{{ $mensajeSiguientePaso }}</p>
+        </x-ui.alert>
         {{-- EJERCICIO DE REFUERZO ASIGNADO --}}
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="mb-4 text-lg font-bold">
+        <x-ui.card>
+            <h2 class="mb-4 text-base font-bold text-slate-800">
                 Ejercicio de refuerzo asignado
             </h2>
             @if ($asignacion && $ejercicio)
@@ -170,9 +115,9 @@
                         <h3 class="text-lg font-bold text-gray-900">
                             {{ $ejercicio->titulo }}
                         </h3>
-                        <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
+                        <x-ui.badge type="primary">
                             {{ ucfirst(str_replace('_', ' ', $asignacion->estado)) }}
-                        </span>
+                        </x-ui.badge>
                     </div>
                     {{-- TIPO DE REFUERZO --}}
                     <div class="mt-3">
@@ -204,14 +149,10 @@
                     {{-- RECURSO EDUCATIVO --}}
                     @if ($ejercicio->url_recurso)
                         <div class="mt-4">
-                            <a
-                    href="{{ $ejercicio->url_recurso }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-                            >
+                            <x-ui.button :href="$ejercicio->url_recurso" target="_blank" rel="noopener noreferrer"
+                                variant="secondary" icon="fa-solid fa-up-right-from-square">
                                 Abrir recurso educativo
-                            </a>
+                            </x-ui.button>
                         </div>
                     @endif
                     {{-- ENTREGA DEL EJERCICIO --}}
@@ -249,25 +190,21 @@
                                         <p class="mt-2 whitespace-pre-line text-sm text-gray-600">
                                             {{ $asignacion->respuesta_estudiante }}
                                         </p>
-                                         </div>
+                                    </div>
                                 @endif
                             @endif
-                            <form wire:submit="entregarRefuerzo"
-                    class="space-y-4">
+                            <form wire:submit="entregarRefuerzo" class="space-y-4">
                                 <div>
-                                    <label
-                    for="respuesta-refuerzo"
-                    class="block text-sm font-medium text-gray-700"
-                                    >
+                                    <label for="respuesta-refuerzo" class="block text-sm font-medium text-slate-700">
                                         Escribe tu solución
                                     </label>
                                     <textarea
-                    id="respuesta-refuerzo"
-                    wire:model="respuesta"
-                    rows="6"
-                    maxlength="10000"
-                    class="mt-2 block w-full rounded-xl border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-                    placeholder="Explica cómo resolviste el ejercicio..."
+                                        id="respuesta-refuerzo"
+                                        wire:model="respuesta"
+                                        rows="6"
+                                        maxlength="10000"
+                                        class="mt-2 block w-full rounded-lg border-slate-300 text-sm focus:border-[#2563EB] focus:ring-[#2563EB]"
+                                        placeholder="Explica cómo resolviste el ejercicio..."
                                     ></textarea>
                                     @error('respuesta')
                                         <p class="mt-2 text-sm text-red-600">
@@ -280,27 +217,17 @@
                                         </p>
                                     @enderror
                                 </div>
-                                <button
-                    type="submit"
-                    wire:loading.attr="disabled"
-                    wire:target="entregarRefuerzo"
-                    class="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                 <span
-                    wire:loading.remove
-                    wire:target="entregarRefuerzo"
-                                    >
+                                <x-ui.button type="submit" wire:loading.attr="disabled" wire:target="entregarRefuerzo"
+                                    icon="fa-solid fa-paper-plane">
+                                    <span wire:loading.remove wire:target="entregarRefuerzo">
                                         {{ $asignacion->estado === 'requiere_correccion'
                                             ? 'Enviar corrección'
                                             : 'Enviar para revisión' }}
                                     </span>
-                                    <span
-                    wire:loading
-                    wire:target="entregarRefuerzo"
-                                    >
+                                    <span wire:loading wire:target="entregarRefuerzo">
                                         Enviando...
                                     </span>
-                                </button>
+                                </x-ui.button>
                             </form>
                         {{-- EJERCICIO EN REVISIÓN --}}
                         @elseif ($asignacion->estado === 'en_revision')
@@ -376,10 +303,10 @@
                     No existe una recomendación disponible.
                 </p>
             @endif
-        </div>
+        </x-ui.card>
         {{-- HISTORIAL COMPLETO DE REFUERZOS IOP --}}
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-bold text-gray-900">
+        <x-ui.card>
+            <h2 class="text-base font-bold text-slate-800">
                 Historial de refuerzos adaptativos
             </h2>
             <p class="mt-1 text-sm text-gray-500">
@@ -425,9 +352,7 @@
                                 </p>
                             </div>
                             @if ($esActual)
-                                <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
-                                    Ciclo actual
-                                </span>
+                                <x-ui.badge type="primary">Ciclo actual</x-ui.badge>
                             @endif
                         </div>
                         <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -644,16 +569,16 @@
                     </div>
                 @endforelse
             </div>
-        </div>
+        </x-ui.card>
         {{-- HISTORIAL DE TRANSICIONES --}}
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="mb-4 text-lg font-bold">
+        <x-ui.card>
+            <h2 class="mb-4 text-base font-bold text-slate-800">
                 Historial de transiciones
             </h2>
             <div class="overflow-x-auto rounded-xl border border-slate-100">
                 <table class="w-full text-left text-sm text-slate-700">
-                    <thead>
-                        <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        <tr>
                             <th class="px-4 py-3">Ciclo</th>
                             <th class="px-4 py-3">Anterior</th>
                             <th class="px-4 py-3">Siguiente</th>
@@ -673,10 +598,7 @@
                                     {{ $transicion->estado_anterior }}
                                 </td>
                                 <td class="px-4 py-3">
-                                    {{ \App\Support\EstadosIOP::nombre(
-    $transicion->estado_anterior
-) }}
-
+                                    {{ \App\Support\EstadosIOP::nombre($transicion->estado_siguiente) }}
                                 </td>
                                 <td class="px-4 py-3">
                                     {{ $transicion->calificacion_nueva }}
@@ -696,118 +618,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
-        {{-- PROYECCIÓN DE MARKOV --}}
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-bold">
-                Proyección de Markov
-            </h2>
-            @if ($fuenteProyeccion === 'real')
-                <div class="mt-3 rounded-xl border border-green-200 bg-green-50 p-4">
-                    <p class="font-semibold text-green-900">
-                        Proyección basada en datos reales
-                    </p>
-                    <p class="mt-1 text-sm text-green-800">
-                        Matriz Markov estimada a partir de
-                        transiciones académicas registradas
-                        en esta lección.
-                        Versión:
-                        {{ $versionMatriz }}.
-                    </p>
-                    <p class="mt-2 text-xs text-green-800">
-                        Es una estimación estadística,
-                        no una garantía del rendimiento futuro.
-                    </p>
-                </div>
-            @else
-                <div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
-                    <p class="font-semibold text-amber-900">
-                        Simulación matemática
-                    </p>
-                    <p class="mt-1 text-sm text-amber-800">
-                        La proyección utiliza una matriz
-                        de ejemplo. No representa una
-                        predicción basada en evaluaciones
-                        reales de esta lección.
-                    </p>
-                </div>
-            @endif
-            <div class="mt-4">
-                <label class="text-sm font-medium">
-                    Ciclos adicionales
-                </label>
-                <select
-                    wire:model.live="ciclos"
-                    class="ml-3 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-blue-500"
-                >
-                @for ($n = 1; $n <= 10; $n++)
-                        <option value="{{ $n }}">
-                            {{ $n }}
-                        </option>
-                    @endfor
-                </select>
-            </div>
-            @if ($proyeccion)
-                <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-                    @foreach ($proyeccion as $indice => $probabilidad)
-                        <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 text-center">
-                            <p class="text-sm text-gray-500">
-                                S{{ $indice + 1 }}
-                            </p>
-                            <p class="text-xl font-bold text-slate-900">
-                                {{ number_format(
-                                    $probabilidad * 100,
-                                    2
-                                ) }}%
-                            </p>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-                <div class="mt-5 rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm">
-                    @if (!$matrizReal)
-                        <p class="font-semibold text-gray-700">
-                            Matriz real no disponible
-                        </p>
-                        <p class="mt-1 text-gray-600">
-                            Todavía no se ha generado una matriz
-                            estadística para esta lección.
-                        </p>
-                    @elseif (!$matrizActualizada)
-                        <p class="font-semibold text-amber-800">
-                            Matriz pendiente de actualización
-                        </p>
-                         <p class="mt-1 text-gray-600">
-                            Se registraron nuevas evaluaciones desde
-                            el último cálculo. Se utiliza únicamente
-                            la simulación matemática hasta actualizar
-                            la matriz.
-                        </p>
-                    @elseif (!$matrizReal->completa)
-                        <p class="font-semibold text-amber-800">
-                            Observaciones insuficientes
-                        </p>
-                        <p class="mt-1 text-gray-600">
-                            La matriz real existe, pero aún no tiene
-                            suficientes observaciones para estimar
-                            todas las transiciones.
-                        </p>
-                    @else
-                        <p class="font-semibold text-green-800">
-                            Matriz real disponible y actualizada
-                        </p>
-                        <p class="mt-1 text-gray-600">
-                            Versión {{ $matrizReal->version }}.
-                            Calculada el
-                            {{ $matrizReal->fecha_calculo?->format('d/m/Y H:i') }}.
-                        </p>
-                    @endif
-                </div>
-                <p class="mt-1 text-gray-600">
-                    Las estimaciones reales se habilitarán
-                    cuando existan suficientes transiciones
-                    académicas verificadas.
-                </p>
-            </div>
+        </x-ui.card>
+        <livewire:estudiante.proyeccion-markov :leccion-id="$leccionId" lazy="on-load" />
     @endif
 </div>

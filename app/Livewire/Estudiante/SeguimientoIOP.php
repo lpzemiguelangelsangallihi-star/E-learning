@@ -2,13 +2,10 @@
 
 namespace App\Livewire\Estudiante;
 
-use App\Models\IopMatrizMarkov;
 use App\Models\IopSeguimiento;
 use App\Services\IOP\AccesoLeccionIOPService;
 use App\Services\IOP\EntregaRefuerzoService;
-use App\Services\IOP\MarkovService;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -16,8 +13,6 @@ class SeguimientoIOP extends Component
 {
     #[Locked]
     public int $leccionId;
-
-    public int $ciclos = 3;
 
     public string $respuesta = '';
 
@@ -37,14 +32,6 @@ class SeguimientoIOP extends Component
         $this->leccionId = $leccionId;
     }
 
-
-    public function updatedCiclos(): void
-    {
-        $this->ciclos = max(
-            1,
-            min(10, $this->ciclos)
-        );
-    }
 
     public function entregarRefuerzo(
         EntregaRefuerzoService $servicio
@@ -165,7 +152,7 @@ class SeguimientoIOP extends Component
 
         abort_unless($estudiante, 401);
 
-        app(AccesoLeccionIOPService::class)
+        $leccion = app(AccesoLeccionIOPService::class)
             ->autorizar(
                 $estudiante,
                 $this->leccionId
@@ -241,120 +228,6 @@ class SeguimientoIOP extends Component
                 ?->ejercicio;
         }
 
-       
-        $matrizReal = IopMatrizMarkov::query()
-            ->where(
-                'leccion_id',
-                $this->leccionId
-            )
-            ->where(
-                'origen',
-                'evaluacion'
-            )
-            ->orderByDesc('version')
-            ->orderByDesc('id')
-            ->first();
-
-        
-
-        $matrizActualizada = false;
-
-        if ($matrizReal) {
-            
-            $totalRegistrado = array_sum(
-                $matrizReal->totales ?? []
-            );
-
-            $totalActual = DB::table(
-                'iop_transiciones as t'
-            )
-                ->join(
-                    'iop_seguimientos as s',
-                    's.id',
-                    '=',
-                    't.seguimiento_id'
-                )
-                ->where(
-                    's.leccion_id',
-                    $this->leccionId
-                )
-                ->where(
-                    't.origen',
-                    'evaluacion'
-                )
-                ->count();
-
-            
-            $matrizActualizada =
-                (int) $totalRegistrado
-                === (int) $totalActual;
-        }
-
-        
-
-        $proyeccion = null;
-
-     
-        $fuenteProyeccion = 'hipotetica';
-
-        $versionMatriz = null;
-
-        if ($seguimiento) {
-            $markov = app(MarkovService::class);
-
-            $vectorActual = match (
-                $seguimiento->estado_actual
-            ) {
-                'S1' => [1, 0, 0, 0],
-                'S2' => [0, 1, 0, 0],
-                'S3' => [0, 0, 1, 0],
-                'S4' => [0, 0, 0, 1],
-                default => null,
-            };
-
-            if ($vectorActual !== null) {
-
-
-                $matrizSeleccionada =
-                    MarkovService::MATRIZ_EJEMPLO;
-
-                if (
-                    $matrizReal &&
-                    $matrizReal->completa &&
-                    $matrizActualizada &&
-                    is_array(
-                        $matrizReal->probabilidades
-                    )
-                ) {
-                   
-                    $markov->validarMatriz(
-                        $matrizReal->probabilidades
-                    );
-
-                    $matrizSeleccionada =
-                        $matrizReal->probabilidades;
-
-                    $fuenteProyeccion = 'real';
-
-                    $versionMatriz =
-                        (int) $matrizReal->version;
-                }
-
-
-                $cantidadCiclos = max(
-                    1,
-                    min(10, $this->ciclos)
-                );
-
-                $proyeccion = $markov->proyectar(
-                    $vectorActual,
-                    $matrizSeleccionada,
-                    $cantidadCiclos
-                );
-            }
-        }
-
-    
         $historialRefuerzos = $seguimiento
             ? $seguimiento->ciclosRefuerzo
             : collect();
@@ -372,6 +245,8 @@ class SeguimientoIOP extends Component
         return view(
             'livewire.estudiante.seguimiento-iop',
             [
+                'leccion' => $leccion,
+
                 'seguimiento' => $seguimiento,
 
                 'recomendacion' => $recomendacion,
@@ -382,19 +257,9 @@ class SeguimientoIOP extends Component
 
                 'cicloRefuerzo' => $cicloRefuerzo,
 
-                'historialRefuerzos' =>$historialRefuerzos,
+                'historialRefuerzos' => $historialRefuerzos,
 
-                'evaluacionesPorCiclo' =>$evaluacionesPorCiclo,
-
-                'matrizReal' => $matrizReal,
-
-                'matrizActualizada' =>$matrizActualizada,
-
-                'proyeccion' => $proyeccion,
-
-                'fuenteProyeccion' =>$fuenteProyeccion,
-
-                'versionMatriz' => $versionMatriz,
+                'evaluacionesPorCiclo' => $evaluacionesPorCiclo,
             ]
         );
     }

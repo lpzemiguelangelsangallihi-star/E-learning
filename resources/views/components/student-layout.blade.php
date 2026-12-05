@@ -9,7 +9,7 @@
         ->where('leida', false)
         ->count();
 
-    $cursosActivo = request()->routeIs('student.courses.*', 'student.lessons.*')
+    $cursosActivo = request()->routeIs('student.courses.*', 'student.lessons.*', 'iop.seguimiento')
         && ! request()->routeIs('student.courses.join');
 @endphp
 

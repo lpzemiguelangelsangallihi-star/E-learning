@@ -41,6 +41,9 @@
                 </div>
             @endif
         </div>
+        <p wire:loading.delay wire:target="cursoId,examenId,buscar" role="status" class="mt-2 text-xs text-slate-500">
+            Actualizando resultados…
+        </p>
     </x-ui.card>
 
     {{-- Descargas --}}

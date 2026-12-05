@@ -13,7 +13,7 @@
             rel="stylesheet"
         >
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/css/auth.css', 'resources/js/app.js', 'resources/js/auth.js'])
 
         @livewireStyles
     </head>

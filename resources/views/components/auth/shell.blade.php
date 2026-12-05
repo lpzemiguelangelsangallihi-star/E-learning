@@ -19,19 +19,6 @@
 @endphp
 
 <x-guest-layout>
-    <script>
-        try {
-            @if (request()->routeIs('login'))
-                {{-- Login: siempre se reproduce la animación de apertura --}}
-                document.documentElement.classList.add('auth-intro');
-            @else
-                if (sessionStorage.getItem('authIntro')) {
-                    document.documentElement.classList.add('auth-quick');
-                }
-            @endif
-            sessionStorage.setItem('authIntro', '1');
-        } catch (e) {}
-    </script>
     <div class="auth-bg flex items-center justify-center px-4 py-10 sm:px-6">
 
         {{-- Fondo animado: líneas fluidas + luces en la paleta azul, acento amarillo --}}
@@ -107,7 +94,7 @@
 
                 <x-auth.mascot :message="$mensaje" />
 
-                <div class="auth-stagger relative z-10 p-7 sm:p-9">
+                <div class="relative z-10 p-7 sm:p-9">
 
                     <a href="{{ url('/') }}" class="mb-7 inline-flex items-center gap-3 text-lg font-bold tracking-tight text-white">
                         <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB] shadow-lg shadow-blue-900/40 ring-1 ring-white/20">
@@ -140,11 +127,6 @@
                 </div>
             </div>
 
-            {{-- Logo que brilla mientras la tarjeta está cerrada (solo en el login).
-                 Va fuera del cristal para que su destello no se recorte. --}}
-            <div class="auth-intro-logo" aria-hidden="true">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
             </div>
 
             <p class="mt-6 text-center text-xs text-blue-200/70">

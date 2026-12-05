@@ -1,5 +1,3 @@
-import '../css/shell.css';
-
 /**
  * Shell del dashboard: sidebar contraíble, drawer móvil, búsqueda rápida y
  * luz que sigue al cursor en las cards.

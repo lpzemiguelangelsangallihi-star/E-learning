@@ -1,9 +1,3 @@
-<x-app-layout>
-    <div class="py-8">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <livewire:estudiante.seguimiento-i-o-p
-                :leccion-id="$leccionId"
-            />
-        </div>
-    </div>
-</x-app-layout>
+<x-student-layout title="Seguimiento del aprendizaje" description="Investigación Operativa II">
+    <livewire:estudiante.seguimiento-i-o-p :leccion-id="$leccionId" />
+</x-student-layout>
