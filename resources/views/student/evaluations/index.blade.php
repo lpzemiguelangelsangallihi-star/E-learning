@@ -9,7 +9,8 @@
         </x-ui.button>
     </div>
 
-    @if ($pendientes->total() === 0)
+    <div data-live-refresh="evaluaciones">
+        @if ($pendientes->total() === 0)
         <x-ui.card>
             <x-ui.empty
                 icon="fa-solid fa-circle-check"
@@ -85,5 +86,6 @@
             <div class="mt-6">{{ $pendientes->links() }}</div>
         @endif
     @endif
+    </div>
 
 </x-student-layout>

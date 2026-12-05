@@ -20,6 +20,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if ($bell !== null)
+        <meta name="notif-user-id" content="{{ $user->getAuthIdentifier() }}">
+    @endif
 
     <title>{{ $title }} | {{ config('app.name', 'E-Learning') }}</title>
 
@@ -127,11 +130,9 @@
                        aria-label="Ver notificaciones" title="Notificaciones">
                         <i class="fa-regular fa-bell" aria-hidden="true"></i>
 
-                        @if ($bell > 0)
-                            <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#DC2626] px-1 text-[10px] font-bold text-white ring-2 ring-white">
-                                {{ $bell > 99 ? '99+' : $bell }}
-                            </span>
-                        @endif
+                        {{-- El contador se actualiza en tiempo real (resources/js/notificaciones.js) --}}
+                        <span data-notif-badge data-count="{{ $bell }}"
+                              class="{{ $bell > 0 ? 'flex' : 'hidden' }} absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-[#DC2626] px-1 text-[10px] font-bold text-white ring-2 ring-white">{{ $bell > 99 ? '99+' : $bell }}</span>
                     </a>
                 @endif
 

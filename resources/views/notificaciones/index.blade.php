@@ -13,7 +13,7 @@
             <div>
                 <h2 class="text-lg font-bold text-slate-800">Tu bandeja de notificaciones</h2>
                 <p class="mt-1 text-sm text-slate-500">
-                    Tienes {{ $noLeidas }} {{ $noLeidas === 1 ? 'aviso sin leer' : 'avisos sin leer' }}.
+                    Tienes <span data-notif-total>{{ $noLeidas }}</span> {{ $noLeidas === 1 ? 'aviso sin leer' : 'avisos sin leer' }}.
                 </p>
             </div>
 
@@ -38,7 +38,9 @@
             </div>
         @endif
 
-        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+             data-notif-list data-notif-filtro="{{ $filtro }}" data-notif-pagina="{{ $notificaciones->currentPage() }}"
+             data-csrf="{{ csrf_token() }}">
             @forelse ($notificaciones as $notificacion)
                 <article class="flex flex-col gap-4 border-b border-slate-100 p-5 last:border-b-0 sm:flex-row sm:items-start {{ $notificacion->leida ? 'bg-white' : 'bg-blue-50/50' }}">
                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full {{ $notificacion->leida ? 'bg-slate-100 text-slate-500' : 'bg-blue-100 text-blue-700' }}">
