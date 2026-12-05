@@ -1,14 +1,4 @@
-import './landing';
-import './auth';
-import './bootstrap';
-
-import Swal from 'sweetalert2';
-import 'sweetalert2/dist/sweetalert2.min.css';
-
-import '@fortawesome/fontawesome-free/css/all.min.css';
-
-window.Swal = Swal;
-
+import './animations';
 
 /**
  * Mostrar / ocultar contraseña
@@ -218,7 +208,3 @@ document.addEventListener(
     'DOMContentLoaded',
     initializeAdminSidebar
 );
-import './animations';
-
-// Debe cargarse después de animations.css para poder refinar sus estilos
-import './shell';

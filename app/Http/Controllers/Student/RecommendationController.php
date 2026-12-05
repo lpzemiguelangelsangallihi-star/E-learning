@@ -15,42 +15,34 @@ class RecommendationController extends Controller
 
         $inscritos = Inscripcion::cursoIdsDe($estudianteId);
 
-        $misCursos = Curso::query()
-            ->with('materia')
+        $materiaIds = Curso::query()
             ->whereIn('id', $inscritos)
-            ->get();
+            ->whereNotNull('materia_id')
+            ->distinct()
+            ->pluck('materia_id')
+            ->all();
 
-        $materiaIds = $misCursos->pluck('materia_id')->filter()->unique()->all();
-
-        $cursos = Curso::query()
+        $consulta = Curso::query()
             ->with('materia', 'profesor')
             ->withCount([
                 'inscripciones as estudiantes_count' =>
                     fn ($query) => $query->where('estado', 'activo'),
             ])
             ->where('estado', 'publicado')
-            ->whereNotIn('id', $inscritos)
-            ->get()
-            ->map(function (Curso $curso) use ($materiaIds) {
+            ->whereNotIn('id', $inscritos);
 
-                $mismaMateria = in_array($curso->materia_id, $materiaIds, true);
+        if ($materiaIds !== []) {
+            $marcadores = implode(', ', array_fill(0, count($materiaIds), '?'));
+            $consulta->orderByRaw("CASE WHEN materia_id IN ($marcadores) THEN 1 ELSE 0 END DESC", $materiaIds);
+        }
 
-                $curso->puntaje_recomendacion = $mismaMateria ? 1 : 0;
+        $cursos = $consulta->orderByDesc('estudiantes_count')->orderBy('id')->limit(9)->get();
 
-                $curso->motivo = match (true) {
-                    $mismaMateria => 'Porque estudias '
-                        . ($curso->materia?->nombre ?? 'esta materia'),
-                    default => 'Popular entre los estudiantes',
-                };
-
-                return $curso;
-            })
-            ->sortBy([
-                ['puntaje_recomendacion', 'desc'],
-                ['estudiantes_count', 'desc'],
-            ])
-            ->take(9)
-            ->values();
+        foreach ($cursos as $curso) {
+            $curso->motivo = in_array($curso->materia_id, $materiaIds, true)
+                ? 'Porque estudias '.($curso->materia?->nombre ?? 'esta materia')
+                : 'Popular entre los estudiantes';
+        }
 
         return view('student.recommendations.index', compact('cursos'));
     }

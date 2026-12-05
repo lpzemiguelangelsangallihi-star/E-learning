@@ -10,6 +10,7 @@ use App\Services\IOP\MaximinService;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use App\Livewire\Estudiante\SeguimientoIOP;
 use App\Livewire\Professor\RevisionRefuerzosIOP;
+use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use App\Livewire\Professor\PanelSeguimientoIOP;
 
@@ -241,6 +242,43 @@ test('un estudiante inscrito accede a su leccion IOP', function () {
     expect($leccion->id)->toBe($esc->leccion->id);
 });
 
+
+test('seguimiento muestra el refuerzo antes de solicitar la proyeccion Markov', function () {
+    $esc = iopEscenarioSeguridad();
+    config([
+        'services.markov.enabled' => true,
+        'services.markov.url' => 'http://markov.test',
+        'services.markov.key' => 'test',
+    ]);
+    Http::fake(['http://markov.test/*' => Http::response([
+        'proyeccion' => [0.1, 0.2, 0.3, 0.4],
+        'ciclos' => 3,
+    ])]);
+
+    $pagina = $this->actingAs($esc->estudiante)
+        ->get(route('iop.seguimiento', $esc->leccion))
+        ->assertOk()
+        ->assertSee('Ejercicio de refuerzo asignado')
+        ->assertSee('Cargando proyección…');
+
+    Http::assertNothingSent();
+
+    $dom = new DOMDocument;
+    $dom->loadHTML($pagina->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+    $placeholder = (new DOMXPath($dom))->query('//*[@x-init and contains(@x-init, "__lazyLoad")]')->item(0);
+    expect($placeholder)->not->toBeNull();
+    preg_match("/__lazyLoad\('([^']+)'\)/", $placeholder->getAttribute('x-init'), $args);
+
+    $this->postJson('/livewire/update', [
+        'components' => [[
+            'snapshot' => $placeholder->getAttribute('wire:snapshot'),
+            'updates' => [],
+            'calls' => [['path' => '', 'method' => '__lazyLoad', 'params' => [$args[1]]]],
+        ]],
+    ])->assertOk()->assertSee('40.00%');
+
+    Http::assertSentCount(1);
+});
 
 test('estudiante entrega refuerzo desde Livewire', function () {
 

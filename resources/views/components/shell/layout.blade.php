@@ -42,7 +42,8 @@
         })();
     </script>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/shell.css', 'resources/js/app.js', 'resources/js/shell.js'])
+    @stack('page-assets')
     @livewireStyles
 </head>
 

@@ -1,56 +1,39 @@
-/** Página de inicio: apertura, parallax, texto que se escribe, figuritas, Sabio y secciones animadas */
+/** Interacciones de la portada y de Sabio. */
 document.addEventListener('DOMContentLoaded', () => {
     const hero = document.getElementById('inicio');
     if (!hero) return;
     const root = document.documentElement;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.classList.add('lp-js');
 
-    /* 1) Apertura: dos puertas se abren y revelan el inicio */
-    if (!still) {
-        root.classList.add('lp-intro-on');
-        const intro = document.createElement('div');
-        intro.className = 'lp-intro';
-        intro.innerHTML = '<div class="lp-door t"></div><div class="lp-door b"></div><div class="lp-intro-logo"><i class="fa-solid fa-graduation-cap"></i>E-Learning</div>';
-        document.body.append(intro);
-        setTimeout(() => intro.classList.add('open'), 700);
-        setTimeout(() => intro.remove(), 2400);
-    }
+    const phrase = hero.querySelector('[data-landing-phrase]');
+    if (phrase && !still) {
+        const phrases = [phrase.textContent, 'a tu propio ritmo', 'con la ayuda de Sabio'];
+        let index = 0;
+        let length = phrases[index].length;
+        let erasing = true;
 
-    /* 2) Título: palabras que suben y frase que se escribe */
-    const h1 = hero.querySelector('h1');
-    const typed = h1.querySelector('span');
-    typed.classList.add('lp-typed');
-    [...h1.childNodes].filter((n) => n.nodeType === 3).forEach((n) => {
-        const f = document.createDocumentFragment();
-        n.textContent.trim().split(/\s+/).forEach((w, i) => {
-            const s = Object.assign(document.createElement('span'), { className: 'lp-w', textContent: w });
-            s.style.setProperty('--w', i);
-            f.append(s);
-        });
-        n.replaceWith(f);
-    });
-    if (!still) {
-        const phrases = ['en un solo lugar', 'a tu propio ritmo', 'con la ayuda de Sabio'];
-        const caret = Object.assign(document.createElement('i'), { className: 'lp-caret' });
-        typed.textContent = '';
-        typed.append(caret);
-        const text = document.createTextNode('');
-        typed.prepend(text);
-        let p = 0, n = 0, erasing = false;
+        phrase.classList.add('lp-typing');
+
         const tick = () => {
-            const t = phrases[p];
-            n += erasing ? -1 : 1;
-            text.nodeValue = t.slice(0, n);
-            let wait = erasing ? 28 : 60;
-            if (!erasing && n === t.length) { erasing = true; wait = 1900; }
-            else if (erasing && n === 0) { erasing = false; p = (p + 1) % phrases.length; wait = 350; }
-            setTimeout(tick, wait);
+            length += erasing ? -1 : 1;
+            phrase.textContent = phrases[index].slice(0, length);
+
+            if (erasing && length === 0) {
+                index = (index + 1) % phrases.length;
+                erasing = false;
+                setTimeout(tick, 350);
+            } else if (!erasing && length === phrases[index].length) {
+                erasing = true;
+                setTimeout(tick, 1900);
+            } else {
+                setTimeout(tick, erasing ? 28 : 60);
+            }
         };
+
         setTimeout(tick, 2300);
     }
 
-    /* 3) Scroll: progreso del hero (parallax), barra y encabezado */
+    /* Progreso del hero, barra y encabezado */
     const bar = Object.assign(document.createElement('div'), { className: 'lp-progress' });
     document.body.prepend(bar);
     const header = document.querySelector('header.fixed');
@@ -63,12 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* 4) Secciones: revelado, foco de luz que sigue al cursor y menú activo */
-    document.querySelectorAll('#caracteristicas .mx-auto > div:first-child, #materias .mx-auto > div:first-child, #roles .mx-auto > div:first-child, #caracteristicas .grid > *, #materias .grid > *')
-        .forEach((el, i) => { el.setAttribute('data-reveal', ''); el.style.setProperty('--i', i % 6); });
-    document.querySelectorAll('#roles .grid > *').forEach((el, i) => el.setAttribute('data-reveal', i % 2 ? 'right' : 'left'));
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    /* Iluminación de tarjetas y menú activo */
     document.querySelectorAll(':is(#caracteristicas, #materias, #roles) .grid > *').forEach((card) => card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -80,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('section[id]').forEach((s) => spy.observe(s));
 
-    /* 5) Figuritas flotantes */
+    /* Figuritas flotantes */
     const figs = [['fa-atom', 6, 26, 46, 24], ['fa-calculator', 84, 24, 50, 18], ['π', 14, 62, 52, 30], ['fa-flask', 78, 58, 52, 20, 1], ['fa-lightbulb', 92, 40, 46, 26, 1], ['E=mc²', 3, 44, 72, 18]];
     const els = figs.map(([c, l, t, s, d, gold], i) => {
         const el = document.createElement('div');
@@ -99,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         els.forEach((el) => { const d = +el.dataset.depth; el.style.transform = `translate(${-x * d}px, ${-y * d}px)`; });
     });
 
-    /* 6) Sabio: ojos que siguen el cursor y habla al hacer clic */
+    /* Sabio: ojos que siguen el cursor y habla al hacer clic */
     const sabio = document.querySelector('[data-sabio]');
     if (!sabio) return;
     sabio.hidden = false;
@@ -124,5 +102,4 @@ document.addEventListener('DOMContentLoaded', () => {
         sabio.classList.remove('is-hop'); void sabio.offsetWidth; sabio.classList.add('is-hop');
         say(lines[k++ % lines.length]);
     });
-    setTimeout(() => say('¡Hola! Soy Sabio, tu guía de estudio.'), 3200);
 });

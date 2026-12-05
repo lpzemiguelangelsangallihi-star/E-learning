@@ -244,3 +244,25 @@ it('lista tareas pendientes y las quita al entregar', function () {
     $this->get(route('student.evaluations.index'))->assertDontSee('Tarea pendiente X');
     $this->get(route('student.evaluations.history'))->assertSee('Tarea pendiente X');
 });
+
+it('conserva las tareas de las páginas siguientes de evaluaciones', function () {
+    $esc = evalEscenario();
+
+    foreach (range(1, 13) as $numero) {
+        evalTarea($esc, [
+            'titulo' => 'Actividad del '.sprintf('%02d', $numero),
+            'fecha_limite' => now()->addDays($numero),
+        ]);
+    }
+
+    $this->actingAs($esc->estudiante)
+        ->get(route('student.evaluations.index'))
+        ->assertOk()
+        ->assertSee('Actividad del 12')
+        ->assertDontSee('Actividad del 13');
+
+    $this->get(route('student.evaluations.index', ['page' => 2]))
+        ->assertOk()
+        ->assertSee('Actividad del 13')
+        ->assertDontSee('Actividad del 12');
+});

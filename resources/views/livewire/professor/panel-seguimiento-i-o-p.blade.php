@@ -127,6 +127,9 @@
                 placeholder="Nombre, apellido o lección..."
                 class="mt-2 w-full rounded-md border-gray-300"
             >
+            <p wire:loading.delay wire:target="busqueda,filtro" role="status" class="mt-2 text-xs text-slate-500">
+                Actualizando resultados…
+            </p>
         </div>
 
         <div class="md:w-64">

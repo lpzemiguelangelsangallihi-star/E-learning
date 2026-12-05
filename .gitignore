@@ -26,11 +26,9 @@ yarn-error.log
 /database/seeders/DemoCompletaSeeder.php
 /database/seeders/EvaluacionesRealizadasDemoSeeder.php
 
-# Spring Boot / Maven
 /microservices/**/target/
 /microservices/**/.classpath
 /microservices/**/.project
 /microservices/**/.settings/
 
-# Archivos de entorno de los microservicios
 /microservices/**/.env

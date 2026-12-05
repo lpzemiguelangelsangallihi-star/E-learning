@@ -37,9 +37,6 @@
             'orb' => 'bg-[#2563EB]',
         ],
     };
-
-    $numeric = is_numeric($value);
-    $decimals = $numeric && str_contains((string) $value, '.') ? strlen(explode('.', (string) $value)[1]) : 0;
 @endphp
 
 <x-ui.card hover class="group overflow-hidden">
@@ -62,7 +59,7 @@
             </p>
 
             <p class="mt-0.5 text-3xl font-bold leading-none tracking-tight text-slate-800">
-                @if ($numeric)<span data-count-up="{{ $value }}" data-decimals="{{ $decimals }}">{{ $value }}</span>@else{{ $value }}@endif
+                {{ $value }}
             </p>
         </div>
 
@@ -77,7 +74,7 @@
             $points = collect($sparkline)->map(fn ($v, $i) => round($i * $step, 1) . ',' . round(28 - (($v - $min) / $range) * 24, 1))->implode(' ');
         @endphp
         <svg viewBox="0 0 100 32" class="relative mt-4 h-8 w-full {{ $styles['text'] }}" preserveAspectRatio="none" aria-hidden="true">
-            <polyline class="el-spark" style="--len: 260" points="{{ $points }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            <polyline points="{{ $points }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
         </svg>
     @endif
 

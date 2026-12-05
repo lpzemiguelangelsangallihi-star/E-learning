@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Estudiante\ProyeccionMarkov;
 use App\Livewire\Estudiante\SeguimientoIOP;
 use App\Livewire\Professor\PanelSeguimientoIOP;
 use App\Livewire\Professor\RevisionRefuerzosIOP;
@@ -10,11 +11,13 @@ require_once __DIR__ . '/../../Support/EvaluacionHelpers.php';
 test('el estudiante inscrito puede abrir seguimiento IOP', function () {
     $esc = evalEscenario();
 
-    $this->actingAs($esc->estudiante);
-
-    Livewire::test(SeguimientoIOP::class, [
-        'leccionId' => $esc->leccion->id,
-    ])->assertOk();
+    $this->actingAs($esc->estudiante)
+        ->get(route('iop.seguimiento', $esc->leccion))
+        ->assertOk()
+        ->assertSee('Panel del estudiante')
+        ->assertSee('Seguimiento del aprendizaje')
+        ->assertSee('Comienza tu aprendizaje adaptativo')
+        ->assertSee(route('student.lessons.show', [$esc->curso, $esc->leccion]));
 });
 
 test('un estudiante no inscrito no puede abrir seguimiento IOP', function () {
@@ -24,6 +27,10 @@ test('un estudiante no inscrito no puede abrir seguimiento IOP', function () {
     $this->actingAs($otro);
 
     Livewire::test(SeguimientoIOP::class, [
+        'leccionId' => $esc->leccion->id,
+    ])->assertForbidden();
+
+    Livewire::test(ProyeccionMarkov::class, [
         'leccionId' => $esc->leccion->id,
     ])->assertForbidden();
 });
@@ -60,7 +67,7 @@ test('la proyeccion Markov limita los ciclos a diez', function () {
 
     $this->actingAs($esc->estudiante);
 
-    Livewire::test(SeguimientoIOP::class, [
+    Livewire::test(ProyeccionMarkov::class, [
         'leccionId' => $esc->leccion->id,
     ])
         ->set('ciclos', 20)

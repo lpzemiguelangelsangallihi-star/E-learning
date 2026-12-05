@@ -18,7 +18,7 @@
         <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90" role="img" aria-label="Gráfica de distribución">
             <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#E2E8F0" stroke-width="5" />
 
-            @foreach ($segments as $i => $segment)
+            @foreach ($segments as $segment)
                 @php
                     $len = $total > 0 ? ($segment['value'] / $total) * 100 : 0;
                 @endphp
@@ -30,7 +30,7 @@
                         fill="none"
                         stroke="{{ $segment['color'] }}"
                         stroke-width="5"
-                        style="--i: {{ $i }}; stroke-dasharray: {{ max($len - $gap, 0.1) }} {{ 100 - max($len - $gap, 0.1) }}; stroke-dashoffset: -{{ $offset }};"
+                        style="stroke-dasharray: {{ max($len - $gap, 0.1) }} {{ 100 - max($len - $gap, 0.1) }}; stroke-dashoffset: -{{ $offset }};"
                     >
                         <title>{{ $segment['label'] }}: {{ $segment['value'] }}</title>
                     </circle>
@@ -41,7 +41,7 @@
         </svg>
 
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span class="text-3xl font-bold text-slate-800" data-count-up="{{ $total }}">{{ $total }}</span>
+            <span class="text-3xl font-bold text-slate-800">{{ $total }}</span>
             <span class="text-xs font-medium text-slate-500">{{ $caption }}</span>
         </div>
     </div>

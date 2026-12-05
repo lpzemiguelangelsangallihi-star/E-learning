@@ -3,10 +3,13 @@
     description="Cursos que podrían interesarte."
 >
 
-    <x-ui.alert type="info" class="mb-6">
-        Para inscribirte en un curso necesitas su código. Pídeselo al profesor y úsalo en
-        <a href="{{ route('student.courses.join') }}" class="font-semibold underline">Inscribirme con código</a>.
-    </x-ui.alert>
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-slate-500">Pídele al profesor el código del curso para inscribirte.</p>
+
+        <x-ui.button :href="route('student.courses.join')" icon="fa-solid fa-key" class="w-full shrink-0 sm:w-auto">
+            Inscribirme con código
+        </x-ui.button>
+    </div>
 
     @if ($cursos->isEmpty())
         <x-ui.card>

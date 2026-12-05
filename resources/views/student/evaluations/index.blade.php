@@ -10,7 +10,7 @@
     </div>
 
     <div data-live-refresh="evaluaciones">
-    @if ($pendientes->isEmpty())
+        @if ($pendientes->total() === 0)
         <x-ui.card>
             <x-ui.empty
                 icon="fa-solid fa-circle-check"
@@ -82,6 +82,9 @@
                 </x-ui.card>
             @endforeach
         </div>
+        @if ($pendientes->hasPages())
+            <div class="mt-6">{{ $pendientes->links() }}</div>
+        @endif
     @endif
     </div>
 
