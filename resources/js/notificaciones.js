@@ -1,10 +1,7 @@
 import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 
-/**
- * Notificaciones en tiempo real (Laravel Reverb + Echo).
- * Solo se activa si el layout publica <meta name="notif-user-id">.
- */
+//notis en tiempo real//
 window.Pusher = Pusher;
 
 const escapar = (texto) => {

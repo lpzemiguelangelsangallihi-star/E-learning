@@ -86,7 +86,7 @@ class BackupDatabase extends Command
 
         $sql .= "SET FOREIGN_KEY_CHECKS = 1;\n";
 
-        $filename = 'backup_'.now()->format('Ymd_His').'.sql';
+        $filename = 'backup_'.now('America/La_Paz')->format('Ymd_His').'.sql';
         $path = 'backups/'.$filename;
 
         if (! Storage::disk('local')->put($path, $sql)) {

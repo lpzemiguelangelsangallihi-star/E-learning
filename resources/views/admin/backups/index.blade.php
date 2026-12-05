@@ -5,6 +5,23 @@
 
     <div class="mx-auto max-w-4xl">
 
+        <div
+            class="
+                mb-6 flex items-start gap-3
+                rounded-lg
+                border border-blue-200
+                bg-blue-50
+                px-4 py-3
+                text-sm text-blue-700
+            "
+        >
+            <i class="fa-solid fa-clock mt-0.5"></i>
+
+            <p class="mt-0">
+                <strong>Respaldo automático:</strong> domingos a las 02:00. Se conservan las últimas 8 copias.
+            </p>
+        </div>
+
         @if (session('success'))
 
             <div
@@ -410,7 +427,7 @@
                                     {{
                                         \Carbon\Carbon::parse(
                                             $backup['lastModified']
-                                        )->format('d/m/Y H:i')
+                                        )->timezone(config('backup.zona_horaria'))->format('d/m/Y H:i')
                                     }}
                                 </td>
 
